@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>돈 프리미어</title>
+  <style>
+    :root {
+      --crimson: #9e0b0f;
+      --crimson-dark: #78070a;
+      --crimson-bright: #c8191e;
+      --gold: #d4a853;
+      --bg-dark: #110f0e;
+      --bg-charcoal: #1b1816;
+      --bg-cream: #fbf7f0;
+      --bg-card: #ffffff;
+      --text-dark: #1d1917;
+      --text-muted: #665d57;
+      --text-light: #f8f4ee;
+      --border-warm: #e8dfd3;
+      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--bg-cream);
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Crimson Bar (hanadon.co.kr style) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name {
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+      min-width: 0;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0.92;
+      padding: 4px 2px;
+      transition: opacity 0.15s;
+    }
+    .nav-links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      overflow: hidden;
+      min-height: 470px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.56;
+      filter: contrast(1.06) brightness(0.84);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 15, 14, 0.72) 0%,
+        rgba(17, 15, 14, 0.48) 45%,
+        rgba(17, 15, 14, 0.92) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 46px 20px 56px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px dashed var(--crimson-bright);
+      background: rgba(158, 11, 15, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffd9d9;
+      transform: rotate(-10deg);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-family: 'Black Han Sans', 'Do Hyeon', sans-serif;
+      font-size: clamp(40px, 8vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(248, 244, 238, 0.9);
+      max-width: 560px;
+      margin-bottom: 22px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .hero-pill.accent {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--crimson-bright);
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--crimson-bright); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    /* Section Base */
+    .section {
+      padding: 48px 18px;
+    }
+
+    .section-dark {
+      background: var(--bg-charcoal);
+      color: var(--text-light);
+    }
+
+    .section-crimson {
+      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .section-dark .section-label { color: var(--gold); }
+    .section-crimson .section-label { color: #ffd9b3; }
+
+    .section-title {
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: clamp(26px, 5vw, 36px);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 26px;
+    }
+    .section-dark .section-desc { color: rgba(248, 244, 238, 0.78); }
+    .section-crimson .section-desc { color: rgba(255, 255, 255, 0.9); }
+
+    /* Brand Strength Grid */
+    .strength-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 720px) {
+      .strength-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .strength-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .strength-num {
+      font-family: 'Do Hyeon', sans-serif;
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .strength-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .strength-card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(248, 244, 238, 0.8);
+    }
+
+    /* Gallery Strip */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .gallery-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 4 / 3;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.84));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Signature Showcase */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    @media (min-width: 720px) {
+      .sig-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sig-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(29, 25, 23, 0.05);
+    }
+    @media (min-width: 520px) {
+      .sig-card { flex-direction: row; }
+    }
+
+    .sig-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    @media (min-width: 520px) {
+      .sig-img { width: 170px; height: auto; }
+    }
+
+    .sig-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .sig-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: #fdecec;
+      color: var(--crimson);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .sig-body h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .sig-body p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .sig-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--crimson);
+      margin-top: 2px;
+    }
+
+    /* Menu Category Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      min-width: 0;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border-warm);
+      background: #fff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .menu-item {
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .menu-item.hidden { display: none; }
+
+    .menu-info h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .menu-cat-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f3ede4;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .menu-info p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .menu-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--crimson);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Event Banner */
+    .event-box {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 720px) {
+      .event-box { grid-template-columns: 1.4fr 1fr; align-items: center; }
+    }
+
+    .event-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .event-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: var(--crimson);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 13px 18px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    /* Location & Info */
+    .loc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 760px) {
+      .loc-grid { grid-template-columns: 1.15fr 1fr; align-items: start; }
+    }
+
+    .map-card {
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .map-footer {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border-warm);
+      font-size: 13px;
+    }
+
+    .map-link {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .info-row {
+      display: grid;
+      gap: 4px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-warm);
+    }
+    .info-row:last-child { padding-bottom: 0; border-bottom: none; }
+
+    .info-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .info-val {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-dark);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: rgba(248, 244, 238, 0.72);
+      padding: 28px 18px;
+      font-size: 12.5px;
+      line-height: 1.7;
+      text-align: center;
+    }
+    footer strong { color: #fff; }
+
+    /* Floating Bottom Bar (hanadon.co.kr signature pill) */
+    .floating-bar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 60;
+      width: calc(100% - 24px);
+      max-width: 680px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: var(--shadow-float);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .float-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      min-width: 0;
+    }
+
+    .float-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fdecec;
+      color: var(--crimson);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .float-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .float-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--crimson);
+      white-space: nowrap;
+    }
+
+    .float-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .float-cta {
+      background: var(--crimson);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .float-top {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Franchise Popup Modal (hanadon.co.kr style) */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .popup-backdrop.open { display: flex; }
+
+    .popup-box {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(180deg, #191614 0%, #0e0c0b 100%);
+      color: #fff;
+      border: 1.5px solid rgba(212, 168, 83, 0.55);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .popup-head {
+      padding: 24px 20px 18px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(158, 11, 15, 0.42), transparent 70%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .popup-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f3d28a;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .popup-title {
+      font-family: 'Black Han Sans', 'Do Hyeon', sans-serif;
+      font-size: 32px;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #fff5d6 0%, #d4a853 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .popup-sub {
+      font-size: 13px;
+      color: rgba(248, 244, 238, 0.84);
+      line-height: 1.45;
+    }
+
+    .popup-body {
+      padding: 16px 18px 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .popup-row {
+      background: var(--crimson);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .popup-row strong {
+      color: #ffe3a8;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .popup-row span {
+      text-align: right;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .popup-cta {
+      margin-top: 6px;
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, #e0b660, #c49234);
+      color: #1a130b;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 10px;
+    }
+
+    .popup-foot {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0a0908;
+    }
+
+    .popup-foot button {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 12px 10px;
+      cursor: pointer;
+    }
+    .popup-foot button:first-child {
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .popup-foot button:last-child {
+      color: #fff;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Top Crimson Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-badge">수제<br>돈카츠</span>
+        <span class="brand-name">돈 프리미어</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#brand">SINCE 2021</a>
+        <a href="#signature">대표메뉴</a>
+        <a href="#menu">전 메뉴(21)</a>
+        <a href="#event">12월 이벤트·단체</a>
+        <a href="#location">오시는 길</a>
+        <a href="#top" id="openFranchiseNav">전수창업</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="assets/hero-katsu.png" alt="돈 프리미어 수제 히레카츠와 치즈카츠" class="hero-bg" />
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker">SAMSUNG MEDICAL CENTER · IRWON-DONG</div>
+      <div class="hero-title-row">
+        <div class="seal">2021부터<br>일원동<br>수제카츠</div>
+        <h1 class="hero-title">돈 프리미어</h1>
+      </div>
+      <p class="hero-sub">
+        프리미엄 <strong>얼룩도야지(YBD)</strong> 등심과 안심을 매일 직접 손질해 튀겨내는
+        일원동 수제 돈까스·돈카츠 전문점.<br>
+        육즙 가득한 고급 돈까스의 정석을 삼성서울병원 도보 5분 거리에서 만나보세요.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill accent">12월 생맥주·음료 1잔 무료</span>
+        <span class="hero-pill">네이버 별점 4.85</span>
+        <span class="hero-pill">최대 46인 단체석 · 대관</span>
+        <span class="hero-pill">와인 콜키지 병당 1만원</span>
+      </div>
+      <div class="hero-actions">
+        <a href="https://m.place.naver.com/restaurant/1067291443" class="btn-primary">네이버 예약 · 플레이스</a>
+        <a href="#menu" class="btn-ghost">전 메뉴 보기 (21종)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story & Real Store Photos -->
+  <section id="brand" class="section section-dark">
+    <div class="container">
+      <div class="section-label">SINCE 2021 · BRAND STORY</div>
+      <h2 class="section-title">겉은 바삭, 속은 촉촉한 일원동의 정성</h2>
+      <p class="section-desc">
+        삼성서울병원 인근과 대청역 사이, 2021년부터 한결같이 지켜온 돈 프리미어의 세 가지 약속입니다.
+      </p>
+
+      <div class="strength-grid">
+        <div class="strength-card">
+          <div class="strength-num">01 · PREMIUM PORK</div>
+          <h3>100% 얼룩도야지(YBD)</h3>
+          <p>매일 직접 손질하는 프리미엄 얼룩도야지 등심·안심과 통 모짜렐라 치즈로 기름기 부담 없이 담백한 수제 카츠를 만듭니다.</p>
+        </div>
+        <div class="strength-card">
+          <div class="strength-num">02 · ALL-ROUND DINING</div>
+          <h3>돈카츠부터 파스타·함박까지</h3>
+          <p>300g 수제 함박스테이크, 해산물 토마토·로제 스파게티, 따뜻한 어묵우동과 냉모밀까지 갖춰 어르신부터 아이까지 함께 즐기기 좋습니다.</p>
+        </div>
+        <div class="strength-card">
+          <div class="strength-num">03 · GATHERING &amp; WINE</div>
+          <h3>46인 단체석 · 25인+ 대관</h3>
+          <p>최대 46인 단체석과 25명 이상 대관, 와인 콜키지(병당 10,000원, 주류 주문 필수 아님)를 지원해 회식·가족 모임에도 좋습니다.</p>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="photo-card">
+          <img src="assets/gmap-1.jpg" alt="돈 프리미어 매장 내부" />
+          <div class="photo-cap">모던하고 쾌적한 돈 프리미어 2층 매장 (최대 46인)</div>
+        </div>
+        <div class="photo-card">
+          <img src="assets/gmap-3.jpg" alt="돈 프리미어 등심앤안심" />
+          <div class="photo-cap">선홍빛 육즙이 살아있는 등심앤안심 정식</div>
+        </div>
+        <div class="photo-card">
+          <img src="assets/gmap-2.jpg" alt="돈 프리미어 치즈카츠" />
+          <div class="photo-cap">통 모짜렐라가 꽉 찬 100% 수제 치즈카츠</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature & Full Menu -->
+  <section id="signature" class="section">
+    <div class="container">
+      <div class="section-label">SIGNATURE MENU</div>
+      <h2 class="section-title">처음 오셨다면 이 메뉴부터</h2>
+      <p class="section-desc">가장 많은 사랑을 받는 돈 프리미어의 대표 조합입니다.</p>
+
+      <div class="sig-grid">
+        <article class="sig-card">
+          <img src="assets/gmap-3.jpg" alt="등심앤안심" class="sig-img" />
+          <div class="sig-body">
+            <span class="sig-tag">BEST · 반반</span>
+            <h3>등심앤안심</h3>
+            <p>고소한 얼룩도야지 등심과 부드러운 안심(히레)을 한 번에 즐기는 시그니처 세트.</p>
+            <div class="sig-price">15,900원</div>
+          </div>
+        </article>
+        <article class="sig-card">
+          <img src="assets/gmap-2.jpg" alt="치즈카츠" class="sig-img" />
+          <div class="sig-body">
+            <span class="sig-tag">인기 · 수제</span>
+            <h3>치즈카츠</h3>
+            <p>통 모짜렐라치즈와 얼룩도야지 등심이 만난 100% 수제 돈카츠.</p>
+            <div class="sig-price">14,900원</div>
+          </div>
+        </article>
+      </div>
+
+      <div id="menu" style="padding-top: 12px;">
+        <div class="section-label">FULL MENU · 21 ITEMS</div>
+        <h2 class="section-title">돈 프리미어 전 메뉴</h2>
+        <p class="section-desc">돈카츠, 스테이크·함박, 면·파스타, 사이드·주류까지 한눈에 보세요.</p>
+
+        <div class="tabs" role="tablist" aria-label="메뉴 카테고리">
+          <button class="tab-btn active" data-cat="all" type="button">전체 (21)</button>
+          <button class="tab-btn" data-cat="katsu" type="button">돈카츠 (9)</button>
+          <button class="tab-btn" data-cat="steak" type="button">스테이크·함박 (3)</button>
+          <button class="tab-btn" data-cat="noodle" type="button">면·파스타 (6)</button>
+          <button class="tab-btn" data-cat="side" type="button">사이드·주류 (3)</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- 돈카츠 9 -->
+          <div class="menu-item" data-cat="katsu">
+            <div class="menu-info">
+              <h4>히레카츠 <span class="menu-cat-pill">돈카츠</span></h4>
+              <p>얼룩도야지 안심으로 튀겨내 부드러운 식감의 대표 카츠</p>
+            </div>
+            <div class="menu-price">14,900원</div>
+          </div>
+          <div class="menu-item" data-cat="katsu">
+            <div class="menu-info">
+              <h4>등심카츠 <span class="menu-cat-pill">돈카츠</span></h4>
+              <p>겉은 바삭하고 속은 촉촉한 YBD 얼룩도야지 정통 등심</p>
+            </div>
+            <div class="menu-price">13,900원</div>
+          </div>
+          <div class="menu-item" data-cat="katsu">
+            <div class="menu-info">
+              <h4>치즈카츠 <span class="menu-cat-pill">돈카츠</span></h4>
+              <p>통 모짜렐라치즈와 얼룩도야지 등심이 만난 100% 수제 돈카츠</p>
+            </div>
+            <div class="menu-price">14,900원</div>
+          </div>
+          <div class="menu-item" data-cat="katsu">
+            <div class="menu-info">
+              <h4>치즈앤등심 <span class="menu-cat-pill">돈카츠</span></h4>
+              <p>고소한 통 모짜렐라 치즈카츠와 바삭한 등심카츠 반반</p>
+            </div>
+            <div class="menu-price">14,900원</div>
+          </div>
+          <div class="menu-item" data-cat="katsu">
+            <div class="menu-info">
+              <h4>등심앤안심 <span class="menu-cat-pill">돈카츠</span></h4>
+              <p>등심의 고소함과 안심의 부드러움을 함께 즐기는 세트</p>
+            </div>
+            <div class="menu-price">15,900원</div>
+          </div>
+          <div class="menu-item" data-cat="katsu">
+            <div class="menu-info">
+              <h4>치즈앤안심 <span class="menu-cat-pill">돈카츠</span></h4>
+              <p>치즈카츠와 부드러운 히레카츠가 어우러진 인기 조합</p>
+            </div>
+            <div class="menu-price">15,900원</div>
+          </div>
+          <div class="menu-item" data-cat="katsu">
+            <div class="menu-info">
+              <h4>헬인더돈 <span class="menu-cat-pill">돈카츠</span></h4>
+              <p>화끈하고 중독성 있는 매운 특제 소스의 스페셜 돈카츠</p>
+            </div>
+            <div class="menu-price">14,900원</div>
+          </div>
+          <div class="menu-item" data-cat="katsu">
+            <div class="menu-info">
+              <h4>경양식카츠 <span class="menu-cat-pill">돈카츠</span></h4>
+              <p>직접 끓인 수제 경양식 소스를 듬뿍 올린 클래식 돈까스</p>
+            </div>
+            <div class="menu-price">14,900원</div>
+          </div>
+          <div class="menu-item" data-cat="katsu">
+            <div class="menu-info">
+              <h4>카레우동 앤 등심카츠 <span class="menu-cat-pill">돈카츠</span></h4>
+              <p>진한 일본식 카레우동과 바삭한 등심카츠의 든든한 구성</p>
+            </div>
+            <div class="menu-price">14,900원</div>
+          </div>
+
+          <!-- 스테이크·함박 3 -->
+          <div class="menu-item" data-cat="steak">
+            <div class="menu-info">
+              <h4>함박스테이크 <span class="menu-cat-pill">스테이크·함박</span></h4>
+              <p>300g 두툼하게 빚어낸 육즙 가득 100% 수제 함박스테이크</p>
+            </div>
+            <div class="menu-price">13,900원</div>
+          </div>
+          <div class="menu-item" data-cat="steak">
+            <div class="menu-info">
+              <h4>함박앤목살스테이크 <span class="menu-cat-pill">스테이크·함박</span></h4>
+              <p>수제 함박 150g + 한돈 목살 스테이크 + 밥 + 수제소스</p>
+            </div>
+            <div class="menu-price">14,900원</div>
+          </div>
+          <div class="menu-item" data-cat="steak">
+            <div class="menu-info">
+              <h4>사무라이목살스테이크 <span class="menu-cat-pill">스테이크·함박</span></h4>
+              <p>한돈 목살 225g을 특제 소스로 구워낸 시그니처 스테이크</p>
+            </div>
+            <div class="menu-price">16,900원</div>
+          </div>
+
+          <!-- 면·파스타 6 -->
+          <div class="menu-item" data-cat="noodle">
+            <div class="menu-info">
+              <h4>해산물토마토스파게티 <span class="menu-cat-pill">면·파스타</span></h4>
+              <p>신선한 해산물과 깊은 풍미의 토마토 소스가 어우러진 파스타</p>
+            </div>
+            <div class="menu-price">13,000원</div>
+          </div>
+          <div class="menu-item" data-cat="noodle">
+            <div class="menu-info">
+              <h4>해산물로제스파게티 <span class="menu-cat-pill">면·파스타</span></h4>
+              <p>부드러운 크림과 토마토의 조화가 돋보이는 해산물 로제 파스타</p>
+            </div>
+            <div class="menu-price">13,000원</div>
+          </div>
+          <div class="menu-item" data-cat="noodle">
+            <div class="menu-info">
+              <h4>어묵우동 <span class="menu-cat-pill">면·파스타</span></h4>
+              <p>추운 날 든든하게 즐기는 따뜻한 어묵과 진한 가쓰오 육수</p>
+            </div>
+            <div class="menu-price">9,000원</div>
+          </div>
+          <div class="menu-item" data-cat="noodle">
+            <div class="menu-info">
+              <h4>우동 <span class="menu-cat-pill">면·파스타</span></h4>
+              <p>깔끔하고 깊은 감칠맛의 정통 일본식 온우동</p>
+            </div>
+            <div class="menu-price">9,000원</div>
+          </div>
+          <div class="menu-item" data-cat="noodle">
+            <div class="menu-info">
+              <h4>냉우동 <span class="menu-cat-pill">면·파스타</span></h4>
+              <p>탱글하고 쫄깃한 면발을 시원한 쯔유에 즐기는 냉우동</p>
+            </div>
+            <div class="menu-price">9,000원</div>
+          </div>
+          <div class="menu-item" data-cat="noodle">
+            <div class="menu-info">
+              <h4>냉모밀 <span class="menu-cat-pill">면·파스타</span></h4>
+              <p>살얼음 동동 띄운 진한 육수에 즐기는 개운한 냉모밀</p>
+            </div>
+            <div class="menu-price">9,000원</div>
+          </div>
+
+          <!-- 사이드·주류 3 -->
+          <div class="menu-item" data-cat="side">
+            <div class="menu-info">
+              <h4>부라타치즈 샐러드 <span class="menu-cat-pill">사이드·주류</span></h4>
+              <p>신선한 채소 위에 크리미한 통 부라타치즈를 올린 샐러드</p>
+            </div>
+            <div class="menu-price">15,000원</div>
+          </div>
+          <div class="menu-item" data-cat="side">
+            <div class="menu-info">
+              <h4>아사히 생맥주 <span class="menu-cat-pill">사이드·주류</span></h4>
+              <p>부드러운 엔젤링 거품이 살아있는 시원한 아사히 생맥주</p>
+            </div>
+            <div class="menu-price">6,900원</div>
+          </div>
+          <div class="menu-item" data-cat="side">
+            <div class="menu-info">
+              <h4>카스 생맥주 500cc <span class="menu-cat-pill">사이드·주류</span></h4>
+              <p>바삭한 돈카츠와 환상 궁합을 자랑하는 시원한 생맥주</p>
+            </div>
+            <div class="menu-price">5,000원</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- December Event & Group Dining -->
+  <section id="event" class="section section-crimson">
+    <div class="container">
+      <div class="section-label">DECEMBER SPECIAL · GROUP DINING</div>
+      <h2 class="section-title">12월 방문 감사 이벤트 &amp; 연말 모임 안내</h2>
+      <p class="section-desc">연말연시 12/25 성탄절·1/1 신정 모두 휴무 없이 정상 영업합니다.</p>
+
+      <div class="event-box">
+        <ul class="event-list">
+          <li>🍺 <strong>12월 이벤트</strong> — 카스 생맥주 300cc 또는 커피·녹차·탄산음료 1잔 무료 (12/31까지)</li>
+          <li>🥂 <strong>와인 콜키지</strong> — 병당 10,000원 (별도 주류 주문 필수 아님)</li>
+          <li>👥 <strong>단체석 · 대관</strong> — 최대 46인석 완비, 25명 이상 단체 대관 가능</li>
+          <li>🎂 <strong>생일 · 기념일</strong> — 예약 시 기념일 혜택 문의 가능</li>
+        </ul>
+        <div class="event-cta-group">
+          <a href="https://m.place.naver.com/restaurant/1067291443" class="btn-white">네이버 예약 바로가기</a>
+          <a href="https://pf.kakao.com/_TzNNxj" class="btn-outline-white">카카오톡 채널 쿠폰 받기</a>
+          <a href="tel:0234116231" class="btn-outline-white">전화 문의 · 02-3411-6231</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Hours -->
+  <section id="location" class="section">
+    <div class="container">
+      <div class="section-label">LOCATION &amp; HOURS</div>
+      <h2 class="section-title">오시는 길 및 영업시간</h2>
+      <p class="section-desc">삼성서울병원 도보 5분, 대청역 인근 일원로9길 22 2층에 위치해 있습니다.</p>
+
+      <div class="loc-grid">
+        <div class="map-card">
+          <iframe
+            src="https://maps.google.com/maps?q=37.489680,127.083335&z=16&output=embed" loading="lazy"
+            style="width:100%;height:250px;border:0;display:block"
+            title="돈 프리미어 위치 지도"
+          ></iframe>
+          <div class="map-footer">
+            <span>서울 강남구 일원로9길 22, 2층 (일원동 666)</span>
+            <a href="https://maps.google.com/?cid=16795738444839613969" class="map-link">지도 앱에서 열기 ↗</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-row">
+            <span class="info-label">영업시간</span>
+            <span class="info-val">
+              화~일 <strong>11:00 – 21:00</strong><br />
+              브레이크타임 15:00 – 17:00 · 라스트오더 20:30<br />
+              매주 월요일 정기휴무 (12/25·1/1 정상영업)
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">전화번호</span>
+            <span class="info-val"><a href="tel:0234116231"><strong>02-3411-6231</strong></a> (스마트플레이스 0507-1355-6231)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">편의시설 · 주차</span>
+            <span class="info-val">무선 인터넷(Wi-Fi) · 유아의자 · 1인석 · 남/녀 화장실 구분 · 포장/배달 · 건물 1층 무료 주차(1대) · 제로페이/지역화폐</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">SNS · 채널</span>
+            <span class="info-val">
+              <a href="https://www.instagram.com/donpremier88/" style="color:var(--crimson);font-weight:700;">인스타그램 @donpremier88</a> ·
+              <a href="https://pf.kakao.com/_TzNNxj" style="color:var(--crimson);font-weight:700;">카카오톡 채널</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <strong>돈 프리미어 (Donpremier)</strong><br />
+    서울특별시 강남구 일원로9길 22, 2층 (일원동 666) · 대표전화 02-3411-6231<br />
+    © 돈 프리미어. All rights reserved.
+  </footer>
+
+  <!-- Floating Bottom Pill (hanadon.co.kr style) -->
+  <div class="floating-bar">
+    <a href="tel:0234116231" class="float-item">
+      <span class="float-icon">📞</span>
+      <span class="float-text">
+        <span class="float-title">예약 · 단체 문의</span>
+        <span class="float-sub">02-3411-6231 · 화~일</span>
+      </span>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+      <a href="https://m.place.naver.com/restaurant/1067291443" target="_blank" rel="noopener" class="float-cta">네이버 예약</a>
+      <a href="#top" class="float-top" aria-label="맨 위로">↑</a>
+    </div>
+  </div>
+
+  <!-- Franchise Popup Modal -->
+  <div class="popup-backdrop" id="franchisePopup" role="dialog" aria-modal="true" aria-labelledby="franchisePopupTitle">
+    <div class="popup-box">
+      <div class="popup-head">
+        <div class="popup-eyebrow">2021년부터 검증된 일원동 수제 돈카츠</div>
+        <h2 class="popup-title" id="franchisePopupTitle">전수창업 안내</h2>
+        <p class="popup-sub">가맹비·로열티 부담 없이<br>돈 프리미어의 실전 노하우를 그대로 전수합니다</p>
+      </div>
+      <div class="popup-body">
+        <div class="popup-row">
+          <strong>검증된 맛</strong>
+          <span>네이버 평점 4.85 · 리뷰 200+</span>
+        </div>
+        <div class="popup-row">
+          <strong>전수 범위</strong>
+          <span>YBD 얼룩도야지 손질·튀김·소스</span>
+        </div>
+        <div class="popup-row">
+          <strong>메뉴 구성</strong>
+          <span>돈카츠·치즈카츠·함박·파스타</span>
+        </div>
+        <div class="popup-row">
+          <strong>상담 문의</strong>
+          <span>02-3411-6231 (화~일 11~21시)</span>
+        </div>
+        <a href="tel:0234116231" class="popup-cta">전수창업 전화 상담하기</a>
+      </div>
+      <div class="popup-foot">
+        <button type="button" id="hidePopupToday">1일 동안 보지 않음</button>
+        <button type="button" id="closePopup">닫기 ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        menuItems.forEach((item) => {
+          const show = cat === 'all' || item.dataset.cat === cat;
+          item.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    const popup = document.getElementById('franchisePopup');
+    const closeBtn = document.getElementById('closePopup');
+    const hideTodayBtn = document.getElementById('hidePopupToday');
+    const openNavBtn = document.getElementById('openFranchiseNav');
+    const HIDE_KEY = 'donpremier_franchise_hide_until';
+
+    function showPopup() {
+      popup.classList.add('open');
+    }
+    function hidePopup() {
+      popup.classList.remove('open');
+    }
+
+    try {
+      const hiddenUntil = Number(localStorage.getItem(HIDE_KEY) || 0);
+      if (Date.now() > hiddenUntil) {
+        showPopup();
+      }
+    } catch (e) {
+      showPopup();
+    }
+
+    closeBtn.addEventListener('click', hidePopup);
+    popup.addEventListener('click', (e) => {
+      if (e.target === popup) hidePopup();
+    });
+    hideTodayBtn.addEventListener('click', () => {
+      try {
+        localStorage.setItem(HIDE_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
+      } catch (e) {}
+      hidePopup();
+    });
+    openNavBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      showPopup();
+    });
+  </script>
+</body>
+</html>
