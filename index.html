@@ -760,7 +760,7 @@
       flex-shrink: 0;
     }
 
-    /* Franchise Popup Modal (hanadon.co.kr style) */
+    /* Popup Modal (hanadon.co.kr style) */
     .popup-backdrop {
       position: fixed;
       inset: 0;
@@ -771,8 +771,27 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
+      overflow-y: auto;
     }
     .popup-backdrop.open { display: flex; }
+
+    .popup-grid {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .popup-grid {
+        max-width: 790px;
+        flex-direction: row;
+        align-items: stretch;
+      }
+    }
 
     .popup-box {
       width: 100%;
@@ -783,6 +802,28 @@
       border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .popup-box.is-hidden {
+      display: none;
+    }
+
+    .popup-box.event-theme {
+      border-color: rgba(243, 210, 138, 0.78);
+    }
+
+    .popup-box.event-theme .popup-head {
+      background: radial-gradient(circle at top, rgba(212, 168, 83, 0.32), rgba(158, 11, 15, 0.3) 65%, transparent 85%);
+    }
+
+    .popup-body {
+      padding: 16px 18px 18px;
+      display: grid;
+      gap: 8px;
+      flex: 1;
+      align-content: start;
     }
 
     .popup-head {
@@ -814,12 +855,6 @@
       font-size: 13px;
       color: rgba(248, 244, 238, 0.84);
       line-height: 1.45;
-    }
-
-    .popup-body {
-      padding: 16px 18px 18px;
-      display: grid;
-      gap: 8px;
     }
 
     .popup-row {
@@ -1271,36 +1306,67 @@
     </div>
   </div>
 
-  <!-- Franchise Popup Modal -->
-  <div class="popup-backdrop" id="franchisePopup" role="dialog" aria-modal="true" aria-labelledby="franchisePopupTitle">
-    <div class="popup-box">
-      <div class="popup-head">
-        <div class="popup-eyebrow">2021년부터 검증된 일원동 수제 돈카츠</div>
-        <h2 class="popup-title" id="franchisePopupTitle">전수창업 안내</h2>
-        <p class="popup-sub">가맹비·로열티 부담 없이<br>돈 프리미어의 실전 노하우를 그대로 전수합니다</p>
+  <!-- Popup Modals -->
+  <div class="popup-backdrop" id="popupOverlay" role="dialog" aria-modal="true" aria-label="안내 팝업">
+    <div class="popup-grid">
+      <!-- 12월 이벤트 팝업 -->
+      <div class="popup-box event-theme" id="eventPopup">
+        <div class="popup-head">
+          <div class="popup-eyebrow">2026.12.01 ~ 12.31 · 연말연시 정상영업</div>
+          <h2 class="popup-title">12월 방문 감사 이벤트</h2>
+          <p class="popup-sub">돈 프리미어를 찾아주시는<br>모든 방문 고객님께 드리는 연말 혜택</p>
+        </div>
+        <div class="popup-body">
+          <div class="popup-row">
+            <strong>대상</strong>
+            <span>매장 방문 고객 전원</span>
+          </div>
+          <div class="popup-row">
+            <strong>혜택</strong>
+            <span>카스 생맥주 300cc 또는 커피·녹차·탄산음료 1잔 무료 (1인 1잔)</span>
+          </div>
+          <div class="popup-row">
+            <strong>운영 안내</strong>
+            <span>12/25·1/1 정상영업 (성인 주류 제공)</span>
+          </div>
+          <a href="https://m.place.naver.com/restaurant/1067291443" target="_blank" rel="noopener" class="popup-cta">네이버 예약하고 방문하기</a>
+        </div>
+        <div class="popup-foot">
+          <button type="button" id="hideEventToday">1일 동안 보지 않음</button>
+          <button type="button" id="closeEventPopup">닫기 ✕</button>
+        </div>
       </div>
-      <div class="popup-body">
-        <div class="popup-row">
-          <strong>검증된 맛</strong>
-          <span>네이버 평점 4.85 · 리뷰 200+</span>
+
+      <!-- 전수창업 팝업 -->
+      <div class="popup-box" id="franchisePopup">
+        <div class="popup-head">
+          <div class="popup-eyebrow">2021년부터 검증된 일원동 수제 돈카츠</div>
+          <h2 class="popup-title" id="franchisePopupTitle">전수창업 안내</h2>
+          <p class="popup-sub">가맹비·로열티 부담 없이<br>돈 프리미어의 실전 노하우를 그대로 전수합니다</p>
         </div>
-        <div class="popup-row">
-          <strong>전수 범위</strong>
-          <span>YBD 얼룩도야지 손질·튀김·소스</span>
+        <div class="popup-body">
+          <div class="popup-row">
+            <strong>검증된 맛</strong>
+            <span>네이버 평점 4.85 · 리뷰 200+</span>
+          </div>
+          <div class="popup-row">
+            <strong>전수 범위</strong>
+            <span>YBD 얼룩도야지 손질·튀김·소스</span>
+          </div>
+          <div class="popup-row">
+            <strong>메뉴 구성</strong>
+            <span>돈카츠·치즈카츠·함박·파스타</span>
+          </div>
+          <div class="popup-row">
+            <strong>상담 문의</strong>
+            <span>02-3411-6231 (화~일 11~21시)</span>
+          </div>
+          <a href="tel:0234116231" class="popup-cta">전수창업 전화 상담하기</a>
         </div>
-        <div class="popup-row">
-          <strong>메뉴 구성</strong>
-          <span>돈카츠·치즈카츠·함박·파스타</span>
+        <div class="popup-foot">
+          <button type="button" id="hidePopupToday">1일 동안 보지 않음</button>
+          <button type="button" id="closePopup">닫기 ✕</button>
         </div>
-        <div class="popup-row">
-          <strong>상담 문의</strong>
-          <span>02-3411-6231 (화~일 11~21시)</span>
-        </div>
-        <a href="tel:0234116231" class="popup-cta">전수창업 전화 상담하기</a>
-      </div>
-      <div class="popup-foot">
-        <button type="button" id="hidePopupToday">1일 동안 보지 않음</button>
-        <button type="button" id="closePopup">닫기 ✕</button>
       </div>
     </div>
   </div>
@@ -1320,41 +1386,94 @@
       });
     });
 
-    const popup = document.getElementById('franchisePopup');
+    const overlay = document.getElementById('popupOverlay');
+    const eventPopup = document.getElementById('eventPopup');
+    const franchisePopup = document.getElementById('franchisePopup');
+    const closeEventBtn = document.getElementById('closeEventPopup');
+    const hideEventTodayBtn = document.getElementById('hideEventToday');
     const closeBtn = document.getElementById('closePopup');
     const hideTodayBtn = document.getElementById('hidePopupToday');
     const openNavBtn = document.getElementById('openFranchiseNav');
-    const HIDE_KEY = 'donpremier_franchise_hide_until';
 
-    function showPopup() {
-      popup.classList.add('open');
-    }
-    function hidePopup() {
-      popup.classList.remove('open');
-    }
+    const EVENT_HIDE_KEY = 'donpremier_event_hide_until';
+    const FRANCHISE_HIDE_KEY = 'donpremier_franchise_hide_until';
 
-    try {
-      const hiddenUntil = Number(localStorage.getItem(HIDE_KEY) || 0);
-      if (Date.now() > hiddenUntil) {
-        showPopup();
+    function shouldShow(key) {
+      try {
+        return Date.now() > Number(localStorage.getItem(key) || 0);
+      } catch (e) {
+        return true;
       }
-    } catch (e) {
-      showPopup();
     }
 
-    closeBtn.addEventListener('click', hidePopup);
-    popup.addEventListener('click', (e) => {
-      if (e.target === popup) hidePopup();
+    const popupState = {
+      event: shouldShow(EVENT_HIDE_KEY),
+      franchise: shouldShow(FRANCHISE_HIDE_KEY),
+    };
+
+    function syncPopups() {
+      const isWide = window.innerWidth >= 820;
+      let showEvent = false;
+      let showFranchise = false;
+
+      if (isWide) {
+        showEvent = popupState.event;
+        showFranchise = popupState.franchise;
+      } else {
+        if (popupState.event) {
+          showEvent = true;
+        } else if (popupState.franchise) {
+          showFranchise = true;
+        }
+      }
+
+      eventPopup.classList.toggle('is-hidden', !showEvent);
+      franchisePopup.classList.toggle('is-hidden', !showFranchise);
+      overlay.classList.toggle('open', showEvent || showFranchise);
+    }
+
+    syncPopups();
+    window.addEventListener('resize', syncPopups);
+
+    closeEventBtn.addEventListener('click', () => {
+      popupState.event = false;
+      syncPopups();
+    });
+    hideEventTodayBtn.addEventListener('click', () => {
+      try {
+        localStorage.setItem(EVENT_HIDE_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
+      } catch (e) {}
+      popupState.event = false;
+      syncPopups();
+    });
+
+    closeBtn.addEventListener('click', () => {
+      popupState.franchise = false;
+      syncPopups();
     });
     hideTodayBtn.addEventListener('click', () => {
       try {
-        localStorage.setItem(HIDE_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
+        localStorage.setItem(FRANCHISE_HIDE_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
       } catch (e) {}
-      hidePopup();
+      popupState.franchise = false;
+      syncPopups();
     });
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay || e.target.classList.contains('popup-grid')) {
+        popupState.event = false;
+        popupState.franchise = false;
+        syncPopups();
+      }
+    });
+
     openNavBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      showPopup();
+      if (window.innerWidth < 820) {
+        popupState.event = false;
+      }
+      popupState.franchise = true;
+      syncPopups();
     });
   </script>
 </body>
