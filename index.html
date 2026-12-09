@@ -657,6 +657,68 @@
       gap: 10px;
     }
 
+    /* KakaoTalk Channel QR */
+    .kakao-qr-card {
+      margin-top: 20px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px 26px;
+    }
+
+    .kakao-qr-figure {
+      flex: 0 0 auto;
+      display: block;
+      width: 220px;
+      max-width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .kakao-qr-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .kakao-qr-text {
+      flex: 1 1 260px;
+      min-width: 220px;
+      display: grid;
+      gap: 8px;
+      color: #fff;
+    }
+
+    .kakao-qr-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .kakao-qr-text strong {
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .kakao-qr-text p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .kakao-qr-text .btn-white {
+      justify-self: start;
+      padding: 11px 20px;
+    }
+
     .btn-white {
       display: inline-flex;
       align-items: center;
@@ -1314,6 +1376,19 @@
           <a href="https://m.place.naver.com/restaurant/1067291443" class="btn-white">네이버 예약 바로가기</a>
           <a href="https://pf.kakao.com/_TzNNxj" class="btn-outline-white">카카오톡 채널 쿠폰 받기</a>
           <a href="tel:0234116231" class="btn-outline-white">전화 문의 · 02-3411-6231</a>
+        </div>
+      </div>
+
+      <!-- KakaoTalk channel QR -->
+      <div class="kakao-qr-card">
+        <a class="kakao-qr-figure" href="https://pf.kakao.com/_TzNNxj" aria-label="돈 프리미어 카카오톡 채널 열기">
+          <img src="assets/kakao-channel-qr.png" alt="돈 프리미어 카카오톡 채널 추가 QR" width="600" height="660" loading="lazy" />
+        </a>
+        <div class="kakao-qr-text">
+          <div class="kakao-qr-eyebrow">KAKAOTALK CHANNEL</div>
+          <strong>카카오톡 채널 추가하고 12월 이벤트 소식 받기</strong>
+          <p>휴대폰 카메라로 QR을 스캔하거나 <strong>@donpremier</strong>를 검색하면 바로 친구 추가됩니다. 새 이벤트·쿠폰 소식을 가장 먼저 받아보세요.</p>
+          <a href="https://pf.kakao.com/_TzNNxj" class="btn-white">카카오톡 채널 추가</a>
         </div>
       </div>
     </div>
