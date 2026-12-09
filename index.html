@@ -712,11 +712,20 @@
       font-size: 13.5px;
       line-height: 1.6;
       color: rgba(255, 255, 255, 0.82);
+      max-width: 560px;
     }
 
     .kakao-qr-text .btn-white {
       justify-self: start;
       padding: 11px 20px;
+    }
+
+    @media (max-width: 480px) {
+      .kakao-qr-card { padding: 18px 16px; gap: 16px; }
+      .kakao-qr-figure { width: 200px; }
+      .kakao-qr-text { min-width: 0; }
+      .kakao-qr-text strong { font-size: 16px; }
+      .kakao-qr-text .btn-white { justify-self: stretch; }
     }
 
     .btn-white {
