@@ -1091,7 +1091,6 @@
         <a href="#menu">전 메뉴(21)</a>
         <a href="#event">12월 이벤트·단체</a>
         <a href="#location">오시는 길</a>
-        <a href="#top" id="openFranchiseNav">전수창업</a>
       </nav>
     </div>
   </header>
@@ -1506,38 +1505,6 @@
           <button type="button" id="closeEventPopup">닫기 ✕</button>
         </div>
       </div>
-
-      <!-- 전수창업 팝업 -->
-      <div class="popup-box" id="franchisePopup">
-        <div class="popup-head">
-          <div class="popup-eyebrow">2021년부터 검증된 일원동 수제 돈카츠</div>
-          <h2 class="popup-title" id="franchisePopupTitle">전수창업 안내</h2>
-          <p class="popup-sub">가맹비·로열티 부담 없이<br>돈 프리미어의 실전 노하우를 그대로 전수합니다</p>
-        </div>
-        <div class="popup-body">
-          <div class="popup-row">
-            <strong>검증된 맛</strong>
-            <span>네이버 평점 4.85 · 리뷰 200+</span>
-          </div>
-          <div class="popup-row">
-            <strong>전수 범위</strong>
-            <span>YBD 얼룩도야지 손질·튀김·소스</span>
-          </div>
-          <div class="popup-row">
-            <strong>메뉴 구성</strong>
-            <span>돈카츠·치즈카츠·함박·파스타</span>
-          </div>
-          <div class="popup-row">
-            <strong>상담 문의</strong>
-            <span>010-6297-6231 (월~일 10~21시)</span>
-          </div>
-          <a href="tel:01062976231" class="popup-cta">전수창업 전화 상담하기</a>
-        </div>
-        <div class="popup-foot">
-          <button type="button" id="hidePopupToday">1일 동안 보지 않음</button>
-          <button type="button" id="closePopup">닫기 ✕</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -1558,15 +1525,10 @@
 
     const overlay = document.getElementById('popupOverlay');
     const eventPopup = document.getElementById('eventPopup');
-    const franchisePopup = document.getElementById('franchisePopup');
     const closeEventBtn = document.getElementById('closeEventPopup');
     const hideEventTodayBtn = document.getElementById('hideEventToday');
-    const closeBtn = document.getElementById('closePopup');
-    const hideTodayBtn = document.getElementById('hidePopupToday');
-    const openNavBtn = document.getElementById('openFranchiseNav');
 
     const EVENT_HIDE_KEY = 'donpremier_event_hide_until';
-    const FRANCHISE_HIDE_KEY = 'donpremier_franchise_hide_until';
 
     function shouldShow(key) {
       try {
@@ -1578,32 +1540,14 @@
 
     const popupState = {
       event: shouldShow(EVENT_HIDE_KEY),
-      franchise: shouldShow(FRANCHISE_HIDE_KEY),
     };
 
     function syncPopups() {
-      const isWide = window.innerWidth >= 820;
-      let showEvent = false;
-      let showFranchise = false;
-
-      if (isWide) {
-        showEvent = popupState.event;
-        showFranchise = popupState.franchise;
-      } else {
-        if (popupState.event) {
-          showEvent = true;
-        } else if (popupState.franchise) {
-          showFranchise = true;
-        }
-      }
-
-      eventPopup.classList.toggle('is-hidden', !showEvent);
-      franchisePopup.classList.toggle('is-hidden', !showFranchise);
-      overlay.classList.toggle('open', showEvent || showFranchise);
+      eventPopup.classList.toggle('is-hidden', !popupState.event);
+      overlay.classList.toggle('open', popupState.event);
     }
 
     syncPopups();
-    window.addEventListener('resize', syncPopups);
 
     closeEventBtn.addEventListener('click', () => {
       popupState.event = false;
@@ -1617,33 +1561,11 @@
       syncPopups();
     });
 
-    closeBtn.addEventListener('click', () => {
-      popupState.franchise = false;
-      syncPopups();
-    });
-    hideTodayBtn.addEventListener('click', () => {
-      try {
-        localStorage.setItem(FRANCHISE_HIDE_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
-      } catch (e) {}
-      popupState.franchise = false;
-      syncPopups();
-    });
-
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay || e.target.classList.contains('popup-grid')) {
         popupState.event = false;
-        popupState.franchise = false;
         syncPopups();
       }
-    });
-
-    openNavBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (window.innerWidth < 820) {
-        popupState.event = false;
-      }
-      popupState.franchise = true;
-      syncPopups();
     });
   </script>
 </body>
