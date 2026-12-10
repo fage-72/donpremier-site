@@ -157,6 +157,17 @@
       flex-shrink: 0;
     }
 
+    .brand-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
     .brand-badge {
       display: inline-flex;
       align-items: center;
@@ -349,6 +360,42 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
+    /* Hero Character Badge */
+    .hero-char {
+      position: absolute;
+      z-index: 2;
+      right: clamp(20px, 3.5vw, 48px);
+      bottom: 38px;
+      width: 172px;
+      margin: 0;
+      text-align: center;
+      display: none;
+      pointer-events: none;
+    }
+    @media (min-width: 1040px) {
+      .hero-char { display: block; }
+    }
+
+    .hero-char img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid rgba(212, 168, 83, 0.9);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 8px rgba(158, 11, 15, 0.22);
+    }
+
+    .hero-char figcaption {
+      margin-top: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
     /* Section Base */
     .section {
       padding: 48px 18px;
@@ -469,6 +516,56 @@
       color: #fff;
       font-size: 13px;
       font-weight: 600;
+    }
+
+    /* Brand Character Panel */
+    .character-panel {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(120deg, rgba(158, 11, 15, 0.32), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(212, 168, 83, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    @media (min-width: 760px) {
+      .character-panel { grid-template-columns: 300px 1fr; gap: 30px; padding: 24px; }
+    }
+
+    .character-figure { margin: 0; }
+
+    .character-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+    @media (min-width: 760px) {
+      .character-figure img { aspect-ratio: 1 / 1; }
+    }
+
+    .character-copy .section-label { margin-bottom: 8px; }
+
+    .character-copy h3 {
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: clamp(20px, 3.4vw, 26px);
+      line-height: 1.3;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .character-copy p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(248, 244, 238, 0.82);
+      max-width: 560px;
     }
 
     /* Signature Showcase */
@@ -1082,6 +1179,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand-mark">
+        <picture>
+          <source srcset="assets/character-tonkatsu.webp" type="image/webp" />
+          <img src="assets/character-tonkatsu.jpg" alt="돈 프리미어 등심카츠 캐릭터" class="brand-avatar" width="60" height="60" />
+        </picture>
         <span class="brand-badge">수제<br>돈카츠</span>
         <span class="brand-name">돈 프리미어</span>
       </a>
@@ -1099,6 +1200,13 @@
   <section class="hero">
     <img src="assets/hero-katsu.png" alt="돈 프리미어 수제 히레카츠와 치즈카츠" class="hero-bg" />
     <div class="hero-overlay"></div>
+    <figure class="hero-char">
+      <picture>
+        <source srcset="assets/character-tonkatsu.webp" type="image/webp" />
+        <img src="assets/character-tonkatsu.jpg" alt="등심카츠를 먹는 돈 프리미어 붉은 캐릭터" width="1000" height="1000" />
+      </picture>
+      <figcaption>Don Premier Character</figcaption>
+    </figure>
     <div class="hero-inner">
       <div class="hero-kicker">SAMSUNG MEDICAL CENTER · IRWON-DONG</div>
       <div class="hero-title-row">
@@ -1162,6 +1270,20 @@
         <div class="photo-card">
           <img src="assets/gmap-2.jpg" alt="돈 프리미어 치즈카츠" />
           <div class="photo-cap">통 모짜렐라가 꽉 찬 100% 수제 치즈카츠</div>
+        </div>
+      </div>
+
+      <div class="character-panel">
+        <figure class="character-figure">
+          <picture>
+            <source srcset="assets/character-tonkatsu.webp" type="image/webp" />
+            <img src="assets/character-tonkatsu.jpg" alt="등심카츠를 먹는 돈 프리미어 붉은 등심카츠 캐릭터" width="1000" height="1000" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
+        <div class="character-copy">
+          <div class="section-label">OUR CHARACTER</div>
+          <h3>겉은 바삭, 속은 포근한 붉은 친구</h3>
+          <p>돈 프리미어의 대표 메뉴인 등심카츠 한 접시를 들고 나온 캐릭터입니다. 매일 손질해 튀겨내는 등심처럼 겉은 바삭하고 속은 포근한 모습으로, 매장과 온라인에서 돈 프리미어를 알리고 있습니다.</p>
         </div>
       </div>
     </div>
