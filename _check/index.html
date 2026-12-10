@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<title>responsive check</title>
+<style>
+  body { margin: 0; background: #2b2b2b; font-family: sans-serif; color: #fff; }
+  .row { display: flex; gap: 12px; padding: 12px; align-items: flex-start; }
+  .col { flex: 0 0 auto; }
+  .cap { font-size: 12px; margin-bottom: 4px; color: #ddd; }
+  iframe { border: 0; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="col"><div class="cap">390px · hero</div><iframe src="/?c=1" width="390" height="860"></iframe></div>
+  <div class="col"><div class="cap">390px · brand</div><iframe src="/?c=2#brand" width="390" height="860"></iframe></div>
+  <div class="col"><div class="cap">768px · hero</div><iframe src="/?c=3" width="768" height="860"></iframe></div>
+</div>
+<script>
+  try {
+    localStorage.setItem('donpremier_event_hide_until', String(Date.now() + 3600 * 1000));
+  } catch (e) {}
+</script>
+</body>
+</html>
