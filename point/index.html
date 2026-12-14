@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>돈 프리미어 포인트</title>
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="description" content="돈 프리미어 매장 전용 선결제 포인트 장부" />
+<meta name="theme-color" content="#3b2314" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="돈프 포인트" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<style>
+  :root {
+    --paper: #fbf5e9;
+    --paper-2: #f3e8d4;
+    --surface: #ffffff;
+    --surface-2: #fdf8ee;
+    --surface-3: #f6ecda;
+    --ink: #2a1c12;
+    --ink-2: #4b3524;
+    --muted: #8b7358;
+    --line: #e9dcc4;
+    --line-strong: #dcc9a8;
+    --gold: #b98427;
+    --gold-deep: #8a5f14;
+    --gold-soft: #f6e6c4;
+    --brown: #3b2517;
+    --brown-2: #4a2e1a;
+    --use: #b1522b;
+    --use-soft: #f8e3d8;
+    --ok: #2f7a56;
+    --shadow-1: 0 1px 2px rgba(58, 37, 18, .06), 0 8px 24px -18px rgba(58, 37, 18, .45);
+    --shadow-2: 0 18px 40px -28px rgba(40, 24, 10, .55);
+    --r-xl: 26px;
+    --r-lg: 20px;
+    --r-md: 14px;
+    --r-sm: 10px;
+    --mono: "JetBrains Mono", "Pretendard", ui-monospace, monospace;
+    --display: "Hahmlet", "Pretendard", serif;
+    --body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14100c;
+      --paper-2: #1b1610;
+      --surface: #201a14;
+      --surface-2: #251e17;
+      --surface-3: #2c241b;
+      --ink: #f6ecdc;
+      --ink-2: #e2d3bd;
+      --muted: #a08f79;
+      --line: #362b20;
+      --line-strong: #48392a;
+      --gold: #e0b264;
+      --gold-deep: #f0c87f;
+      --gold-soft: rgba(224, 178, 100, .16);
+      --brown: #2b1d12;
+      --use: #e58f66;
+      --use-soft: rgba(229, 143, 102, .14);
+      --ok: #6cc39b;
+      --shadow-1: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 26px -20px #000;
+      --shadow-2: 0 22px 44px -30px #000;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 520px at 50% -220px, var(--paper-2), transparent 70%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  input, button { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; letter-spacing: -.02em; }
+  em { font-style: normal; }
+
+  .wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: calc(10px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- header ---------- */
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 4px 2px 12px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 14px;
+    display: grid; place-items: center;
+    font-family: var(--display); font-size: 22px; font-weight: 700;
+    color: #ffe9bd;
+    background: linear-gradient(150deg, #4a2f1b, #2a1a0f 60%, #5a3a20);
+    box-shadow: inset 0 0 0 1px rgba(228, 183, 106, .35), var(--shadow-1);
+    flex: none;
+  }
+  .brand-name { font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: .01em; }
+  .brand-sub { font-size: 12px; color: var(--muted); letter-spacing: .04em; margin-top: 1px; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .ghost-btn {
+    height: 38px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--line-strong); color: var(--ink-2);
+    font-size: 13px; background: var(--surface); box-shadow: var(--shadow-1);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .ghost-btn:active { transform: translateY(1px); }
+
+  /* ---------- hero card ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    border-radius: var(--r-xl);
+    padding: 18px 20px 16px;
+    color: #f7e7cb;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(228, 183, 106, .22), transparent 55%),
+      linear-gradient(155deg, #4b301c 0%, #2c1b10 52%, #55361f 100%);
+    background-color: #2c1b10;
+    box-shadow: inset 0 0 0 1px rgba(228, 183, 106, .28), inset 0 1px 0 rgba(255, 236, 200, .18), var(--shadow-2);
+    isolation: isolate;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255, 226, 176, .16) 1px, transparent 1px);
+    background-size: 13px 13px;
+    opacity: .5; z-index: -1;
+  }
+  .hero-mark {
+    position: absolute; right: -30px; bottom: -46px;
+    width: 210px; height: 210px; z-index: -1; color: #ffe8bd;
+    opacity: .9;
+  }
+  .hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .hero-brand {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .34em;
+    color: rgba(246, 227, 191, .72); text-transform: uppercase;
+  }
+  .hero-store { font-size: 11px; color: rgba(246, 227, 191, .5); letter-spacing: .02em; }
+  .hero-label { margin-top: 16px; font-size: 12.5px; color: rgba(247, 222, 179, .72); letter-spacing: .02em; }
+  .hero-amount {
+    display: flex; align-items: flex-end; gap: 5px; margin-top: 2px;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(34px, 10.5vw, 44px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05;
+    background: linear-gradient(100deg, #ffe0a8 10%, #f3c777 45%, #fff0cf 92%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-amount em { font-size: 17px; font-weight: 500; letter-spacing: 0; padding-bottom: 4px; color: rgba(255, 226, 175, .8); -webkit-text-fill-color: rgba(255, 226, 175, .8); }
+  .hero-rule {
+    margin: 14px 0 12px; height: 1px;
+    background: repeating-linear-gradient(90deg, rgba(240, 209, 154, .38) 0 6px, transparent 6px 12px);
+  }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { min-width: 0; }
+  .stat span { display: block; font-size: 11px; color: rgba(246, 224, 184, .58); letter-spacing: .01em; }
+  .stat b {
+    display: block; margin-top: 2px; font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: 14px; font-weight: 600; letter-spacing: -.02em; color: #ffedc8;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .stat b.use { color: #f5b492; }
+
+  /* ---------- layout ---------- */
+  .layout { margin-top: 14px; }
+  .col-left, .col-right { min-width: 0; }
+  .pane { display: none; }
+  .pane.active { display: block; }
+  .pane[data-pane="customers"], .pane[data-pane="history"] { margin-top: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-1);
+    margin-bottom: 12px;
+  }
+  .card-top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .card-top h2 { font-size: 15px; }
+  .hint { font-size: 11.5px; color: var(--muted); font-weight: 400; font-family: var(--body); }
+
+  /* ---------- phone ---------- */
+  .phone-wrap { position: relative; display: flex; align-items: center; }
+  .phone-input {
+    width: 100%; border: 0; outline: 0; background: transparent;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(24px, 7.6vw, 30px); font-weight: 500; letter-spacing: .01em;
+    padding: 6px 40px 8px 2px; color: var(--ink);
+    border-bottom: 2px solid var(--line-strong);
+    transition: border-color .18s;
+  }
+  .phone-input::placeholder { color: var(--line-strong); letter-spacing: .04em; }
+  .phone-input:focus { border-bottom-color: var(--gold); }
+  .clear-btn {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--surface-3); color: var(--muted); font-size: 13px;
+    display: grid; place-items: center;
+  }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .lookup.collapsed .keypad { display: none; }
+  .lookup.collapsed { padding-bottom: 12px; }
+  .edit-phone {
+    display: none; margin-top: 8px; font-size: 12px; font-weight: 600;
+    color: var(--muted); padding: 4px 2px; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .lookup.collapsed .edit-phone { display: inline-block; }
+  .keypad button {
+    height: 52px; border-radius: var(--r-md);
+    background: var(--surface-2); border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 21px; font-weight: 500; color: var(--ink);
+    transition: background .12s, transform .08s;
+  }
+  .keypad button:active { background: var(--gold-soft); transform: scale(.97); }
+  .keypad .kp-fn { color: var(--muted); font-size: 19px; }
+  .keypad .kp-go {
+    font-family: var(--body); font-size: 15px; font-weight: 600;
+    background: var(--brown); color: #ffedc8; border-color: transparent;
+  }
+  @media (prefers-color-scheme: dark) { .keypad .kp-go { background: var(--gold-soft); color: var(--gold-deep); } }
+  .keypad .kp-go:active { background: var(--brown); opacity: .85; }
+
+  .match-list { margin-top: 12px; display: grid; gap: 6px; }
+  .match-list button {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    padding: 10px 12px; border-radius: var(--r-md);
+    background: var(--surface-2); border: 1px solid var(--line);
+  }
+  .match-list .m-name { font-weight: 600; font-size: 14.5px; }
+  .match-list .m-phone { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .match-list .m-bal { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--gold-deep); }
+
+  /* ---------- person ---------- */
+  .person-top { display: flex; align-items: center; gap: 11px; }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 14px; flex: none;
+    display: grid; place-items: center; font-family: var(--display); font-size: 18px;
+    background: var(--gold-soft); color: var(--gold-deep);
+    border: 1px solid var(--line-strong);
+  }
+  .person-id { min-width: 0; }
+  .person-name { font-size: 17px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .person-phone { font-family: var(--mono); font-size: 12.5px; color: var(--muted); letter-spacing: .01em; }
+  .pill {
+    margin-left: auto; flex: none; font-size: 11px; font-weight: 600;
+    padding: 4px 9px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold-deep); border: 1px solid var(--line-strong);
+  }
+  .pill.new { background: var(--use-soft); color: var(--use); border-color: transparent; }
+  .name-input {
+    width: 100%; margin-top: 12px; padding: 11px 13px;
+    border-radius: var(--r-md); border: 1px solid var(--line-strong);
+    background: var(--surface-2); font-size: 15px; outline: 0;
+  }
+  .name-input:focus { border-color: var(--gold); }
+
+  .balance-box {
+    margin-top: 13px; padding: 12px 14px; border-radius: var(--r-md);
+    background: linear-gradient(100deg, var(--surface-3), var(--surface-2));
+    border: 1px dashed var(--line-strong);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .balance-box > span { font-size: 12.5px; color: var(--muted); }
+  .balance-box b {
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(21px, 6.4vw, 25px); font-weight: 600; letter-spacing: -.02em; color: var(--ink);
+  }
+  .balance-box em { font-size: 13px; color: var(--muted); margin-left: 3px; }
+  .mini { margin-top: 10px; display: grid; gap: 5px; }
+  .mini-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+  .mini-row .t { font-family: var(--mono); font-size: 11.5px; }
+  .mini-row .a { margin-left: auto; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .mini-row .a.c { color: var(--ok); }
+  .mini-row .a.u { color: var(--use); }
+  .mini-empty { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- form ---------- */
+  .seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-3); }
+  .seg button {
+    flex: 1; height: 40px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    color: var(--muted); transition: background .16s, color .16s;
+    white-space: nowrap;
+  }
+  .seg button.on { background: var(--brown); color: #ffedc8; box-shadow: var(--shadow-1); }
+  .seg button.on[data-mode="use"] { background: var(--use); color: #fff6ef; }
+  @media (prefers-color-scheme: dark) {
+    .seg button.on { background: var(--gold-soft); color: var(--gold-deep); }
+    .seg button.on[data-mode="use"] { background: var(--use-soft); color: var(--use); }
+  }
+  .field-label { display: flex; align-items: baseline; gap: 6px; margin: 16px 0 7px; font-size: 12.5px; color: var(--muted); }
+  .amount-wrap {
+    display: flex; align-items: center; gap: 6px;
+    border-bottom: 2px solid var(--line-strong); padding-bottom: 4px;
+  }
+  .amount-wrap input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(26px, 8.4vw, 32px); font-weight: 600; letter-spacing: -.02em;
+    text-align: right; padding: 2px 0;
+  }
+  .amount-wrap input::placeholder { color: var(--line-strong); }
+  .amount-wrap span { font-size: 15px; color: var(--muted); padding-top: 8px; }
+  .amount-wrap:focus-within { border-bottom-color: var(--gold); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chips button {
+    padding: 8px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink-2);
+  }
+  .chips button.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-deep); }
+  .chips button:active { transform: scale(.97); }
+  .bonus-input, .memo-input {
+    width: 100%; margin-top: 8px; padding: 11px 13px; border-radius: var(--r-md);
+    border: 1px solid var(--line-strong); background: var(--surface-2);
+    font-family: var(--mono); font-size: 15px; outline: 0;
+  }
+  .memo-input { font-family: var(--body); font-size: 14px; }
+  .memo-input:focus, .bonus-input:focus { border-color: var(--gold); }
+
+  .preview {
+    margin-top: 14px; padding: 10px 12px; border-radius: var(--r-md);
+    background: var(--surface-2); border: 1px solid var(--line);
+    font-size: 13px; color: var(--ink-2);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .preview b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 14.5px; }
+  .preview b.short { color: var(--use); }
+
+  .submit {
+    width: 100%; height: 56px; margin-top: 14px; border-radius: var(--r-md);
+    font-size: 16.5px; font-weight: 700; letter-spacing: -.01em;
+    color: #2b1a0e;
+    background: linear-gradient(170deg, #f4d59c, #d9a94e 55%, #c3913a);
+    box-shadow: inset 0 1px 0 rgba(255, 250, 235, .7), 0 10px 22px -14px rgba(140, 96, 20, .9);
+    transition: transform .08s, opacity .18s;
+  }
+  .submit.on-use { background: linear-gradient(170deg, #e9a07c, #cd6a41 60%, #b1522b); color: #fff8f2; box-shadow: inset 0 1px 0 rgba(255, 235, 220, .5), 0 10px 22px -14px rgba(150, 60, 25, .85); }
+  .submit:disabled { opacity: .38; box-shadow: none; }
+  .submit:not(:disabled):active { transform: translateY(1px); }
+
+  /* ---------- result ---------- */
+  .result { position: relative; overflow: visible; }
+  .result .stamp {
+    position: absolute; right: 16px; top: -18px;
+    width: 76px; height: 76px; border-radius: 50%;
+    display: grid; place-items: center; text-align: center;
+    border: 2.5px double var(--gold);
+    color: var(--gold-deep);
+    font-family: var(--display); font-size: 15px; font-weight: 700; line-height: 1.1;
+    background: var(--surface);
+    transform: rotate(-14deg) scale(.35); opacity: 0;
+    transition: transform .5s cubic-bezier(.2, 1.5, .4, 1), opacity .3s;
+    box-shadow: 0 6px 18px -12px rgba(120, 80, 15, .8);
+  }
+  .result.use .stamp { border-color: var(--use); color: var(--use); }
+  .result.cancel .stamp { border-color: var(--muted); color: var(--muted); }
+  .result.show .stamp { transform: rotate(-12deg) scale(1); opacity: 1; }
+  .result-head { font-size: 13px; color: var(--muted); padding-right: 92px; min-height: 34px; }
+  .result-amount {
+    margin-top: 4px; font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(29px, 9vw, 36px); font-weight: 600; letter-spacing: -.03em; color: var(--ok);
+  }
+  .result.use .result-amount { color: var(--use); }
+  .result.cancel .result-amount { color: var(--muted); font-size: 24px; }
+  .result-balance {
+    margin-top: 10px; padding: 9px 13px; border-radius: var(--r-md);
+    background: var(--surface-2); border: 1px dashed var(--line-strong);
+    font-size: 13px; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .result-balance b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 17px; color: var(--ink); }
+  .msg-box {
+    margin-top: 12px; padding: 13px 14px; border-radius: var(--r-md);
+    background: var(--gold-soft); border: 1px solid var(--line-strong);
+    font-size: 14px; line-height: 1.62; color: var(--ink-2);
+    word-break: keep-all;
+  }
+  .msg-box .msg-label { font-size: 11px; letter-spacing: .06em; color: var(--muted); margin-bottom: 5px; }
+  #resultMsg {
+    display: block; width: 100%; border: 0; outline: 0; padding: 0; margin: 0;
+    background: transparent; color: inherit; resize: none; overflow: hidden;
+    font-family: var(--body); font-size: 14px; line-height: 1.62;
+    user-select: text; -webkit-user-select: text;
+  }
+  .send-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-top: 12px; }
+  .send {
+    height: 50px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink);
+  }
+  .send[disabled] { opacity: .5; }
+  .send.sms { background: var(--brown); color: #ffedc8; border-color: transparent; }
+  @media (prefers-color-scheme: dark) { .send.sms { background: var(--gold-soft); color: var(--gold-deep); } }
+  .send:active { transform: translateY(1px); }
+  .send-hint { margin-top: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .result-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .btn-soft, .btn-solid {
+    height: 44px; border-radius: var(--r-md); font-size: 13.5px; font-weight: 600;
+  }
+  .btn-soft { background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink-2); }
+  .btn-solid { background: var(--brown); color: #ffedc8; }
+  @media (prefers-color-scheme: dark) { .btn-solid { background: var(--gold-soft); color: var(--gold-deep); } }
+  .confirm-row {
+    margin-top: 10px; padding: 12px; border-radius: var(--r-md);
+    background: var(--use-soft); border: 1px solid transparent;
+    display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2);
+  }
+  .confirm-row b { font-weight: 600; }
+  .confirm-row button { margin-left: auto; padding: 8px 12px; border-radius: var(--r-sm); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .confirm-row .yes { background: var(--use); color: #fff6ef; }
+  .confirm-row .no { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-2); }
+
+  /* ---------- lists ---------- */
+  .list-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .list-head h2 { font-size: 15px; }
+  .list-head .count { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .search-row input {
+    flex: 1; min-width: 0; padding: 11px 13px; border-radius: var(--r-md);
+    border: 1px solid var(--line-strong); background: var(--surface);
+    font-size: 14px; outline: 0;
+  }
+  .search-row input:focus { border-color: var(--gold); }
+  .sortseg { display: flex; flex: none; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line-strong); }
+  .sortseg button { padding: 0 11px; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface); }
+  .sortseg button.on { background: var(--gold-soft); color: var(--gold-deep); }
+
+  .cust-row {
+    display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
+    padding: 11px 12px; border-radius: var(--r-md); border: 1px solid transparent;
+    background: var(--surface-2);
+  }
+  .cust-row + .cust-row { margin-top: 6px; }
+  .cust-row:active { border-color: var(--gold); }
+  .cust-row .avatar { width: 38px; height: 38px; border-radius: 12px; font-size: 15px; }
+  .cust-row .c-main { min-width: 0; flex: 1; }
+  .cust-row .c-name { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cust-row .c-sub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .cust-row .c-bal { text-align: right; flex: none; display: flex; align-items: baseline; gap: 2px; }
+  .cust-row .c-bal b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 15.5px; font-weight: 600; }
+  .cust-row .c-bal span { font-size: 10.5px; color: var(--muted); }
+  .empty-line { padding: 22px 6px; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .filters { display: flex; gap: 6px; margin-bottom: 10px; }
+  .filters button {
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--muted);
+  }
+  .filters button.on { background: var(--brown); border-color: transparent; color: #ffedc8; }
+  @media (prefers-color-scheme: dark) { .filters button.on { background: var(--gold-soft); color: var(--gold-deep); } }
+
+  .tx {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center;
+    gap: 9px; padding: 10px 2px; border-bottom: 1px solid var(--line);
+  }
+  .tx:last-child { border-bottom: 0; }
+  .tx .badge {
+    font-size: 10.5px; font-weight: 700; padding: 4px 7px; border-radius: 7px; flex: none;
+    background: var(--surface-3); color: var(--muted); letter-spacing: .02em;
+  }
+  .tx .badge.charge { background: var(--gold-soft); color: var(--gold-deep); }
+  .tx .badge.use { background: var(--use-soft); color: var(--use); }
+  .tx .t-main { min-width: 0; }
+  .tx .t-name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tx .t-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tx .t-amt { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 600; }
+  .tx .t-amt.c { color: var(--ok); }
+  .tx .t-amt.u { color: var(--use); }
+  .tx .t-amt small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+  .tx.canceled { opacity: .5; }
+  .tx.canceled .t-amt { text-decoration: line-through; }
+  .tx .undo {
+    grid-column: 4; grid-row: 1; justify-self: end;
+    padding: 6px 9px; border-radius: var(--r-sm);
+    font-size: 11.5px; font-weight: 600; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .tx .undo:active { background: var(--use-soft); color: var(--use); }
+  .tx-actions { display: flex; gap: 6px; grid-column: 2 / -1; justify-content: flex-end; margin-top: 6px; }
+  .tx-actions button { padding: 7px 12px; border-radius: var(--r-sm); font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .tx-actions .yes { background: var(--use); color: #fff6ef; }
+  .tx-actions .no { background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink-2); }
+
+  /* ---------- tab bar ---------- */
+  .tabbar {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: min(460px, calc(100% - 24px));
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    padding: 6px; border-radius: 22px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    border: 1px solid var(--line);
+    box-shadow: 0 -2px 30px -18px rgba(40, 24, 10, .6), 0 10px 30px -22px rgba(40, 24, 10, .8);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    z-index: 30;
+  }
+  .tabbar button {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 7px 0 6px; border-radius: 16px; font-size: 11px; font-weight: 600; color: var(--muted);
+    transition: background .16s, color .16s;
+  }
+  .tabbar svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar button.on { color: var(--gold-deep); background: var(--gold-soft); }
+
+  /* ---------- sheet ---------- */
+  .sheet-bg {
+    position: fixed; inset: 0; background: rgba(30, 18, 8, .44);
+    backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .22s; z-index: 40;
+  }
+  .sheet-bg.open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 102%);
+    width: min(560px, 100%); max-height: 86vh; overflow-y: auto;
+    background: var(--paper); border-radius: 24px 24px 0 0;
+    border: 1px solid var(--line); border-bottom: 0;
+    padding: 10px 16px calc(22px + env(safe-area-inset-bottom));
+    transition: transform .26s cubic-bezier(.2, .9, .3, 1), visibility .26s; z-index: 41;
+    visibility: hidden;
+  }
+  .sheet.open { transform: translate(-50%, 0); visibility: visible; }
+  .sheet-grip { width: 40px; height: 4px; border-radius: 99px; background: var(--line-strong); margin: 2px auto 12px; }
+  .sheet-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--surface-3); color: var(--muted); font-size: 13px;
+  }
+  .sheet-head { display: flex; align-items: center; gap: 11px; padding-right: 46px; }
+  .sheet-head .avatar { width: 46px; height: 46px; border-radius: 15px; }
+  .sheet-bal { margin-left: auto; text-align: right; }
+  .sheet-bal small { display: block; font-size: 10.5px; color: var(--muted); }
+  .sheet-bal b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 19px; }
+  .sheet-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 4px; }
+  .sheet-acts button { height: 44px; border-radius: var(--r-md); font-size: 13.5px; font-weight: 700; }
+  .sheet-acts .c { background: var(--brown); color: #ffedc8; }
+  .sheet-acts .u { background: var(--use-soft); color: var(--use); }
+  @media (prefers-color-scheme: dark) { .sheet-acts .c { background: var(--gold-soft); color: var(--gold-deep); } }
+  .sheet h3 { font-size: 12.5px; color: var(--muted); font-family: var(--body); font-weight: 600; margin: 16px 0 4px; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+    padding: 11px 18px; border-radius: 999px;
+    background: var(--ink); color: var(--paper);
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+    box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .7);
+    transition: opacity .2s, transform .2s; z-index: 50;
+    max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .note {
+    font-size: 12.5px; color: var(--muted); padding: 0 4px 10px; line-height: 1.55;
+  }
+  .note b { color: var(--gold-deep); font-weight: 600; }
+
+  /* ---------- wide ---------- */
+  @media (min-width: 880px) {
+    .wrap { max-width: 1060px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .pane[data-pane="entry"] { display: block; }
+    .col-right .pane { display: none; }
+    .col-right .pane.active { display: block; }
+    .col-right .pane[data-pane="customers"]:not(.active),
+    .col-right .pane[data-pane="history"]:not(.active) { display: none; }
+    .col-right > .pane { margin-top: 0; }
+    .hero { padding: 22px 24px 18px; }
+    .tabbar { width: 420px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+
+  /* ---------- PIN 잠금 ---------- */
+  body.locked { overflow: hidden; }
+  body.locked .wrap, body.locked .tabbar, body.locked .sheet, body.locked .sheet-bg { display: none !important; }
+  .auth {
+    position: fixed; inset: 0; z-index: 90; display: none;
+    place-items: center; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(228,183,106,.18), transparent 60%),
+      linear-gradient(160deg, #3a2415 0%, #21150c 60%, #4a2e1a 100%);
+    color: #f7e7cb;
+  }
+  body.locked .auth { display: grid; }
+  .auth-box { width: min(340px, 100%); text-align: center; }
+  .auth-logo {
+    width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 20px;
+    display: grid; place-items: center;
+    font-family: var(--display); font-size: 32px; font-weight: 700; color: #ffe9bd;
+    background: linear-gradient(150deg, #55371f, #2a1a0f 60%, #66421f);
+    box-shadow: inset 0 0 0 1px rgba(228,183,106,.38), 0 14px 30px -18px #000;
+  }
+  .auth-title { font-family: var(--display); font-size: 20px; color: #ffeccb; }
+  .auth-sub { margin: 8px 0 20px; font-size: 13px; line-height: 1.6; color: rgba(247,231,203,.62); }
+  .pin-dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 6px; }
+  .pin-dots i {
+    width: 15px; height: 15px; border-radius: 50%;
+    border: 1.5px solid rgba(240,209,154,.5); background: transparent;
+    transition: background .15s, transform .15s, border-color .15s;
+  }
+  .pin-dots i.on { background: #f2cf94; border-color: #f2cf94; transform: scale(1.12); }
+  .pin-dots.shake { animation: pshake .32s; }
+  @keyframes pshake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+  .pin-msg { min-height: 18px; font-size: 12px; color: #f0b9a0; margin: 6px 0 14px; }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .pin-pad button {
+    height: 56px; border-radius: 16px;
+    background: rgba(255,255,255,.06); color: #fdf0d6;
+    border: 1px solid rgba(240,209,154,.16);
+    font-family: var(--mono); font-size: 22px; font-weight: 500;
+  }
+  .pin-pad button:active { background: rgba(240,209,154,.22); transform: scale(.97); }
+  .pin-pad .pin-del { font-size: 18px; color: rgba(247,231,203,.7); }
+  .pin-pad .pin-go { font-family: var(--body); font-size: 15px; font-weight: 700; color: #2b1a0e;
+    background: linear-gradient(170deg,#f4d59c,#d9a94e 60%,#c3913a); border-color: transparent; }
+  .auth-foot { margin-top: 18px; font-size: 11.5px; color: rgba(247,231,203,.42); line-height: 1.6; }
+
+  /* ---------- 안내 문구 · 보내기 ---------- */
+  .send-row { grid-template-columns: 1fr 1fr .82fr; gap: 6px; }
+  .send-row .send { font-size: 12.5px; letter-spacing: -.02em; padding: 0 4px; gap: 4px; }
+  .send-row a.send { display: flex; }
+  .send-row a.send[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  .switch-row {
+    display: flex; align-items: center; gap: 10px; margin-top: 11px;
+    padding-top: 10px; border-top: 1px dashed var(--line-strong);
+    font-size: 12.5px; color: var(--ink-2); cursor: pointer; user-select: none;
+  }
+  .switch-row span { flex: 1; text-align: left; }
+  .switch-row input { position: absolute; opacity: 0; pointer-events: none; }
+  .switch-row i {
+    position: relative; flex: none; width: 40px; height: 23px; border-radius: 99px;
+    background: var(--line-strong); transition: background .18s;
+  }
+  .switch-row i::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px;
+    border-radius: 50%; background: #fff; transition: transform .18s; box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  }
+  .switch-row input:checked + i { background: var(--gold); }
+  .switch-row input:checked + i::after { transform: translateX(17px); }
+  .link-line { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); word-break: break-all; }
+</style>
+</head>
+<body class="locked">
+<div class="auth" id="authScreen">
+  <div class="auth-box">
+    <div class="auth-logo">돈</div>
+    <h1 class="auth-title">돈 프리미어 포인트</h1>
+    <p class="auth-sub">매장 직원 전용입니다.<br>매장 PIN 4자리를 입력해 주세요.</p>
+    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="pin-msg" id="pinMsg"></div>
+    <div class="pin-pad" id="pinPad">
+      <button type="button" data-pin="1">1</button>
+      <button type="button" data-pin="2">2</button>
+      <button type="button" data-pin="3">3</button>
+      <button type="button" data-pin="4">4</button>
+      <button type="button" data-pin="5">5</button>
+      <button type="button" data-pin="6">6</button>
+      <button type="button" data-pin="7">7</button>
+      <button type="button" data-pin="8">8</button>
+      <button type="button" data-pin="9">9</button>
+      <button type="button" class="pin-del" id="pinBack" aria-label="한 자리 지우기">⌫</button>
+      <button type="button" data-pin="0">0</button>
+      <button type="button" class="pin-go" id="pinGo">확인</button>
+    </div>
+    <p class="auth-foot">PIN을 잊으셨다면 사장님께 문의해 주세요.<br>같은 휴대폰에서는 다음부터 바로 열립니다.</p>
+  </div>
+</div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="logo">돈</div>
+    <div>
+      <div class="brand-name">돈 프리미어</div>
+      <div class="brand-sub">선결제 포인트 장부</div>
+    </div>
+    <div class="topbar-right">
+      <button class="ghost-btn" id="refreshBtn" type="button" aria-label="새로고침">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/></svg>
+        새로고침
+      </button>
+      <button class="ghost-btn" id="lockBtn" type="button" aria-label="잠금" title="잠금">🔒</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="매장 요약">
+    <svg class="hero-mark" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="78" stroke="currentColor" stroke-opacity=".16" stroke-width="1.2" stroke-dasharray="3 8"/>
+      <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-opacity=".1"/>
+      <circle cx="100" cy="100" r="41" stroke="currentColor" stroke-opacity=".08"/>
+    </svg>
+    <div class="hero-top">
+      <span class="hero-brand">DON PREMIER</span>
+      <span class="hero-store">일원동 · 02-3411-6231</span>
+    </div>
+    <div class="hero-label">고객 선수금 잔액</div>
+    <div class="hero-amount"><span id="sumBalance">0</span><em>원</em></div>
+    <div class="hero-rule"></div>
+    <div class="hero-stats">
+      <div class="stat"><span>등록 고객</span><b id="sumCustomers">0명</b></div>
+      <div class="stat"><span>오늘 적립</span><b id="sumCharge">0원</b></div>
+      <div class="stat"><span>오늘 사용</span><b id="sumUse" class="use">0원</b></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="col-left">
+      <section class="pane active" data-pane="entry">
+
+        <div class="card lookup" id="lookupCard">
+          <div class="card-top">
+            <h2>휴대폰 번호</h2>
+            <span class="hint">뒤 4자리만 넣어도 찾아요</span>
+          </div>
+          <div class="phone-wrap">
+            <input id="phoneInput" class="phone-input" type="tel" inputmode="numeric" autocomplete="off"
+                   spellcheck="false" placeholder="010-0000-0000" aria-label="휴대폰 번호" />
+            <button id="clearBtn" class="clear-btn" type="button" aria-label="입력 지우기">✕</button>
+          </div>
+          <div id="matchList" class="match-list" hidden></div>
+          <button type="button" class="edit-phone" id="editPhoneBtn">다른 번호 입력</button>
+          <div class="keypad" id="keypad">
+            <button type="button" data-digit="1">1</button>
+            <button type="button" data-digit="2">2</button>
+            <button type="button" data-digit="3">3</button>
+            <button type="button" data-digit="4">4</button>
+            <button type="button" data-digit="5">5</button>
+            <button type="button" data-digit="6">6</button>
+            <button type="button" data-digit="7">7</button>
+            <button type="button" data-digit="8">8</button>
+            <button type="button" data-digit="9">9</button>
+            <button type="button" id="backspaceBtn" class="kp-fn" aria-label="한 자리 지우기">⌫</button>
+            <button type="button" data-digit="0">0</button>
+            <button type="button" id="searchBtn" class="kp-go">조회</button>
+          </div>
+        </div>
+
+        <div class="note" id="entryNote">번호를 넣으면 잔액이 바로 뜹니다. 신규 손님은 이름을 적고 선결제하면 등록됩니다.</div>
+
+        <div class="card person" id="personCard" hidden>
+          <div class="person-top">
+            <div class="avatar" id="personAvatar">고</div>
+            <div class="person-id">
+              <div class="person-name" id="personName">고객</div>
+              <div class="person-phone" id="personPhone"></div>
+            </div>
+            <span class="pill" id="personTag">신규</span>
+          </div>
+          <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="이름 (선택) — 예: 김민수" hidden />
+          <div class="balance-box">
+            <span>남은 잔액</span>
+            <div><b id="personBalance">0</b><em>원</em></div>
+          </div>
+          <div class="mini" id="personMini"></div>
+        </div>
+
+        <div class="card form" id="formCard" hidden>
+          <div class="seg" id="modeSeg">
+            <button type="button" data-mode="charge" class="on">＋ 선결제 적립</button>
+            <button type="button" data-mode="use">－ 사용 차감</button>
+          </div>
+          <label class="field-label" for="amountInput">금액 <span class="hint" id="amountHint">결제받은 금액</span></label>
+          <div class="amount-wrap">
+            <input id="amountInput" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="금액" />
+            <span>원</span>
+          </div>
+          <div class="chips" id="amountChips"></div>
+          <div id="bonusBlock">
+            <label class="field-label">보너스 적립 <span class="hint">선택</span></label>
+            <div class="chips" id="bonusChips">
+              <button type="button" data-bonus="0" class="on">없음</button>
+              <button type="button" data-bonus="5">+5%</button>
+              <button type="button" data-bonus="10">+10%</button>
+              <button type="button" data-bonus="custom">직접</button>
+            </div>
+            <input id="bonusInput" class="bonus-input" inputmode="numeric" placeholder="보너스 금액 (원)" hidden />
+          </div>
+          <input id="memoInput" class="memo-input" type="text" maxlength="60" placeholder="메모 (선택) — 예: 점심 2인" />
+          <div class="preview" id="preview"><span>금액을 입력하세요</span><b>—</b></div>
+          <button id="submitBtn" class="submit" type="button" disabled>선결제 적립 완료</button>
+        </div>
+
+        <div class="card result" id="resultCard" hidden>
+          <div class="stamp" id="stamp">적립</div>
+          <div class="result-head" id="resultHead">적립 완료</div>
+          <div class="result-amount" id="resultAmount">+0원</div>
+          <div class="result-balance"><span>남은 잔액</span><b id="resultBalance">0원</b></div>
+          <div class="msg-box">
+            <div class="msg-label">고객에게 보낼 안내 문구</div>
+            <textarea id="resultMsg" readonly inputmode="none" rows="4" aria-label="고객에게 보낼 안내 문구"></textarea>
+            <label class="switch-row" for="linkToggle"><span>잔액 확인 링크 넣기</span><input type="checkbox" id="linkToggle"><i></i></label>
+          </div>
+          <div class="send-row">
+            <a class="send sms" id="smsBtn" href="#" role="button">📱 문자</a>
+            <button class="send" id="shareBtn" type="button">💬 카톡·공유</button>
+            <button class="send" id="copyBtn" type="button">📋 복사</button>
+          </div>
+          <div class="send-hint">📱 문자를 누르면 고객 번호와 문구가 채워진 문자 앱이 바로 열립니다. 💬 카톡·공유는 공유 창에서 카카오톡을 골라 보내면 됩니다.</div>
+          <div class="result-foot">
+            <button class="btn-soft" id="undoBtn" type="button">되돌리기</button>
+            <button class="btn-solid" id="newBtn" type="button">새 손님</button>
+          </div>
+          <div id="undoConfirm"></div>
+        </div>
+
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="pane" data-pane="customers">
+        <div class="card">
+          <div class="list-head">
+            <h2>고객</h2>
+            <span class="count" id="custCount">0명</span>
+          </div>
+          <div class="search-row">
+            <input id="custSearch" type="text" placeholder="이름 · 번호 검색" aria-label="고객 검색" />
+            <div class="sortseg" id="sortSeg">
+              <button type="button" data-sort="balance" class="on">잔액순</button>
+              <button type="button" data-sort="recent">최근순</button>
+            </div>
+          </div>
+          <div id="custList"></div>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="history">
+        <div class="card">
+          <div class="list-head">
+            <h2>거래 내역</h2>
+            <span class="count" id="histCount"></span>
+            <button class="ghost-btn" id="csvBtn" type="button" style="margin-left:auto;height:32px;padding:0 11px;font-size:12px">CSV 저장</button>
+          </div>
+          <div class="filters" id="histFilter">
+            <button type="button" data-f="all" class="on">전체</button>
+            <button type="button" data-f="today">오늘</button>
+          </div>
+          <div id="histList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button type="button" data-tab="entry" class="on">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+    적립·사용
+  </button>
+  <button type="button" data-tab="customers">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2A3.2 3.2 0 0 1 16 11"/><path d="M18 20c0-2.4-.9-4.1-2.4-5.3"/></svg>
+    고객
+  </button>
+  <button type="button" data-tab="history">
+    <svg viewBox="0 0 24 24"><path d="M8 6h11M8 12h11M8 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>
+    내역
+  </button>
+</nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-grip"></div>
+  <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">✕</button>
+  <div id="sheetBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORE = "돈 프리미어";
+  var API = "https://donpremier-point.shootjh.workers.dev/api/";
+  var CHECK_URL = "https://www.donpremier.com/point/check.html";
+  var PIN_KEY = "dp-pin";
+  var LINK_KEY = "dp-link";
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = {
+    data: null,
+    phone: "",
+    customer: null,
+    isNew: false,
+    matches: [],
+    mode: "charge",
+    amount: 0,
+    bonusMode: 0,
+    bonusCustom: 0,
+    memo: "",
+    tab: "entry",
+    custSort: "balance",
+    custQuery: "",
+    histFilter: "all",
+    custHistory: [],
+    listHistory: [],
+    result: null,
+    pendingUndo: false,
+    pendingCancel: null,
+    busy: false,
+    lookupSeq: 0,
+    msgBase: "",
+    msgToken: "",
+    resultPhone: "",
+    includeLink: (function () { try { return localStorage.getItem(LINK_KEY) === "1"; } catch (e) { return false; } })()
+  };
+  var pinBuf = "";
+  var started = false;
+
+  /* ---------------- helpers ---------------- */
+  function fmt(n) {
+    var v = Number(n);
+    if (!isFinite(v)) v = 0;
+    return v < 0 ? "-" + Math.abs(v).toLocaleString("ko-KR") : v.toLocaleString("ko-KR");
+  }
+  function won(n) { return fmt(n) + "원"; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function digitsOnly(s) { return String(s || "").replace(/\D/g, ""); }
+  function formatPhone(d) {
+    d = digitsOnly(d).slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+  }
+  function validPhone(d) { return d.length === 11 && d.indexOf("01") === 0; }
+  function parseDate(iso) {
+    if (!iso) return null;
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function whenLabel(iso) {
+    var d = parseDate(iso);
+    if (!d) return "";
+    var now = new Date();
+    var hm = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    if (sameDay) return "오늘 " + hm;
+    var y = new Date(now.getTime() - 86400000);
+    if (d.getFullYear() === y.getFullYear() && d.getMonth() === y.getMonth() && d.getDate() === y.getDate()) return "어제 " + hm;
+    return (d.getMonth() + 1) + "." + d.getDate() + " " + hm;
+  }
+  function dayLabel(iso) {
+    var d = parseDate(iso);
+    if (!d) return "";
+    var now = new Date();
+    if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) return "오늘";
+    return (d.getMonth() + 1) + "." + d.getDate();
+  }
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2000);
+  }
+  function apiPin() { try { return localStorage.getItem(PIN_KEY) || ""; } catch (e) { return ""; } }
+  function apiUrl(url) {
+    if (/^https?:/i.test(url)) return url;
+    return API + String(url).replace(/^api\//, "").replace(/^\/+/, "");
+  }
+  function authHeaders(extra) {
+    var h = extra || {};
+    var pin = apiPin();
+    if (pin) h["X-Admin-Pin"] = pin;
+    return h;
+  }
+  function fetchJSON(url, opts) {
+    opts = opts || {};
+    opts.headers = authHeaders(opts.headers || {});
+    return fetch(apiUrl(url), opts).then(function (r) {
+      if (r.status === 401) { lockNow("PIN을 다시 입력해 주세요."); return { ok: false, code: "pin_required", error: "매장 PIN이 필요합니다." }; }
+      return r.json().catch(function () { return { ok: false, error: "서버 응답을 읽지 못했습니다." }; });
+    });
+  }
+  function postJSON(url, body) {
+    return fetchJSON(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    });
+  }
+
+  /* ---------------- summary / lists ---------------- */
+  function applyLoad(data) {
+    if (!data || !data.ok) return;
+    state.data = data;
+    renderSummary(data.summary || {});
+    renderCustomers();
+    renderHistory();
+    if (state.customer && state.customer.id) {
+      var found = (data.customers || []).filter(function (c) { return c.id === state.customer.id; })[0];
+      if (found) {
+        state.customer = found;
+        renderPerson();
+        renderForm();
+      }
+    }
+  }
+
+  function renderSummary(s) {
+    $("sumBalance").textContent = fmt(s.total_balance || 0);
+    $("sumCustomers").textContent = (s.customers || 0) + "명";
+    $("sumCharge").textContent = won(s.today_charge || 0);
+    $("sumUse").textContent = won(s.today_use || 0);
+  }
+
+  function renderCustomers() {
+    var list = (state.data && state.data.customers) || [];
+    var q = state.custQuery.trim().toLowerCase();
+    var qd = digitsOnly(q);
+    var rows = list.filter(function (c) {
+      if (!q) return true;
+      if (c.display.toLowerCase().indexOf(q) >= 0) return true;
+      if (c.name && c.name.toLowerCase().indexOf(q) >= 0) return true;
+      if (qd && c.phone.indexOf(qd) >= 0) return true;
+      return false;
+    });
+    if (state.custSort === "balance") {
+      rows = rows.slice().sort(function (a, b) { return (b.balance - a.balance) || (a.id - b.id); });
+    } else {
+      rows = rows.slice().sort(function (a, b) { return String(b.updated_at).localeCompare(String(a.updated_at)); });
+    }
+    $("custCount").textContent = rows.length + "명";
+    if (!rows.length) {
+      $("custList").innerHTML = '<div class="empty-line">' +
+        (list.length ? "검색 결과가 없습니다." : "아직 등록된 고객이 없습니다.<br>첫 손님의 선결제를 적립해 보세요.") + "</div>";
+      return;
+    }
+    $("custList").innerHTML = rows.map(function (c) {
+      return '<button type="button" class="cust-row" data-cid="' + c.id + '">' +
+        '<div class="avatar">' + esc((c.display || "고").slice(0, 1)) + "</div>" +
+        '<div class="c-main"><div class="c-name">' + esc(c.display) + "</div>" +
+        '<div class="c-sub">' + esc(c.phone_fmt) + (c.last_visit ? " · " + esc(whenLabel(c.last_visit)) : "") + "</div></div>" +
+        '<div class="c-bal"><b>' + fmt(c.balance) + '</b><span>원</span></div></button>';
+    }).join("");
+  }
+
+  function renderHistory() {
+    var rows = state.listHistory && state.listHistory.length ? state.listHistory : ((state.data && state.data.recent) || []);
+    if (state.histFilter === "today") {
+      var today = (state.data && state.data.summary && state.data.summary.today) || "";
+      rows = rows.filter(function (t) { return t.day === today; });
+    }
+    $("histCount").textContent = rows.length ? rows.length + "건" : "";
+    if (!rows.length) {
+      $("histList").innerHTML = '<div class="empty-line">' +
+        (state.histFilter === "today" ? "오늘 거래가 아직 없습니다." : "거래 내역이 없습니다.") + "</div>";
+      return;
+    }
+    $("histList").innerHTML = rows.map(function (t) {
+      var isCharge = t.kind === "charge";
+      var amt = isCharge ? "+" + fmt(t.delta) : "-" + fmt(t.amount);
+      var pending = state.pendingCancel === t.id;
+      return '<div class="tx' + (t.canceled ? " canceled" : "") + '">' +
+        '<span class="badge ' + (isCharge ? "charge" : "use") + '">' + (isCharge ? "적립" : "사용") + "</span>" +
+        '<div class="t-main"><div class="t-name">' + esc(t.display) + "</div>" +
+        '<div class="t-sub">' + esc(t.phone_fmt) + " · " + esc(whenLabel(t.created_at)) +
+        (t.memo ? " · " + esc(t.memo) : "") + (t.canceled ? " · 취소됨" : "") + "</div></div>" +
+        '<div class="t-amt ' + (isCharge ? "c" : "u") + '">' + amt +
+        "<small>잔액 " + fmt(t.balance_after) + "</small></div>" +
+        (!t.canceled ? (pending
+          ? '<div class="tx-actions"><button type="button" class="no" data-cancel-no="1">그만두기</button>' +
+            '<button type="button" class="yes" data-cancel-yes="' + t.id + '">이 거래 취소</button></div>'
+          : '<button type="button" class="undo" data-cancel-ask="' + t.id + '" aria-label="이 거래 취소" title="잘못 입력한 거래 취소">취소</button>') : "") +
+        "</div>";
+    }).join("");
+  }
+
+  /* ---------------- entry ---------------- */
+  function setPhone(d) {
+    state.phone = digitsOnly(d).slice(0, 11);
+    var input = $("phoneInput");
+    var formatted = formatPhone(state.phone);
+    if (input.value !== formatted) input.value = formatted;
+    if (!state.customer || state.customer.phone !== state.phone) {
+      state.customer = null;
+      state.isNew = false;
+      state.matches = [];
+      state.custHistory = [];
+      state.result = null;
+    }
+    renderEntry();
+    scheduleLookup();
+  }
+
+  var lookupTimer = null;
+  function scheduleLookup() {
+    clearTimeout(lookupTimer);
+    if (state.phone.length < 4) { state.matches = []; renderEntry(); return; }
+    lookupTimer = setTimeout(lookupNow, 320);
+  }
+
+  function lookupNow() {
+    var q = state.phone;
+    if (q.length < 4) { renderEntry(); return Promise.resolve(); }
+    var seq = ++state.lookupSeq;
+    return fetchJSON("api/customer?phone=" + encodeURIComponent(q)).then(function (res) {
+      if (seq !== state.lookupSeq) return;
+      if (!res || !res.ok) {
+        if (res && res.error) toast(res.error);
+        return;
+      }
+      if (res.found) {
+        state.customer = res.customer;
+        state.isNew = false;
+        state.matches = [];
+        state.result = null;
+        state.custHistory = res.history || [];
+      } else if (res.ambiguous) {
+        state.customer = null;
+        state.matches = res.matches || [];
+      } else {
+        state.matches = [];
+        if (validPhone(q)) {
+          state.customer = { id: null, phone: q, phone_fmt: formatPhone(q), name: "", display: "고객", balance: 0, last_visit: "", created_at: "" };
+          state.isNew = true;
+          state.custHistory = [];
+        } else {
+          state.customer = null;
+          state.isNew = false;
+        }
+      }
+      renderEntry();
+      if (res.found && validPhone(q) && !window.matchMedia("(min-width: 880px)").matches) {
+        setTimeout(scrollToEntry, 60);
+      }
+    });
+  }
+
+  function scrollToEntry() {
+    var el = $("personCard");
+    if (!el || el.hidden) el = $("formCard");
+    if (!el || el.hidden) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 10;
+    try { window.scrollTo({ top: Math.max(0, top), behavior: "smooth" }); } catch (e) { window.scrollTo(0, Math.max(0, top)); }
+  }
+
+  function renderEntry() {
+    var c = state.customer;
+    var q = state.phone;
+    var note = $("entryNote");
+    var matchList = $("matchList");
+    var personCard = $("personCard");
+    var formCard = $("formCard");
+    var resultCard = $("resultCard");
+
+    // 조회 결과 여러 명
+    if (state.matches && state.matches.length > 1) {
+      matchList.hidden = false;
+      matchList.innerHTML = state.matches.map(function (m) {
+        return '<button type="button" data-pick="' + m.id + '"><span class="m-name">' + esc(m.display) +
+          '</span><span class="m-phone">' + esc(m.phone_fmt) + '</span><b class="m-bal">' + fmt(m.balance) + "원</b></button>";
+      }).join("");
+    } else {
+      matchList.hidden = true;
+      matchList.innerHTML = "";
+    }
+
+    if (note) {
+      note.hidden = !!state.result;
+      if (!q) {
+        note.innerHTML = "번호를 넣으면 잔액이 바로 뜹니다. 신규 손님은 이름을 적고 선결제하면 등록됩니다.";
+      } else if (state.isNew) {
+        note.innerHTML = "<b>신규 번호</b>입니다. 이름을 적고 금액을 넣으면 바로 등록·적립됩니다.";
+      } else if (c && c.id) {
+        var last = c.last_visit ? "최근 이용 " + whenLabel(c.last_visit) : "이용 기록 없음";
+        note.textContent = last + " · 적립 " + fmt(c.charged_total || 0) + "원 / 사용 " + fmt(c.used_total || 0) + "원";
+      } else if (q.length >= 4) {
+        note.textContent = state.matches.length > 1 ? "같은 번호 뒤 4자리 고객이 여러 명입니다. 한 명을 골라 주세요." : "번호를 계속 입력해 주세요.";
+      } else {
+        note.textContent = "번호를 계속 입력해 주세요.";
+      }
+    }
+
+    if (state.result) {
+      resultCard.hidden = false;
+      $("lookupCard").hidden = true;
+      personCard.hidden = true;
+      formCard.hidden = true;
+      return;
+    }
+    resultCard.hidden = true;
+    $("lookupCard").hidden = false;
+    $("lookupCard").classList.toggle("collapsed", !!c && validPhone(state.phone));
+
+    if (c && (c.id || state.isNew)) {
+      personCard.hidden = false;
+      renderPerson();
+      formCard.hidden = false;
+      renderForm();
+    } else {
+      personCard.hidden = true;
+      formCard.hidden = true;
+    }
+  }
+
+  function renderPerson() {
+    var c = state.customer;
+    if (!c) return;
+    $("personAvatar").textContent = (c.display || "고").slice(0, 1);
+    $("personName").textContent = c.id ? c.display : "신규 고객";
+    $("personPhone").textContent = c.phone_fmt || formatPhone(c.phone);
+    var tag = $("personTag");
+    if (!c.id) {
+      tag.textContent = "신규 등록";
+      tag.className = "pill new";
+    } else if (!c.balance) {
+      tag.textContent = "잔액 없음";
+      tag.className = "pill";
+    } else {
+      tag.textContent = "단골";
+      tag.className = "pill";
+    }
+    $("personBalance").textContent = fmt(c.balance || 0);
+    var nameInput = $("nameInput");
+    nameInput.hidden = !!c.id;
+    nameInput.value = c.name || "";
+
+    var hist = (state.custHistory || []).slice(0, 3);
+    var mini = $("personMini");
+    if (!hist.length) {
+      mini.innerHTML = '<div class="mini-empty">' + (c.id ? "아직 거래 내역이 없습니다." : "") + "</div>";
+    } else {
+      mini.innerHTML = hist.map(function (t) {
+        var isCharge = t.kind === "charge";
+        return '<div class="mini-row"><span class="t">' + esc(dayLabel(t.created_at)) + "</span>" +
+          '<span>' + (isCharge ? "적립" : "사용") + (t.memo ? " · " + esc(t.memo) : "") + "</span>" +
+          '<span class="a ' + (isCharge ? "c" : "u") + '">' + (isCharge ? "+" : "-") + fmt(isCharge ? t.delta : t.amount) + "</span></div>";
+      }).join("");
+    }
+  }
+
+  function amountValue() { return Number(state.amount) || 0; }
+
+  function bonusValue() {
+    if (state.mode !== "charge") return 0;
+    var amt = amountValue();
+    if (state.bonusMode === "custom") return Math.max(0, Math.min(Number(state.bonusCustom) || 0, amt));
+    if (state.bonusMode === 5) return Math.floor(amt * 0.05);
+    if (state.bonusMode === 10) return Math.floor(amt * 0.1);
+    return 0;
+  }
+
+  function renderForm() {
+    var c = state.customer;
+    if (!c) return;
+    var mode = state.mode;
+    var seg = $("modeSeg");
+    Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-mode") === mode);
+    });
+    $("bonusBlock").hidden = mode !== "charge";
+    $("amountHint").textContent = mode === "charge" ? "결제받은 금액" : "사용할 금액";
+    $("memoInput").placeholder = mode === "charge" ? "메모 (선택) — 예: 10만원권 1매" : "메모 (선택) — 예: 점심 2인 16,000원";
+
+    var chips = mode === "charge"
+      ? [10000, 30000, 50000, 100000, 200000]
+      : [3000, 5000, 10000, 20000];
+    var html = chips.map(function (v) {
+      return '<button type="button" data-amt="' + v + '">' + (v >= 10000 ? "+" : "") + fmt(v) + "</button>";
+    }).join("");
+    if (mode === "charge") {
+      html = chips.map(function (v) { return '<button type="button" data-amt="' + v + '">+' + fmt(v) + "</button>"; }).join("");
+    } else {
+      html = '<button type="button" data-amt="' + (c.balance || 0) + '">전액</button>' +
+        [5000, 10000, 20000].map(function (v) { return '<button type="button" data-amt="' + v + '">-' + fmt(v) + "</button>"; }).join("");
+    }
+    $("amountChips").innerHTML = html;
+    Array.prototype.forEach.call($("amountChips").querySelectorAll("button"), function (b) {
+      b.classList.toggle("on", Number(b.getAttribute("data-amt")) === amountValue() && amountValue() > 0);
+    });
+
+    Array.prototype.forEach.call($("bonusChips").querySelectorAll("button"), function (b) {
+      b.classList.toggle("on", String(state.bonusMode) === b.getAttribute("data-bonus"));
+    });
+    $("bonusInput").hidden = state.bonusMode !== "custom";
+    if (!$("bonusInput").hidden) $("bonusInput").value = state.bonusCustom ? fmt(state.bonusCustom) : "";
+
+    var amt = amountValue();
+    var bonus = bonusValue();
+    var preview = $("preview");
+    var after = amt ? (mode === "charge" ? (c.balance || 0) + amt + bonus : (c.balance || 0) - amt) : null;
+    if (!amt) {
+      preview.innerHTML = "<span>금액을 입력하세요</span><b>—</b>";
+    } else if (mode === "charge") {
+      preview.innerHTML = "<span>적립 후 잔액" + (bonus ? " (보너스 " + fmt(bonus) + "원 포함)" : "") + "</span><b>" + fmt(after) + "원</b>";
+    } else {
+      preview.innerHTML = "<span>사용 후 잔액</span><b class=\"" + (after < 0 ? "short" : "") + "\">" +
+        (after < 0 ? "잔액 부족" : fmt(after) + "원") + "</b>";
+    }
+
+    var submit = $("submitBtn");
+    var ready = !!amt && amt > 0 && (mode === "charge" || amt <= (c.balance || 0)) && !state.busy;
+    submit.disabled = !ready;
+    submit.classList.toggle("on-use", mode === "use");
+    submit.textContent = state.busy ? "처리 중…" : (mode === "charge" ? "선결제 적립 완료" : "포인트 사용 완료");
+  }
+
+  /* ---------------- result ---------------- */
+  function showResult(res) {
+    var tx = res.transaction || res.canceled_transaction || {};
+    var c = res.customer || {};
+    state.result = res;
+    state.pendingUndo = false;
+    var card = $("resultCard");
+    card.hidden = false;
+    card.className = "card result show" + (tx.kind === "use" ? " use" : tx.kind === "charge" ? "" : " cancel");
+    var isCancel = !res.transaction;
+    $("stamp").textContent = isCancel ? "취소" : (tx.kind === "charge" ? "적립" : "사용");
+
+    if (isCancel) {
+      var ct = res.canceled_transaction || {};
+      $("resultHead").textContent = "방금 거래를 취소했습니다";
+      $("resultAmount").textContent = (ct.kind === "charge" ? "−" : "+") + fmt(ct.kind === "charge" ? ct.amount + (ct.bonus || 0) : ct.amount) + "원";
+    } else {
+      $("resultHead").textContent = (tx.kind === "charge" ? "선결제 적립 완료" : "포인트 사용 완료") + " · " + (c.display || "");
+      $("resultAmount").textContent = (tx.kind === "charge" ? "+" : "−") + fmt(tx.delta ? Math.abs(tx.delta) : tx.amount) + "원";
+    }
+    $("resultBalance").textContent = won(c.balance || 0);
+    state.msgBase = res.message || "";
+    state.msgToken = res.token || (res.customer && res.customer.token) || "";
+    state.resultPhone = res.sms_phone || (res.customer && res.customer.phone) || state.phone || "";
+    applyMessage();
+
+    var undo = $("undoBtn");
+    undo.hidden = isCancel;
+    undo.textContent = "되돌리기";
+    $("undoConfirm").innerHTML = "";
+
+    renderEntry();
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function clearResult() {
+    state.result = null;
+    $("resultCard").hidden = true;
+    $("undoConfirm").innerHTML = "";
+    renderEntry();
+  }
+
+  function submit() {
+    var c = state.customer;
+    var amt = amountValue();
+    if (!c || state.busy || !amt) return;
+    if (state.mode === "use" && amt > (c.balance || 0)) { toast("잔액이 부족합니다."); return; }
+    var phone = c.phone;
+    var name = c.id ? (c.name || "") : ($("nameInput").value || "").trim();
+    var payload = { phone: phone, amount: amt, memo: state.memo };
+    if (state.mode === "charge") {
+      payload.name = name;
+      payload.bonus = bonusValue();
+      state.busy = true;
+      renderForm();
+      postJSON("api/charge", payload).then(function (res) {
+        state.busy = false;
+        if (!res.ok) { toast(res.error || "적립에 실패했습니다."); renderForm(); return; }
+        afterWrite(res);
+        showResult(res);
+      }).catch(function () { state.busy = false; toast("서버에 연결하지 못했습니다."); renderForm(); });
+    } else {
+      state.busy = true;
+      renderForm();
+      postJSON("api/use", payload).then(function (res) {
+        state.busy = false;
+        if (!res.ok) { toast(res.error || "사용 처리에 실패했습니다."); renderForm(); return; }
+        afterWrite(res);
+        showResult(res);
+      }).catch(function () { state.busy = false; toast("서버에 연결하지 못했습니다."); renderForm(); });
+    }
+  }
+
+  function afterWrite(res) {
+    state.customer = res.customer || state.customer;
+    state.isNew = false;
+    state.custHistory = res.history || state.custHistory;
+    state.amount = 0;
+    $("amountInput").value = "";
+    state.memo = "";
+    $("memoInput").value = "";
+    state.bonusMode = 0;
+    state.bonusCustom = 0;
+    if (res.summary) renderSummary(res.summary);
+    refreshData();
+  }
+
+  function refreshData() {
+    return fetchJSON("api/load").then(function (data) {
+      if (data && data.ok) applyLoad(data);
+    }).catch(function () {});
+  }
+
+  function refreshHistory() {
+    var f = state.histFilter;
+    return fetchJSON("api/history?filter=" + f).then(function (res) {
+      if (res && res.ok) {
+        state.listHistory = res.transactions || [];
+        renderHistory();
+      }
+    }).catch(function () {});
+  }
+
+  function doCancel(id) {
+    postJSON("api/cancel", { id: id }).then(function (res) {
+      state.pendingCancel = null;
+      if (!res.ok) { toast(res.error || "취소하지 못했습니다."); renderHistory(); return; }
+      toast("거래를 취소했습니다");
+      state.customer = res.customer || state.customer;
+      state.custHistory = res.history || state.custHistory;
+      if (res.summary) renderSummary(res.summary);
+      showResult(res);
+      goTab("entry", true);
+      fetchJSON("api/history?filter=" + state.histFilter).then(function (r) {
+        if (r && r.ok) { state.listHistory = r.transactions || []; renderPendingHistory(); }
+      });
+      refreshData();
+    }).catch(function () { state.pendingCancel = null; toast("서버에 연결하지 못했습니다."); renderHistory(); });
+  }
+
+  /* ---------------- tabs ---------------- */
+  function goTab(name, keepScroll) {
+    state.tab = name;
+    document.querySelectorAll(".pane").forEach(function (p) {
+      p.classList.toggle("active", p.getAttribute("data-pane") === name);
+    });
+    document.querySelectorAll("#tabbar button").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-tab") === name);
+    });
+    try { sessionStorage.setItem("dp-tab", name); } catch (e) {}
+    if (name === "history") refreshHistory();
+    if (name === "entry") {
+      var input = $("phoneInput");
+      if (!keepScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.matchMedia("(min-width: 880px)").matches && !state.customer) input.focus();
+    }
+    if (name === "customers") renderCustomers();
+  }
+
+  /* ---------------- sheet ---------------- */
+  function openSheet(html) {
+    $("sheetBody").innerHTML = html;
+    $("sheet").classList.add("open");
+    $("sheetBg").classList.add("open");
+    $("sheet").setAttribute("aria-hidden", "false");
+  }
+  function closeSheet() {
+    $("sheet").classList.remove("open");
+    $("sheetBg").classList.remove("open");
+    $("sheet").setAttribute("aria-hidden", "true");
+    setTimeout(function () {
+      if (!$("sheet").classList.contains("open")) $("sheetBody").innerHTML = "";
+    }, 300);
+  }
+
+  function openCustomer(id) {
+    fetchJSON("api/customer?id=" + id).then(function (res) {
+      if (!res || !res.ok) { toast((res && res.error) || "고객을 불러오지 못했습니다."); return; }
+      var c = res.customer;
+      var hist = res.history || [];
+      var body = '<div class="sheet-head"><div class="avatar">' + esc((c.display || "고").slice(0, 1)) + "</div>" +
+        '<div><div class="person-name">' + esc(c.display) + '</div><div class="person-phone">' + esc(c.phone_fmt) + "</div></div>" +
+        '<div class="sheet-bal"><small>남은 잔액</small><b>' + fmt(c.balance) + "원</b></div></div>" +
+        '<div class="sheet-acts"><button type="button" class="c" data-sheet-mode="charge">＋ 적립</button>' +
+        '<button type="button" class="u" data-sheet-mode="use">－ 사용</button></div>' +
+        (c.token ? '<button type="button" class="btn-soft" data-copy-link="' + esc(c.token) + '" style="width:100%;margin-bottom:2px">🔗 고객 잔액확인 링크 복사</button>' : '') +
+        '<h3>거래 내역 ' + (hist.length ? "· " + hist.length + "건" : "") + "</h3>";
+      if (!hist.length) {
+        body += '<div class="empty-line">거래 내역이 없습니다.</div>';
+      } else {
+        body += hist.map(function (t) {
+          var isCharge = t.kind === "charge";
+          return '<div class="tx' + (t.canceled ? " canceled" : "") + '"><span class="badge ' + (isCharge ? "charge" : "use") + '">' +
+            (isCharge ? "적립" : "사용") + "</span><div class=\"t-main\"><div class=\"t-name\">" +
+            esc(t.memo || (isCharge ? "선결제 적립" : "포인트 사용")) + '</div><div class="t-sub">' +
+            esc(whenLabel(t.created_at)) + " · 잔액 " + fmt(t.balance_after) + "</div></div>" +
+            '<div class="t-amt ' + (isCharge ? "c" : "u") + '">' + (isCharge ? "+" : "-") + fmt(isCharge ? t.delta : t.amount) + "</div></div>";
+        }).join("");
+      }
+      openSheet(body);
+      $("sheetBody").setAttribute("data-cid", c.id);
+      $("sheetBody").setAttribute("data-phone", c.phone);
+    });
+  }
+
+  /* ---------------- 보내기 (문자·공유·복사) ---------------- */
+  function checkLinkFor(token) { return CHECK_URL + "?t=" + encodeURIComponent(token || ""); }
+
+  function applyMessage() {
+    var text = state.msgBase || "";
+    if (state.includeLink && state.msgToken) text += "\n잔액확인: " + checkLinkFor(state.msgToken);
+    var ta = $("resultMsg");
+    ta.value = text;
+    autosizeMsg();
+    var tel = String(state.resultPhone || "").replace(/\D/g, "");
+    var a = $("smsBtn");
+    if (tel) {
+      a.setAttribute("href", "sms:" + tel + (text ? "?body=" + encodeURIComponent(text) : ""));
+      a.removeAttribute("aria-disabled");
+    } else {
+      a.setAttribute("href", "#");
+      a.setAttribute("aria-disabled", "true");
+    }
+    $("linkToggle").checked = !!state.includeLink;
+  }
+
+  function shareMessage() {
+    var text = $("resultMsg").value || "";
+    if (!text) return;
+    if (navigator.share) {
+      navigator.share({ title: "돈 프리미어 포인트", text: text }).catch(function (e) {
+        if (e && e.name === "AbortError") return;
+        copyMessage();
+      });
+    } else {
+      copyMessage();
+      toast("공유 기능이 없어 문구를 복사했어요. 카톡에 붙여넣으세요");
+    }
+  }
+
+  /* ---------------- clipboard ---------------- */
+  function copyText(text) {
+    return new Promise(function (resolve, reject) {
+      var ok = false;
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {
+        ok = false;
+      }
+      if (ok) { resolve(); return; }
+      reject(new Error("copy unsupported"));
+    });
+  }
+
+  function autosizeMsg() {
+    var ta = $("resultMsg");
+    ta.style.height = "auto";
+    ta.style.height = Math.max(72, ta.scrollHeight) + "px";
+  }
+
+  function selectResultText() {
+    var ta = $("resultMsg");
+    try {
+      ta.focus({ preventScroll: true });
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+    } catch (e) {}
+  }
+
+  function copyMessage() {
+    var text = $("resultMsg").value || "";
+    if (!text) return;
+    var done = function () { toast("복사됨! 문자·카톡에 붙여넣으세요"); };
+    var fallback = function () {
+      copyText(text).then(done).catch(function () {
+        selectResultText();
+        toast("문구를 선택했어요. 길게 눌러 '복사'를 눌러 주세요");
+      });
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------------- CSV ---------------- */
+  function renderPendingHistory() {
+    if (state.tab === "history") renderHistory();
+  }
+
+  function downloadCsv(kind) {
+    fetch(apiUrl("api/export.csv?kind=" + (kind || "transactions")), { headers: authHeaders({}) }).then(function (r) {
+      if (r.status === 401) { lockNow("PIN을 다시 입력해 주세요."); throw new Error("401"); }
+      return r.text();
+    }).then(function (text) {
+      var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = kind === "customers" ? "돈프리미어-고객명단.csv" : "돈프리미어-거래내역.csv";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      toast("CSV 파일을 저장합니다");
+    }).catch(function () { toast("내려받지 못했습니다."); });
+  }
+
+  /* ---------------- events ---------------- */
+  function bind() {
+    var phoneInput = $("phoneInput");
+    phoneInput.addEventListener("input", function () {
+      var d = digitsOnly(phoneInput.value).slice(0, 11);
+      phoneInput.value = formatPhone(d);
+      if (d !== state.phone) {
+        var hadResult = !!state.result;
+        state.phone = d;
+        if (hadResult) { state.result = null; }
+        state.customer = null;
+        state.isNew = false;
+        state.matches = [];
+        renderEntry();
+        scheduleLookup();
+      }
+    });
+    phoneInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); clearTimeout(lookupTimer); lookupNow(); }
+    });
+    phoneInput.addEventListener("focus", function () {
+      var v = phoneInput.value;
+      setTimeout(function () { try { phoneInput.setSelectionRange(v.length, v.length); } catch (e) {} }, 0);
+    });
+
+    $("keypad").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-digit")) {
+        setPhone(state.phone + b.getAttribute("data-digit"));
+      } else if (b.id === "backspaceBtn") {
+        setPhone(state.phone.slice(0, -1));
+      } else if (b.id === "searchBtn") {
+        clearTimeout(lookupTimer);
+        lookupNow();
+      }
+    });
+
+    $("clearBtn").addEventListener("click", function () {
+      state.customer = null;
+      state.isNew = false;
+      state.matches = [];
+      state.result = null;
+      setPhone("");
+      $("phoneInput").focus();
+    });
+
+    $("editPhoneBtn").addEventListener("click", function () {
+      $("lookupCard").classList.remove("collapsed");
+      $("phoneInput").focus();
+      setTimeout(function () { $("lookupCard").scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
+    });
+
+    $("matchList").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-pick]");
+      if (!b) return;
+      var id = Number(b.getAttribute("data-pick"));
+      var m = state.matches.filter(function (x) { return x.id === id; })[0];
+      if (!m) return;
+      state.matches = [];
+      state.customer = m;
+      state.isNew = false;
+      setPhone(m.phone);
+      lookupNow();
+    });
+
+    $("nameInput").addEventListener("input", function () {
+      if (state.customer && !state.customer.id) state.customer.name = $("nameInput").value;
+    });
+
+    $("modeSeg").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-mode]");
+      if (!b) return;
+      state.mode = b.getAttribute("data-mode");
+      state.amount = 0;
+      $("amountInput").value = "";
+      renderForm();
+    });
+
+    $("amountInput").addEventListener("input", function (e) {
+      var d = digitsOnly(e.target.value).slice(0, 9);
+      state.amount = d ? Number(d) : 0;
+      e.target.value = d ? fmt(Number(d)) : "";
+      renderForm();
+    });
+
+    $("amountChips").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-amt]");
+      if (!b) return;
+      state.amount = Number(b.getAttribute("data-amt")) || 0;
+      $("amountInput").value = state.amount ? fmt(state.amount) : "";
+      renderForm();
+    });
+
+    $("bonusChips").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-bonus]");
+      if (!b) return;
+      var v = b.getAttribute("data-bonus");
+      state.bonusMode = v === "custom" ? "custom" : Number(v);
+      if (v === "custom" && !state.bonusCustom) state.bonusCustom = Math.floor(amountValue() * 0.1);
+      renderForm();
+      if (v === "custom") $("bonusInput").focus();
+    });
+
+    $("bonusInput").addEventListener("input", function (e) {
+      var d = digitsOnly(e.target.value).slice(0, 9);
+      state.bonusCustom = d ? Number(d) : 0;
+      e.target.value = d ? fmt(Number(d)) : "";
+      renderForm();
+    });
+
+    $("memoInput").addEventListener("input", function (e) { state.memo = e.target.value; });
+
+    $("submitBtn").addEventListener("click", submit);
+
+    $("copyBtn").addEventListener("click", copyMessage);
+    $("shareBtn").addEventListener("click", shareMessage);
+    $("linkToggle").addEventListener("change", function (e) {
+      state.includeLink = !!e.target.checked;
+      try { localStorage.setItem(LINK_KEY, state.includeLink ? "1" : "0"); } catch (err) {}
+      applyMessage();
+    });
+
+    $("lockBtn").addEventListener("click", function () {
+      lockNow("잠갔습니다. PIN을 입력해 주세요.");
+    });
+
+    $("undoBtn").addEventListener("click", function () {
+      if (!state.result || !state.result.transaction) return;
+      if (!state.pendingUndo) {
+        state.pendingUndo = true;
+        var tx = state.result.transaction;
+        $("undoConfirm").innerHTML = '<div class="confirm-row"><span>방금 ' + (tx.kind === "charge" ? "적립" : "사용") +
+          " " + fmt(tx.kind === "charge" ? tx.delta : tx.amount) + "원 거래를 취소할까요?</span>" +
+          '<button type="button" class="no" id="undoNo">아니요</button>' +
+          '<button type="button" class="yes" id="undoYes">취소하기</button></div>';
+        $("undoNo").onclick = function () { state.pendingUndo = false; $("undoConfirm").innerHTML = ""; };
+        $("undoYes").onclick = function () { doCancel(tx.id); };
+      }
+    });
+
+    $("newBtn").addEventListener("click", function () {
+      state.customer = null;
+      state.isNew = false;
+      state.matches = [];
+      state.amount = 0;
+      state.memo = "";
+      state.bonusMode = 0;
+      state.bonusCustom = 0;
+      $("amountInput").value = "";
+      $("memoInput").value = "";
+      clearResult();
+      setPhone("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(function () { $("phoneInput").focus(); }, 220);
+    });
+
+    $("refreshBtn").addEventListener("click", function () {
+      refreshData().then(function () { refreshHistory(); toast("새로고침 완료"); });
+    });
+
+    $("tabbar").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-tab]");
+      if (!b) return;
+      goTab(b.getAttribute("data-tab"));
+    });
+
+    $("custSearch").addEventListener("input", function (e) {
+      state.custQuery = e.target.value;
+      renderCustomers();
+    });
+    $("sortSeg").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-sort]");
+      if (!b) return;
+      state.custSort = b.getAttribute("data-sort");
+      Array.prototype.forEach.call($("sortSeg").querySelectorAll("button"), function (x) {
+        x.classList.toggle("on", x === b);
+      });
+      renderCustomers();
+    });
+    $("custList").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cid]");
+      if (!b) return;
+      openCustomer(Number(b.getAttribute("data-cid")));
+    });
+
+    $("histFilter").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-f]");
+      if (!b) return;
+      state.histFilter = b.getAttribute("data-f");
+      Array.prototype.forEach.call($("histFilter").querySelectorAll("button"), function (x) {
+        x.classList.toggle("on", x === b);
+      });
+      refreshHistory();
+    });
+
+    $("histList").addEventListener("click", function (e) {
+      var ask = e.target.closest("[data-cancel-ask]");
+      if (ask) { state.pendingCancel = Number(ask.getAttribute("data-cancel-ask")); renderHistory(); return; }
+      var no = e.target.closest("[data-cancel-no]");
+      if (no) { state.pendingCancel = null; renderHistory(); return; }
+      var yes = e.target.closest("[data-cancel-yes]");
+      if (yes) { doCancel(Number(yes.getAttribute("data-cancel-yes"))); return; }
+    });
+
+    $("csvBtn").addEventListener("click", function () { downloadCsv("transactions"); });
+
+    $("sheetBg").addEventListener("click", closeSheet);
+    $("sheetClose").addEventListener("click", closeSheet);
+    $("sheetBody").addEventListener("click", function (e) {
+      var cl = e.target.closest("[data-copy-link]");
+      if (cl) {
+        var tok = cl.getAttribute("data-copy-link");
+        var link = checkLinkFor(tok);
+        var done = function () { toast("고객 잔액확인 링크를 복사했어요"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(done).catch(function () { copyText(link).then(done).catch(function () { toast(link); }); });
+        } else {
+          copyText(link).then(done).catch(function () { toast(link); });
+        }
+        return;
+      }
+      var b = e.target.closest("[data-sheet-mode]");
+      if (!b) return;
+      var cid = Number($("sheetBody").getAttribute("data-cid"));
+      var phone = $("sheetBody").getAttribute("data-phone");
+      var c = ((state.data && state.data.customers) || []).filter(function (x) { return x.id === cid; })[0];
+      state.customer = c || null;
+      state.isNew = false;
+      state.mode = b.getAttribute("data-sheet-mode");
+      state.amount = 0;
+      $("amountInput").value = "";
+      state.result = null;
+      closeSheet();
+      goTab("entry");
+      if (state.customer) {
+        setPhone(phone);
+        state.customer = c;
+        lookupNow();
+      } else {
+        setPhone(phone);
+      }
+      setTimeout(function () {
+        var form = $("formCard");
+        if (!form.hidden) form.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 260);
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.body.classList.contains("locked")) return;
+      if (!document.hidden) {
+        refreshData();
+        if (state.tab === "history") refreshHistory();
+      }
+    });
+  }
+
+  /* ---------------- PIN 잠금 ---------------- */
+  function renderPin() {
+    var dots = $("pinDots").querySelectorAll("i");
+    for (var i = 0; i < dots.length; i++) dots[i].className = i < pinBuf.length ? "on" : "";
+  }
+  function showGate(msg) {
+    document.body.classList.add("locked");
+    $("pinMsg").textContent = msg || "";
+    renderPin();
+  }
+  function lockNow(msg) {
+    try { localStorage.removeItem(PIN_KEY); } catch (e) {}
+    pinBuf = "";
+    showGate(msg || "");
+  }
+  function tryPin() {
+    if (pinBuf.length !== 4) { $("pinMsg").textContent = "4자리를 모두 입력해 주세요."; return; }
+    var pin = pinBuf;
+    $("pinMsg").textContent = "확인 중…";
+    fetch(API + "pin", { headers: { "X-Admin-Pin": pin } }).then(function (r) {
+      if (r.ok) {
+        try { localStorage.setItem(PIN_KEY, pin); } catch (e) {}
+        pinBuf = "";
+        renderPin();
+        $("pinMsg").textContent = "";
+        document.body.classList.remove("locked");
+        startApp();
+      } else {
+        pinBuf = "";
+        renderPin();
+        $("pinMsg").textContent = "PIN이 맞지 않습니다. 다시 입력해 주세요.";
+        var box = $("pinDots");
+        box.classList.remove("shake");
+        void box.offsetWidth;
+        box.classList.add("shake");
+      }
+    }).catch(function () {
+      $("pinMsg").textContent = "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    });
+  }
+  function bindAuth() {
+    $("pinPad").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-pin")) {
+        if (pinBuf.length >= 4) return;
+        pinBuf += b.getAttribute("data-pin");
+        renderPin();
+        $("pinMsg").textContent = "";
+        if (pinBuf.length === 4) setTimeout(tryPin, 90);
+      } else if (b.id === "pinBack") {
+        pinBuf = pinBuf.slice(0, -1);
+        renderPin();
+        $("pinMsg").textContent = "";
+      } else if (b.id === "pinGo") {
+        tryPin();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!document.body.classList.contains("locked")) return;
+      if (/^[0-9]$/.test(e.key)) {
+        if (pinBuf.length < 4) { pinBuf += e.key; renderPin(); $("pinMsg").textContent = ""; if (pinBuf.length === 4) setTimeout(tryPin, 90); }
+      } else if (e.key === "Backspace") {
+        pinBuf = pinBuf.slice(0, -1); renderPin();
+      } else if (e.key === "Enter") {
+        tryPin();
+      }
+    });
+  }
+
+  function startApp() {
+    if (started) return;
+    started = true;
+    if (window.initialData && window.initialData.ok) {
+      applyLoad(window.initialData);
+    } else {
+      refreshData();
+    }
+    renderEntry();
+    if (window.matchMedia("(min-width: 880px)").matches) $("phoneInput").focus();
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    bind();
+    bindAuth();
+    var savedTab = null;
+    try { savedTab = sessionStorage.getItem("dp-tab"); } catch (e) {}
+    var tab = savedTab === "customers" || savedTab === "history" ? savedTab : "entry";
+    goTab(tab, true);
+
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+
+    var pin = apiPin();
+    if (!pin) { showGate(""); return; }
+    fetch(API + "pin", { headers: { "X-Admin-Pin": pin } }).then(function (r) {
+      if (r.ok) { document.body.classList.remove("locked"); startApp(); }
+      else { lockNow("PIN을 다시 입력해 주세요."); }
+    }).catch(function () {
+      document.body.classList.remove("locked");
+      startApp();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

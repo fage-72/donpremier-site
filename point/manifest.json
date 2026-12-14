@@ -1,0 +1,19 @@
+{
+  "name": "돈 프리미어 포인트",
+  "short_name": "돈프 포인트",
+  "description": "돈 프리미어 매장 전용 선결제 포인트 장부",
+  "start_url": "/point/",
+  "scope": "/point/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#3b2314",
+  "background_color": "#faf5ec",
+  "lang": "ko",
+  "dir": "ltr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

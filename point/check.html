@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>돈 프리미어 포인트 조회</title>
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="theme-color" content="#3b2314" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="돈프 잔액조회" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<style>
+  :root {
+    --paper: #fbf5e9;
+    --surface: #ffffff;
+    --surface-2: #fdf8ee;
+    --surface-3: #f6ecda;
+    --ink: #2a1c12;
+    --ink-2: #4b3524;
+    --muted: #8b7358;
+    --line: #e9dcc4;
+    --line-strong: #dcc9a8;
+    --gold: #b98427;
+    --gold-deep: #8a5f14;
+    --gold-soft: #f6e6c4;
+    --brown: #3b2517;
+    --use: #b1522b;
+    --use-soft: #f8e3d8;
+    --ok: #2f7a56;
+    --mono: "JetBrains Mono", "Pretendard", ui-monospace, monospace;
+    --display: "Hahmlet", "Pretendard", serif;
+    --body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    --shadow-1: 0 1px 2px rgba(58,37,18,.06), 0 8px 24px -18px rgba(58,37,18,.45);
+    --shadow-2: 0 18px 40px -28px rgba(40,24,10,.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14100c; --surface: #201a14; --surface-2: #251e17; --surface-3: #2c241b;
+      --ink: #f6ecdc; --ink-2: #e2d3bd; --muted: #a08f79; --line: #362b20; --line-strong: #48392a;
+      --gold: #e0b264; --gold-deep: #f0c87f; --gold-soft: rgba(224,178,100,.16);
+      --brown: #2b1d12; --use: #e58f66; --use-soft: rgba(229,143,102,.14); --ok: #6cc39b;
+      --shadow-1: 0 1px 2px rgba(0,0,0,.5), 0 10px 26px -20px #000;
+      --shadow-2: 0 22px 44px -30px #000;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(1000px 460px at 50% -200px, var(--surface-3), transparent 70%), var(--paper);
+    color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  input, button { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom)); }
+
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+    font-family: var(--display); font-size: 21px; font-weight: 700; color: #ffe9bd;
+    background: linear-gradient(150deg, #4a2f1b, #2a1a0f 60%, #5a3a20);
+    box-shadow: inset 0 0 0 1px rgba(228,183,106,.35), var(--shadow-1); flex: none;
+  }
+  .brand-name { font-family: var(--display); font-size: 16.5px; font-weight: 600; }
+  .brand-sub { font-size: 11.5px; color: var(--muted); letter-spacing: .04em; }
+
+  .hero {
+    position: relative; overflow: hidden; border-radius: 26px; padding: 20px 20px 18px;
+    color: #f7e7cb;
+    background: radial-gradient(120% 90% at 100% 0%, rgba(228,183,106,.22), transparent 55%),
+                linear-gradient(155deg, #4b301c 0%, #2c1b10 52%, #55361f 100%);
+    box-shadow: inset 0 0 0 1px rgba(228,183,106,.28), inset 0 1px 0 rgba(255,236,200,.18), var(--shadow-2);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background-image: radial-gradient(rgba(255,226,176,.14) 1px, transparent 1px);
+    background-size: 13px 13px; opacity: .5;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .hero-brand { font-family: var(--mono); font-size: 10px; letter-spacing: .32em; color: rgba(246,227,191,.7); }
+  .hero-store { font-size: 10.5px; color: rgba(246,227,191,.5); }
+  .hero-name { margin-top: 16px; font-size: 13px; color: rgba(247,222,179,.78); }
+  .hero-label { margin-top: 2px; font-size: 12px; color: rgba(247,222,179,.6); }
+  .hero-amount {
+    display: flex; align-items: flex-end; gap: 5px; margin-top: 2px;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(34px, 11vw, 42px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05;
+    background: linear-gradient(100deg, #ffe0a8 10%, #f3c777 45%, #fff0cf 92%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-amount em { font-size: 16px; font-weight: 500; -webkit-text-fill-color: rgba(255,226,175,.8); padding-bottom: 4px; }
+  .hero-rule { margin: 14px 0 10px; height: 1px; background: repeating-linear-gradient(90deg, rgba(240,209,154,.38) 0 6px, transparent 6px 12px); }
+  .hero-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; color: rgba(246,224,184,.55); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 16px; box-shadow: var(--shadow-1); margin-top: 12px;
+  }
+  .card h2 { margin: 0 0 10px; font-family: var(--display); font-size: 14.5px; font-weight: 600; }
+  .hint { font-size: 12px; color: var(--muted); }
+
+  .search { display: flex; gap: 8px; }
+  .search input {
+    flex: 1; min-width: 0; padding: 13px 14px; border-radius: 14px;
+    border: 1px solid var(--line-strong); background: var(--surface-2);
+    font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 17px; outline: 0; letter-spacing: .02em;
+  }
+  .search input:focus { border-color: var(--gold); }
+  .search button {
+    flex: none; padding: 0 20px; border-radius: 14px; font-size: 14.5px; font-weight: 700;
+    color: #ffedc8; background: var(--brown);
+  }
+  @media (prefers-color-scheme: dark) { .search button { background: var(--gold-soft); color: var(--gold-deep); } }
+  .search button:disabled { opacity: .45; }
+
+  .tx { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+  .tx:last-child { border-bottom: 0; }
+  .badge { font-size: 10.5px; font-weight: 700; padding: 4px 7px; border-radius: 7px; background: var(--surface-3); color: var(--muted); }
+  .badge.charge { background: var(--gold-soft); color: var(--gold-deep); }
+  .badge.use { background: var(--use-soft); color: var(--use); }
+  .t-name { font-size: 13.5px; font-weight: 600; }
+  .t-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .t-amt { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 600; }
+  .t-amt.c { color: var(--ok); }
+  .t-amt.u { color: var(--use); }
+  .t-amt small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+  .tx.canceled { opacity: .5; }
+  .tx.canceled .t-amt { text-decoration: line-through; }
+
+  .msg { padding: 16px 4px; text-align: center; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .msg b { color: var(--ink); }
+  .note { margin-top: 14px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.7; }
+  .note b { color: var(--gold-deep); }
+  .spinner {
+    width: 22px; height: 22px; margin: 14px auto; border-radius: 50%;
+    border: 2.5px solid var(--line-strong); border-top-color: var(--gold); animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">돈</div>
+    <div>
+      <div class="brand-name">돈 프리미어</div>
+      <div class="brand-sub">선결제 잔액 조회</div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero" hidden>
+    <div class="hero-top">
+      <span class="hero-brand">DON PREMIER</span>
+      <span class="hero-store">일원동 · 02-3411-6231</span>
+    </div>
+    <div class="hero-name" id="custName">고객님</div>
+    <div class="hero-label">남은 선결제 금액</div>
+    <div class="hero-amount"><span id="balance">0</span><em>원</em></div>
+    <div class="hero-rule"></div>
+    <div class="hero-foot">
+      <span id="custPhone"></span>
+      <span id="lastVisit"></span>
+    </div>
+  </section>
+
+  <section class="card" id="searchCard">
+    <h2>휴대폰 번호로 조회</h2>
+    <div class="search">
+      <input id="phoneInput" type="tel" inputmode="numeric" autocomplete="off" maxlength="13"
+             placeholder="010-0000-0000" aria-label="휴대폰 번호" />
+      <button id="goBtn" type="button">조회</button>
+    </div>
+    <p class="hint" style="margin:10px 2px 0">선결제하실 때 알려주신 번호 11자리를 넣어 주세요.</p>
+  </section>
+
+  <div id="status"></div>
+
+  <section class="card" id="histCard" hidden>
+    <h2>최근 이용 내역</h2>
+    <div id="histList"></div>
+  </section>
+
+  <p class="note">
+    잔액은 매장에서 적립·사용한 내역을 기준으로 보여드립니다.<br>
+    금액이 맞지 않으면 <b>돈 프리미어(02-3411-6231)</b>로 문의해 주세요.<br>
+    이 화면은 조회만 되고, 금액은 바뀌지 않습니다.
+  </p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://donpremier-point.shootjh.workers.dev/api/";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function digits(s) { return String(s || "").replace(/\D/g, ""); }
+  function fmtPhone(d) {
+    d = digits(d).slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+  }
+  function fmt(n) { return Number(n || 0).toLocaleString("ko-KR"); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function when(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var now = new Date();
+    var hm = pad(d.getHours()) + ":" + pad(d.getMinutes());
+    if (d.toDateString() === now.toDateString()) return "오늘 " + hm;
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + hm;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function setMsg(html) { $("status").innerHTML = html === null ? "" : '<div class="card"><div class="msg">' + html + "</div></div>"; }
+
+  function render(data) {
+    $("status").innerHTML = "";
+    var c = data.customer;
+    $("hero").hidden = false;
+    $("custName").textContent = c.name_masked + " 님";
+    $("balance").textContent = fmt(c.balance);
+    $("custPhone").textContent = c.phone_masked || "";
+    $("lastVisit").textContent = c.last_visit ? "최근 이용 " + when(c.last_visit) : "";
+
+    var hist = data.history || [];
+    if (!hist.length) {
+      $("histCard").hidden = false;
+      $("histList").innerHTML = '<div class="msg">아직 이용 내역이 없습니다.</div>';
+      return;
+    }
+    $("histCard").hidden = false;
+    $("histList").innerHTML = hist.map(function (t) {
+      var isCharge = t.kind === "charge";
+      var amt = isCharge ? "+" + fmt(t.delta || t.amount + (t.bonus || 0)) : "-" + fmt(t.amount);
+      return '<div class="tx' + (t.canceled ? " canceled" : "") + '">' +
+        '<span class="badge ' + (isCharge ? "charge" : "use") + '">' + (isCharge ? "적립" : "사용") + "</span>" +
+        '<div><div class="t-name">' + (isCharge ? "선결제 " + fmt(t.amount) + "원" + (t.bonus ? " (보너스 " + fmt(t.bonus) + "원)" : "") : "포인트 사용") +
+        (t.canceled ? " · 취소됨" : "") + '</div><div class="t-sub">' + esc(when(t.created_at)) + "</div></div>" +
+        '<div class="t-amt ' + (isCharge ? "c" : "u") + '">' + amt + "<small>잔액 " + fmt(t.balance_after) + "</small></div></div>";
+    }).join("");
+  }
+
+  function load(params) {
+    setMsg('<div class="spinner"></div>잔액을 확인하고 있습니다…');
+    fetch(API + "pub?" + params).then(function (r) { return r.json(); }).then(function (data) {
+      if (!data || !data.ok) {
+        setMsg(data && data.error ? esc(data.error) : "조회하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+        return;
+      }
+      if (!data.found) {
+        setMsg("<b>등록된 선결제 내역이 없습니다.</b><br>번호를 다시 확인하시거나 매장(02-3411-6231)으로 문의해 주세요.");
+        return;
+      }
+      render(data);
+    }).catch(function () {
+      setMsg("인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
+    });
+  }
+
+  function submitPhone() {
+    var d = digits($("phoneInput").value);
+    if (d.length !== 11 || d.indexOf("01") !== 0) {
+      setMsg("휴대폰 번호 11자리를 정확히 입력해 주세요.<br>예: 010-1234-5678");
+      return;
+    }
+    load("phone=" + encodeURIComponent(d));
+  }
+
+  function init() {
+    var q = new URLSearchParams(location.search);
+    var token = (q.get("t") || q.get("token") || "").trim();
+    if (token) {
+      $("searchCard").hidden = true;
+      load("t=" + encodeURIComponent(token));
+      return;
+    }
+    $("phoneInput").addEventListener("input", function (e) {
+      e.target.value = fmtPhone(e.target.value);
+    });
+    $("phoneInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") submitPhone();
+    });
+    $("goBtn").addEventListener("click", submitPhone);
+    $("phoneInput").focus();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
