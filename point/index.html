@@ -588,7 +588,8 @@
   body.locked .wrap, body.locked .tabbar, body.locked .sheet, body.locked .sheet-bg { display: none !important; }
   .auth {
     position: fixed; inset: 0; z-index: 90; display: none;
-    place-items: center; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    align-items: safe center; justify-items: center; overflow-y: auto;
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
     background:
       radial-gradient(120% 80% at 50% 0%, rgba(228,183,106,.18), transparent 60%),
       linear-gradient(160deg, #3a2415 0%, #21150c 60%, #4a2e1a 100%);
@@ -627,6 +628,29 @@
   .pin-pad .pin-go { font-family: var(--body); font-size: 15px; font-weight: 700; color: #2b1a0e;
     background: linear-gradient(170deg,#f4d59c,#d9a94e 60%,#c3913a); border-color: transparent; }
   .auth-foot { margin-top: 18px; font-size: 11.5px; color: rgba(247,231,203,.42); line-height: 1.6; }
+
+  /* ---------- 다른 매장으로 전환 ---------- */
+  .auth-switch { margin-top: 14px; }
+  .auth-switch-btn {
+    font-size: 12.5px; color: rgba(247,231,203,.62); text-decoration: underline;
+    text-underline-offset: 3px; padding: 7px 6px; font-weight: 600;
+  }
+  .auth-switch-box { margin-top: 8px; display: grid; gap: 8px; }
+  .auth-switch-box input {
+    width: 100%; padding: 12px 14px; border-radius: 13px; text-align: center;
+    border: 1px solid rgba(240,209,154,.35); background: rgba(255,255,255,.07);
+    color: #fdf0d6; font-family: var(--mono); font-size: 15px; letter-spacing: .04em; outline: 0;
+  }
+  .auth-switch-box input::placeholder { letter-spacing: 0; font-size: 13px; color: rgba(247,231,203,.38); }
+  .auth-switch-box button {
+    height: 44px; border-radius: 13px; font-size: 14px; font-weight: 700;
+    background: rgba(240,209,154,.16); border: 1px solid rgba(240,209,154,.35); color: #ffeccb;
+  }
+  .auth-switch-msg { min-height: 16px; margin: 0; font-size: 11.5px; color: #f0b9a0; }
+  body.store-blocked .pin-dots, body.store-blocked .pin-pad, body.store-blocked .auth-foot { display: none; }
+  body.store-blocked #switchToggle { display: none; }
+  body.store-blocked .auth-switch { margin-top: 6px; }
+  body.store-blocked .auth-sub { margin-bottom: 14px; }
 
   /* ---------- 안내 문구 · 보내기 ---------- */
   .send-row { grid-template-columns: 1fr 1fr .82fr; gap: 6px; }
@@ -700,6 +724,51 @@
   .modal-note { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-strong); font-size: 11.5px; color: var(--muted); line-height: 1.65; }
   .store-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 8px; }
   .store-line a { color: var(--gold-deep); text-decoration: none; font-weight: 600; }
+  .switch-store-btn {
+    display: block; width: 100%; margin-top: 10px; height: 42px; border-radius: 13px;
+    border: 1px dashed var(--line-strong); background: var(--surface-2);
+    font-size: 13px; font-weight: 600; color: var(--ink-2);
+  }
+  .switch-store-btn:active { background: var(--surface-3); }
+  .switch-store-box { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+  .switch-store-box input {
+    min-width: 0; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line-strong);
+    background: var(--surface); font-size: 14px; color: var(--ink); outline: 0;
+  }
+  .switch-store-box input:focus { border-color: var(--gold); }
+  .switch-store-box button {
+    padding: 0 16px; border-radius: 12px; background: var(--brown); color: #ffedc8;
+    font-size: 13.5px; font-weight: 700; border: none;
+  }
+  .cfg-hint { margin-top: 5px; font-size: 11px; color: var(--muted); line-height: 1.55; }
+
+  /* ---------- 홈 화면 설치 ---------- */
+  .install-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; height: 46px; margin-top: 14px; border-radius: 14px;
+    border: 1px solid rgba(240,209,154,.5); background: rgba(240,209,154,.13);
+    color: #ffeccb; font-size: 13.5px; font-weight: 700; letter-spacing: -.01em;
+  }
+  .install-btn:active { background: rgba(240,209,154,.24); }
+  .install-btn[hidden], .switch-store-btn[hidden], .cfg-hint[hidden], .inst-step[hidden], #installRetry[hidden] { display: none !important; }
+  .inst-lead { margin: 0 0 12px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+  .inst-step ol { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.85; color: var(--ink-2); }
+  .inst-step li b { color: var(--ink); }
+  .inst-ios-art {
+    display: flex; align-items: center; gap: 10px; justify-content: center;
+    margin: 4px 0 12px; padding: 12px; border-radius: 14px;
+    background: var(--surface-2); border: 1px dashed var(--line-strong); font-size: 12.5px; color: var(--ink-2);
+  }
+  .inst-ios-art .ios-share {
+    display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+    background: var(--surface); border: 1px solid var(--line-strong); font-size: 15px; color: var(--ink);
+  }
+  .inst-ios-art .ios-share i { font-size: 10px; line-height: 1; margin-top: -2px; }
+  .inst-ios-art .ios-arrow { color: var(--muted); }
+  .inst-ios-art .ios-item {
+    padding: 7px 11px; border-radius: 9px; background: var(--gold-soft); color: var(--gold-deep);
+    font-weight: 700; border: 1px solid var(--line-strong);
+  }
   .sound-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
   .sound-row button { height: 42px; border-radius: 13px; border: 1px solid var(--line-strong); background: var(--surface-2); font-size: 13px; font-weight: 600; color: var(--ink); }
 </style>
@@ -709,7 +778,7 @@
   <div class="auth-box">
     <div class="auth-logo" id="authLogo">돈</div>
     <h1 class="auth-title" id="authTitle">돈 프리미어 포인트</h1>
-    <p class="auth-sub">매장 직원 전용입니다.<br>매장 PIN 4자리를 입력해 주세요.</p>
+    <p class="auth-sub">매장 직원 전용입니다.<br>매장 PIN을 입력해 주세요.</p>
     <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
     <div class="pin-msg" id="pinMsg"></div>
     <div class="pin-pad" id="pinPad">
@@ -727,6 +796,15 @@
       <button type="button" class="pin-go" id="pinGo">확인</button>
     </div>
     <p class="auth-foot">PIN을 잊으셨다면 사장님께 문의해 주세요.<br>같은 휴대폰에서는 다음부터 바로 열립니다.</p>
+    <button type="button" class="install-btn" id="installBtn">📲 홈화면에 앱(아이콘) 설치하기</button>
+    <div class="auth-switch">
+      <button type="button" class="auth-switch-btn" id="switchToggle">🔀 다른 매장으로 전환</button>
+      <div class="auth-switch-box" id="switchBox" hidden>
+        <input id="switchInput" type="text" maxlength="24" autocomplete="off" placeholder="매장 ID (예: gangnam2)" aria-label="전환할 매장 ID" />
+        <button type="button" id="switchGo">이 매장으로 열기</button>
+        <p class="auth-switch-msg" id="switchMsg"></p>
+      </div>
+    </div>
   </div>
 </div>
 <div class="wrap">
@@ -942,6 +1020,11 @@
       <label for="cfgPhone">매장 전화번호 — 사용 안내 문자에 표시</label>
       <input id="cfgPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="예: 02-3411-6231" />
     </div>
+    <div class="fld">
+      <label for="cfgPinNew">새 매장 PIN — 숫자 4~12자리 (바꿀 때만 입력)</label>
+      <input id="cfgPinNew" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="예: 6231" />
+      <div class="cfg-hint">비워 두면 지금 PIN 그대로입니다. 바꾸면 이 폰도 새 PIN으로 다시 열립니다.</div>
+    </div>
     <div class="modal-acts">
       <button class="primary" id="cfgSave" type="button">저장</button>
       <button id="cfgCancel" type="button">닫기</button>
@@ -949,6 +1032,17 @@
     <div class="modal-note">
       저장하면 이 매장의 사용 안내 문자와 고객 잔액조회 화면에 바로 반영됩니다.
       <div class="store-line"><span>매장 ID: <b id="cfgStoreId">donpremier</b></span><a href="master.html">총괄 관리자 →</a></div>
+      <button type="button" class="switch-store-btn" id="cfgSwitchToggle">🔀 다른 매장으로 전환</button>
+      <div class="switch-store-box" id="cfgSwitchBox" hidden>
+        <input id="cfgSwitchInput" type="text" maxlength="24" autocomplete="off" placeholder="매장 ID (예: gangnam2)" aria-label="전환할 매장 ID" />
+        <button type="button" id="cfgSwitchGo">열기</button>
+      </div>
+    </div>
+    <div class="modal-note" style="border-top:0;padding-top:6px">
+      <b style="color:var(--ink-2)">⤓ 매장 폰 홈 화면 아이콘</b>
+      <div style="margin-top:8px">아이콘으로 설치하면 주소 없이 한 번에 열리고, 항상 이 매장(<b id="cfgInstallStore">donpremier</b>) 장부로 시작합니다.</div>
+      <button type="button" class="switch-store-btn" id="cfgInstallBtn" style="margin-top:10px">📲 홈화면에 앱(아이콘) 설치하기</button>
+      <div class="cfg-hint" id="cfgInstallDone" hidden>✓ 이 폰은 이미 홈 화면 앱(아이콘)으로 열고 있습니다.</div>
     </div>
     <div class="modal-note" style="border-top:0;padding-top:6px">
       <b style="color:var(--ink-2)">🔔 알림음 미리 듣기</b>
@@ -963,6 +1057,40 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- 홈 화면 설치 안내 (아이폰·미지원 브라우저) -->
+<div class="modal" id="installModal" aria-hidden="true" role="dialog" aria-label="홈 화면에 앱 설치">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>📲 홈 화면에 앱(아이콘) 설치</h2>
+      <button class="x" id="installClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="inst-lead">바탕화면에 아이콘으로 설치하면 주소를 치지 않고, 항상 이 매장 장부로 바로 열립니다.</p>
+    <div class="inst-step" data-ios>
+      <div class="inst-ios-art" aria-hidden="true">
+        <span class="ios-share">☐<i>↑</i></span>
+        <span class="ios-arrow">→</span>
+        <span class="ios-item">＋ 홈 화면에 추가</span>
+      </div>
+      <ol>
+        <li>사파리 화면 <b>아래 가운데의 공유 버튼</b>(<b>☐↑</b>)을 누릅니다.</li>
+        <li>목록을 내려 <b>‘홈 화면에 추가’</b>를 누릅니다.</li>
+        <li>오른쪽 위 <b>‘추가’</b>를 누르면 바탕화면에 아이콘이 설치됩니다.</li>
+      </ol>
+    </div>
+    <div class="inst-step" data-other>
+      <ol>
+        <li>브라우저 오른쪽 위 <b>⋮ (메뉴)</b>를 누릅니다.</li>
+        <li><b>‘앱 설치’</b> 또는 <b>‘홈 화면에 추가’</b>를 누릅니다.</li>
+        <li>확인을 누르면 바탕화면에 아이콘이 설치됩니다.</li>
+      </ol>
+    </div>
+    <div class="modal-acts" style="grid-template-columns:1fr 1fr;margin-top:14px">
+      <button class="primary" id="installRetry" type="button">브라우저 설치 창 열기</button>
+      <button id="installClose2" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -970,15 +1098,33 @@
   var DEFAULT_STORE = "donpremier";
   var API = "https://donpremier-point.shootjh.workers.dev/api/";
   var CHECK_URL = "https://www.donpremier.com/point/check.html";
-  /* 매장 구분: 주소의 ?store=ID (없으면 donpremier) */
+  var LAST_STORE_KEY = "dp_last_store";
+  function normStoreId(v) {
+    return String(v == null ? "" : v).trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
+  }
+  /* 매장 구분: 주소의 ?store=ID → 없으면 이 폰에서 마지막에 쓰던 매장 → 없으면 donpremier
+     (한 번 ?store=gangnam 으로 열어 둔 폰은 홈 화면에 추가해도 계속 그 매장으로 열린다) */
   var STORE_ID = (function () {
-    try {
-      var s = String(new URLSearchParams(location.search).get("store") || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
-      return s || DEFAULT_STORE;
-    } catch (e) { return DEFAULT_STORE; }
+    var fromUrl = "";
+    try { fromUrl = normStoreId(new URLSearchParams(location.search).get("store")); } catch (e) { fromUrl = ""; }
+    if (fromUrl) {
+      try { localStorage.setItem(LAST_STORE_KEY, fromUrl); } catch (e) {}
+      return fromUrl;
+    }
+    var last = "";
+    try { last = normStoreId(localStorage.getItem(LAST_STORE_KEY)); } catch (e) { last = ""; }
+    return last || DEFAULT_STORE;
   })();
   var STORE_INFO = { id: STORE_ID, name: "돈 프리미어", phone: "" };
   var PIN_KEY = "dp-pin:" + STORE_ID;
+  var PINLEN_KEY = "dp-pinlen:" + STORE_ID;
+  /* PIN은 4~12자리. 같은 폰에서 마지막으로 쓴 PIN 길이를 기억해 그 길이에서 자동 확인한다 */
+  var pinAutoLen = (function () {
+    try {
+      var v = parseInt(localStorage.getItem(PINLEN_KEY), 10);
+      return v >= 4 && v <= 12 ? v : 4;
+    } catch (e) { return 4; }
+  })();
   var LINK_KEY = "dp-link";
   var SOUND_KEY = "dp-sound";
   var fatalStore = false;
@@ -1078,6 +1224,7 @@
     if ($("heroBrand")) $("heroBrand").textContent = nm;
     if ($("heroStore")) $("heroStore").textContent = ph || "선결제 포인트 장부";
     if ($("cfgStoreId")) $("cfgStoreId").textContent = STORE_ID;
+    if ($("cfgInstallStore")) $("cfgInstallStore").textContent = STORE_ID;
     document.title = nm + " 포인트";
   }
   function applyStore(info) {
@@ -1090,7 +1237,32 @@
     if (fatalStore) return;
     fatalStore = true;
     document.body.classList.add("locked");
+    document.body.classList.add("store-blocked");
     if ($("pinMsg")) $("pinMsg").textContent = msg || "매장을 찾을 수 없습니다.";
+    openSwitch();
+    renderPin();
+  }
+  /* 이 폰의 '마지막 매장'을 바꾸고 그 매장 주소로 다시 연다 */
+  function switchStore(raw) {
+    var id = normStoreId(raw);
+    if (!id) { toast("매장 ID를 입력해 주세요."); return; }
+    if (id === STORE_ID && !fatalStore) { toast("지금 이 매장입니다"); return; }
+    try { localStorage.setItem(LAST_STORE_KEY, id); } catch (e) {}
+    var base = location.pathname.replace(/[^/]*$/, "");
+    location.href = base + "?store=" + encodeURIComponent(id);
+  }
+  function openSwitch() {
+    var box = $("switchBox");
+    if (!box) return;
+    box.hidden = false;
+    var inp = $("switchInput");
+    if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
+  }
+  function goSwitch() {
+    var id = normStoreId($("switchInput") ? $("switchInput").value : "");
+    if (!id) { if ($("switchMsg")) $("switchMsg").textContent = "매장 ID를 입력해 주세요."; return; }
+    if ($("switchMsg")) $("switchMsg").textContent = "여는 중…";
+    switchStore(id);
   }
 
   /* ---------------- 알림음 (Web Audio 합성) ---------------- */
@@ -1164,11 +1336,68 @@
     toast(soundOn ? "알림음 켜짐" : "알림음 꺼짐");
   }
 
+  /* ---------------- 홈 화면(아이콘) 설치 ---------------- */
+  var installPrompt = null;
+  var installDone = false;
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch (e) {}
+    return window.navigator.standalone === true;
+  }
+  function isIOS() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  }
+  function renderInstall() {
+    var hide = isStandalone() || installDone;
+    if ($("installBtn")) $("installBtn").hidden = hide;
+    if ($("cfgInstallBtn")) $("cfgInstallBtn").hidden = hide;
+    if ($("cfgInstallDone")) $("cfgInstallDone").hidden = !hide;
+  }
+  function openInstallGuide() {
+    var ios = isIOS();
+    var m = $("installModal");
+    if (!m) return;
+    var a = m.querySelector("[data-ios]");
+    var b = m.querySelector("[data-other]");
+    if (a) a.hidden = !ios;
+    if (b) b.hidden = ios;
+    if ($("installRetry")) $("installRetry").hidden = !installPrompt;
+    m.classList.add("show");
+    m.setAttribute("aria-hidden", "false");
+  }
+  function closeInstallGuide() {
+    var m = $("installModal");
+    if (!m) return;
+    m.classList.remove("show");
+    m.setAttribute("aria-hidden", "true");
+  }
+  function startInstall() {
+    if (isStandalone() || installDone) { toast("이미 홈 화면 앱(아이콘)으로 열고 있습니다"); return; }
+    var p = installPrompt;
+    if (!p) { openInstallGuide(); return; }
+    installPrompt = null;
+    try { p.prompt(); } catch (e) { openInstallGuide(); return; }
+    if (p.userChoice && p.userChoice.then) {
+      p.userChoice.then(function (c) {
+        if (c && c.outcome === "accepted") { installDone = true; renderInstall(); toast("홈 화면에 아이콘을 설치했습니다"); }
+        else { renderInstall(); }
+      }, function () { renderInstall(); });
+    }
+    renderInstall();
+    closeInstallGuide();
+  }
+
   /* ---------------- 매장 설정 모달 ---------------- */
   function openCfg() {
     $("cfgName").value = STORE_INFO.name || "";
     $("cfgPhone").value = STORE_INFO.phone || "";
+    $("cfgPinNew").value = "";
     $("cfgStoreId").textContent = STORE_ID;
+    $("cfgSwitchBox").hidden = true;
+    $("cfgSwitchInput").value = "";
     $("cfgModal").classList.add("show");
     $("cfgModal").setAttribute("aria-hidden", "false");
   }
@@ -1179,17 +1408,29 @@
   function saveCfg() {
     var name = ($("cfgName").value || "").trim();
     var phone = ($("cfgPhone").value || "").trim();
+    var pinNew = digitsOnly($("cfgPinNew").value || "");
     if (!name) { toast("매장명을 입력해 주세요."); return; }
+    if (pinNew && !/^\d{4,12}$/.test(pinNew)) { toast("새 PIN은 숫자 4~12자리로 입력해 주세요."); return; }
+    var body = { store_name: name, phone: phone };
+    if (pinNew) body.pin = pinNew;
     var btn = $("cfgSave");
     btn.disabled = true;
     btn.textContent = "저장 중…";
-    postJSON("api/store/settings", { store_name: name, phone: phone }).then(function (res) {
+    postJSON("api/store/settings", body).then(function (res) {
       btn.disabled = false;
       btn.textContent = "저장";
       if (!res || !res.ok) { toast((res && res.error) || "저장하지 못했습니다."); return; }
       applyStore(res.store);
+      if (pinNew) {
+        try {
+          localStorage.setItem(PIN_KEY, pinNew);
+          localStorage.setItem(PINLEN_KEY, String(pinNew.length));
+        } catch (e) {}
+        pinAutoLen = pinNew.length;
+        $("cfgPinNew").value = "";
+      }
       closeCfg();
-      toast("매장 정보를 저장했습니다");
+      toast(pinNew ? "매장 정보와 PIN을 바꿨습니다" : "매장 정보를 저장했습니다");
     }).catch(function () {
       btn.disabled = false;
       btn.textContent = "저장";
@@ -1853,9 +2094,40 @@
     document.addEventListener("pointerdown", function () { unlockAudio(); }, true);
     $("soundBtn").addEventListener("click", toggleSound);
     $("cfgBtn").addEventListener("click", openCfg);
+    $("installBtn").addEventListener("click", startInstall);
+    $("cfgInstallBtn").addEventListener("click", startInstall);
+    $("installClose").addEventListener("click", closeInstallGuide);
+    $("installClose2").addEventListener("click", closeInstallGuide);
+    $("installRetry").addEventListener("click", function () { installPrompt ? startInstall() : openInstallGuide(); });
+    $("installModal").addEventListener("click", function (e) { if (e.target && e.target.id === "installModal") closeInstallGuide(); });
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      installPrompt = e;
+      renderInstall();
+    });
+    window.addEventListener("appinstalled", function () {
+      installPrompt = null;
+      installDone = true;
+      renderInstall();
+    });
     $("cfgClose").addEventListener("click", closeCfg);
     $("cfgCancel").addEventListener("click", closeCfg);
     $("cfgSave").addEventListener("click", saveCfg);
+    $("cfgSwitchToggle").addEventListener("click", function () {
+      var box = $("cfgSwitchBox");
+      box.hidden = !box.hidden;
+      if (!box.hidden) setTimeout(function () { try { $("cfgSwitchInput").focus(); } catch (e) {} }, 60);
+    });
+    $("cfgSwitchGo").addEventListener("click", function () {
+      var id = normStoreId($("cfgSwitchInput").value);
+      if (!id) { toast("매장 ID를 입력해 주세요."); return; }
+      switchStore(id);
+    });
+    $("cfgSwitchInput").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      $("cfgSwitchGo").click();
+    });
     $("cfgModal").addEventListener("click", function (e) { if (e.target && e.target.id === "cfgModal") closeCfg(); });
     $("testCharge").addEventListener("click", function () { playSound("charge"); });
     $("testUse").addEventListener("click", function () { playSound("use"); });
@@ -2117,7 +2389,14 @@
 
   /* ---------------- PIN 잠금 ---------------- */
   function renderPin() {
-    var dots = $("pinDots").querySelectorAll("i");
+    var box = $("pinDots");
+    var total = Math.max(4, pinBuf.length);
+    var dots = box.querySelectorAll("i");
+    if (dots.length !== total) {
+      box.innerHTML = "";
+      for (var k = 0; k < total; k++) box.appendChild(document.createElement("i"));
+      dots = box.querySelectorAll("i");
+    }
     for (var i = 0; i < dots.length; i++) dots[i].className = i < pinBuf.length ? "on" : "";
   }
   function showGate(msg) {
@@ -2131,13 +2410,17 @@
     showGate(msg || "");
   }
   function tryPin() {
-    if (pinBuf.length !== 4) { $("pinMsg").textContent = "4자리를 모두 입력해 주세요."; return; }
+    if (pinBuf.length < 4) { $("pinMsg").textContent = "PIN 4자리 이상을 입력해 주세요."; return; }
     var pin = pinBuf;
     $("pinMsg").textContent = "확인 중…";
     fetch(API + "pin", { headers: { "X-Admin-Pin": pin, "X-Store": STORE_ID } }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (r.ok) {
-          try { localStorage.setItem(PIN_KEY, pin); } catch (e) {}
+          try {
+            localStorage.setItem(PIN_KEY, pin);
+            localStorage.setItem(PINLEN_KEY, String(pin.length));
+          } catch (e) {}
+          pinAutoLen = pin.length;
           pinBuf = "";
           renderPin();
           $("pinMsg").textContent = "";
@@ -2149,8 +2432,9 @@
         }
         if (d && (d.code === "store_not_found" || d.code === "store_inactive")) { storeBlock(d.error); return; }
         pinBuf = "";
+        pinAutoLen = 0;
         renderPin();
-        $("pinMsg").textContent = "PIN이 맞지 않습니다. 다시 입력해 주세요.";
+        $("pinMsg").textContent = "PIN이 맞지 않습니다. 다시 입력하고 [확인]을 눌러 주세요.";
         var box = $("pinDots");
         box.classList.remove("shake");
         void box.offsetWidth;
@@ -2160,16 +2444,19 @@
       $("pinMsg").textContent = "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
     });
   }
+  function pinAutoSubmit() {
+    if (pinAutoLen === 4 && pinBuf.length === 4) setTimeout(tryPin, 90);
+  }
   function bindAuth() {
     $("pinPad").addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
       if (b.hasAttribute("data-pin")) {
-        if (pinBuf.length >= 4) return;
+        if (pinBuf.length >= 12) return;
         pinBuf += b.getAttribute("data-pin");
         renderPin();
         $("pinMsg").textContent = "";
-        if (pinBuf.length === 4) setTimeout(tryPin, 90);
+        pinAutoSubmit();
       } else if (b.id === "pinBack") {
         pinBuf = pinBuf.slice(0, -1);
         renderPin();
@@ -2180,14 +2467,20 @@
     });
     document.addEventListener("keydown", function (e) {
       if (!document.body.classList.contains("locked")) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       if (/^[0-9]$/.test(e.key)) {
-        if (pinBuf.length < 4) { pinBuf += e.key; renderPin(); $("pinMsg").textContent = ""; if (pinBuf.length === 4) setTimeout(tryPin, 90); }
+        if (pinBuf.length < 12) { pinBuf += e.key; renderPin(); $("pinMsg").textContent = ""; pinAutoSubmit(); }
       } else if (e.key === "Backspace") {
         pinBuf = pinBuf.slice(0, -1); renderPin();
       } else if (e.key === "Enter") {
         tryPin();
       }
     });
+
+    /* 다른 매장으로 전환 */
+    $("switchToggle").addEventListener("click", openSwitch);
+    $("switchGo").addEventListener("click", goSwitch);
+    $("switchInput").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); goSwitch(); } });
   }
 
   function startApp() {
@@ -2208,6 +2501,7 @@
     bindAuth();
     renderStore();
     renderSoundBtn();
+    renderInstall();
     var savedTab = null;
     try { savedTab = sessionStorage.getItem("dp-tab"); } catch (e) {}
     var tab = savedTab === "customers" || savedTab === "history" ? savedTab : "entry";

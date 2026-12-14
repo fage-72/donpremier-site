@@ -140,6 +140,25 @@
   }
   .sc-acts a { background: linear-gradient(170deg, #f4d59c, #d9a94e 60%, #c3913a); color: #2b1a0e; border-color: transparent; }
   .sc-acts button.danger { color: var(--danger); }
+  .sc-share { display: grid; grid-template-columns: 1.25fr 1fr .8fr; gap: 7px; margin-top: 7px; }
+  .sc-share button {
+    height: 36px; border-radius: 11px; border: 1px dashed var(--line-strong); background: transparent;
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px;
+  }
+  .sc-share button:active { background: var(--surface-3); transform: translateY(1px); }
+
+  /* ---------- QR ---------- */
+  .qr-frame {
+    display: grid; place-items: center; margin: 2px auto 12px; padding: 12px;
+    width: fit-content; background: #fff; border: 1px solid var(--line-strong); border-radius: 18px;
+  }
+  .qr-frame canvas { display: block; width: 220px; height: 220px; }
+  .qr-name { font-family: var(--display); font-size: 15px; font-weight: 600; }
+  .qr-url { margin-top: 3px; font-family: var(--mono); font-size: 11px; color: var(--muted); word-break: break-all; line-height: 1.5; }
+  .qr-pin { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+  .qr-pin b { font-family: var(--mono); font-size: 16px; letter-spacing: .1em; color: var(--gold-deep); }
+  @media (max-width: 380px) { .qr-frame canvas { width: 190px; height: 190px; } }
 
   /* ---------- add form ---------- */
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; box-shadow: var(--shadow-1); }
@@ -269,6 +288,10 @@
 
   <div id="stores" class="stores"></div>
 
+  <p style="margin:10px 4px 0;font-size:11.5px;color:var(--muted);line-height:1.7">
+    · [🔗 주소 복사] 매장 전용 주소를 복사합니다. [📲 공유] 카톡·문자로 주소와 PIN을 함께 보냅니다. [🔳 QR] 매장 폰 카메라로 찍어 바로 접속하는 QR입니다.
+  </p>
+
   <section class="card" id="addCard" hidden style="margin-top:14px">
     <div class="sec-head" style="margin-top:0">
       <h2>새 매장 추가</h2>
@@ -290,11 +313,11 @@
       </div>
     </div>
     <div class="fld">
-      <label for="newPin">매장 PIN (숫자 4자리)</label>
-      <input id="newPin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="예: 6231" />
+      <label for="newPin">매장 PIN (숫자 4~12자리)</label>
+      <input id="newPin" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="예: 6231" />
     </div>
     <button class="btn-primary" id="addSave" type="button">매장 만들기</button>
-    <div class="modal-note">만든 뒤에는 [매장 열기]에서 주소를 복사해 그 매장 직원에게 보내면 됩니다.</div>
+    <div class="modal-note">만든 뒤에는 카드의 [🔗 주소 복사]·[📲 공유]·[🔳 QR]로 그 매장 직원에게 접속 주소와 PIN을 보내면 됩니다.</div>
   </section>
 
   <p style="margin:18px 4px 0;font-size:11.5px;color:var(--muted);line-height:1.7">
@@ -321,8 +344,8 @@
         <input id="edPhone" type="tel" inputmode="tel" maxlength="20" />
       </div>
       <div class="fld">
-        <label for="edPin">매장 PIN (숫자 4자리)</label>
-        <input id="edPin" type="text" inputmode="numeric" maxlength="4" />
+        <label for="edPin">매장 PIN (숫자 4~12자리)</label>
+        <input id="edPin" type="text" inputmode="numeric" maxlength="12" />
       </div>
     </div>
     <div class="fld">
@@ -337,6 +360,29 @@
       <button id="edCancel" type="button">닫기</button>
     </div>
     <div class="modal-note" id="edMeta"></div>
+  </div>
+</div>
+
+<!-- 매장 QR -->
+<div class="modal" id="qrModal" aria-hidden="true">
+  <div class="modal-box" style="text-align:center">
+    <div class="modal-head">
+      <h2 id="qrTitle">매장 QR</h2>
+      <button class="x" id="qrClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="qr-frame"><canvas id="qrCanvas" width="220" height="220" role="img" aria-label="매장 접속 QR 코드"></canvas></div>
+    <div class="qr-name" id="qrName"></div>
+    <div class="qr-url" id="qrUrl"></div>
+    <div class="qr-pin">매장 PIN <b id="qrPin">-</b></div>
+    <div class="modal-acts" style="margin-top:14px">
+      <button class="primary" id="qrSend" type="button">📲 공유·보내기</button>
+      <button id="qrCopyMsg" type="button">안내문 복사</button>
+    </div>
+    <div class="modal-note" style="text-align:left">
+      매장 폰 카메라로 이 QR을 찍으면 그 매장 전용 화면이 바로 열립니다.<br>
+      열린 화면에서 <b>[📲 홈화면에 앱(아이콘) 설치하기]</b>를 누르면 바탕화면 아이콘으로 설치됩니다.<br>
+      (아이폰은 공유 버튼 → 홈 화면에 추가) 아이콘을 눌러도 이 매장 장부로 바로 열립니다.
+    </div>
   </div>
 </div>
 
@@ -357,6 +403,7 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="assets/qrcode.min.js"></script>
 <script>
 (function () {
   "use strict";
@@ -365,7 +412,71 @@
   var CODE_KEY = "dp-master";
   var $ = function (id) { return document.getElementById(id); };
 
-  var state = { code: "", data: null, editId: "", delId: "" };
+  var state = { code: "", data: null, editId: "", delId: "", qrId: "" };
+
+  /* 매장 앱 주소: 이 페이지가 있는 폴더 기준 (?store=매장ID) */
+  function basePath() {
+    return location.origin + location.pathname.replace(/[^/]*$/, "");
+  }
+  function storeUrl(id) {
+    return basePath() + "?store=" + encodeURIComponent(id);
+  }
+  function shareMessage(s) {
+    return "[" + (s.store_name || "돈 프리미어") + " 포인트]\n" +
+      "접속 주소: " + storeUrl(s.store_id) + "\n" +
+      "매장 PIN: " + (s.pin || "-") + "\n\n" +
+      "위 주소를 열고 PIN을 누르면 바로 쓸 수 있습니다.\n" +
+      "[홈 화면에 추가]를 누르면 매장 폰에 아이콘으로 설치됩니다.";
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function shareOrCopy(s) {
+    var msg = shareMessage(s);
+    if (navigator.share) {
+      navigator.share({ title: (s.store_name || "돈 프리미어") + " 포인트", text: msg }).then(function () {}, function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText(msg).then(function (ok) { toast(ok ? "공유를 쓸 수 없어 안내문을 복사했습니다" : "복사하지 못했습니다"); });
+      });
+      return;
+    }
+    copyText(msg).then(function (ok) { toast(ok ? "안내문(주소·PIN)을 복사했습니다" : "복사하지 못했습니다"); });
+  }
+  function drawQr(canvas, text) {
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var size = 220;
+    canvas.width = size; canvas.height = size;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size);
+    if (typeof qrcode !== "function") return;
+    var q = qrcode(0, "M");
+    q.addData(text);
+    q.make();
+    var n = q.getModuleCount(), quiet = 2, total = n + quiet * 2;
+    var cell = size / total;
+    ctx.fillStyle = "#111";
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (q.isDark(r, c)) ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+  }
 
   function fmt(n) {
     var v = Number(n);
@@ -481,6 +592,11 @@
           '<button type="button" data-edit="' + esc(s.store_id) + '">수정</button>' +
           '<button type="button" class="danger" data-del="' + esc(s.store_id) + '">삭제</button>' +
         '</div>' +
+        '<div class="sc-share">' +
+          '<button type="button" data-copy="' + esc(s.store_id) + '">🔗 주소 복사</button>' +
+          '<button type="button" data-share="' + esc(s.store_id) + '">📲 공유</button>' +
+          '<button type="button" data-qr="' + esc(s.store_id) + '">🔳 QR</button>' +
+        '</div>' +
       '</div>';
     }).join("");
   }
@@ -496,6 +612,33 @@
     }).catch(function () { toast("서버에 연결하지 못했습니다."); });
   }
 
+  /* ---------------- 공유·QR ---------------- */
+  function copyAddress(id) {
+    var s = findStore(id);
+    if (!s) return;
+    copyText(storeUrl(s.store_id)).then(function (ok) {
+      toast(ok ? "매장 주소를 복사했습니다 · PIN " + (s.pin || "-") : "복사하지 못했습니다");
+    });
+  }
+  function openQr(id) {
+    var s = findStore(id);
+    if (!s) return;
+    var url = storeUrl(s.store_id);
+    state.qrId = id;
+    $("qrTitle").textContent = "🔳 " + (s.store_name || s.store_id) + " QR";
+    $("qrName").textContent = s.store_name || s.store_id;
+    $("qrUrl").textContent = url;
+    $("qrPin").textContent = s.pin || "-";
+    drawQr($("qrCanvas"), url);
+    $("qrModal").classList.add("show");
+    $("qrModal").setAttribute("aria-hidden", "false");
+  }
+  function closeQr() {
+    $("qrModal").classList.remove("show");
+    $("qrModal").setAttribute("aria-hidden", "true");
+    state.qrId = "";
+  }
+
   /* ---------------- edit ---------------- */
   function openEdit(id) {
     var s = findStore(id);
@@ -506,7 +649,7 @@
     $("edPin").value = s.pin || "";
     $("edActive").value = s.active ? "1" : "0";
     $("edMeta").innerHTML = "매장 ID: <b>" + esc(s.store_id) + "</b> · 고객 " + s.customers + "명 · 잔액 " + fmt(s.balance) + "원<br>" +
-      '매장 앱 주소: <span style="word-break:break-all">' + esc(location.origin + location.pathname.replace(/master\.html$/, "") + "index.html?store=" + s.store_id) + "</span>";
+      '매장 앱 주소: <span style="word-break:break-all">' + esc(storeUrl(s.store_id)) + "</span>";
     $("editModal").classList.add("show");
     $("editModal").setAttribute("aria-hidden", "false");
   }
@@ -523,7 +666,7 @@
     var pin = ($("edPin").value || "").trim();
     var active = $("edActive").value;
     if (!name) { toast("매장명을 입력해 주세요."); return; }
-    if (!/^\d{4}$/.test(pin)) { toast("매장 PIN은 숫자 4자리입니다."); return; }
+    if (!/^\d{4,12}$/.test(pin)) { toast("매장 PIN은 숫자 4~12자리입니다."); return; }
     var btn = $("edSave");
     btn.disabled = true;
     postJSON("master/store/update", { store_id: id, store_name: name, phone: phone, pin: pin, active: Number(active) }).then(function (d) {
@@ -580,7 +723,7 @@
     };
     if (!body.store_id) { toast("매장 ID를 입력해 주세요."); return; }
     if (!body.store_name) { toast("매장명을 입력해 주세요."); return; }
-    if (!/^\d{4}$/.test(body.pin)) { toast("매장 PIN은 숫자 4자리입니다."); return; }
+    if (!/^\d{4,12}$/.test(body.pin)) { toast("매장 PIN은 숫자 4~12자리입니다."); return; }
     var btn = $("addSave");
     btn.disabled = true;
     btn.textContent = "만드는 중…";
@@ -621,6 +764,24 @@
       if (ed) { openEdit(ed.getAttribute("data-edit")); return; }
       var dl = e.target.closest("[data-del]");
       if (dl) { openDel(dl.getAttribute("data-del")); return; }
+      var cp = e.target.closest("[data-copy]");
+      if (cp) { copyAddress(cp.getAttribute("data-copy")); return; }
+      var sh = e.target.closest("[data-share]");
+      if (sh) { var ss = findStore(sh.getAttribute("data-share")); if (ss) shareOrCopy(ss); return; }
+      var qr = e.target.closest("[data-qr]");
+      if (qr) { openQr(qr.getAttribute("data-qr")); return; }
+    });
+
+    $("qrClose").addEventListener("click", closeQr);
+    $("qrModal").addEventListener("click", function (e) { if (e.target && e.target.id === "qrModal") closeQr(); });
+    $("qrCopyMsg").addEventListener("click", function () {
+      var s = findStore(state.qrId);
+      if (!s) return;
+      copyText(shareMessage(s)).then(function (ok) { toast(ok ? "안내문(주소·PIN)을 복사했습니다" : "복사하지 못했습니다"); });
+    });
+    $("qrSend").addEventListener("click", function () {
+      var s = findStore(state.qrId);
+      if (s) shareOrCopy(s);
     });
 
     $("editClose").addEventListener("click", closeEdit);
