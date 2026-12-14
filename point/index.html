@@ -1226,6 +1226,9 @@
     if ($("heroStore")) $("heroStore").textContent = ph || "선결제 포인트 장부";
     if ($("cfgStoreId")) $("cfgStoreId").textContent = STORE_ID;
     if ($("cfgInstallStore")) $("cfgInstallStore").textContent = STORE_ID;
+    /* 홈 화면 아이콘 이름도 이 매장 이름으로 */
+    var iosTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (iosTitle) iosTitle.setAttribute("content", nm.slice(0, 12));
     document.title = nm + " 포인트";
   }
   function applyStore(info) {

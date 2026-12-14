@@ -1,7 +1,7 @@
 /* 돈 프리미어 포인트 — 오프라인 셸 캐시
  * 화면(HTML/CSS/아이콘)만 캐시하고, 장부 데이터(/api/)는 항상 네트워크로 보낸다.
  */
-const CACHE = "donpremier-point-v3";
+const CACHE = "donpremier-point-v4";
 const SHELL = [
   "./",
   "./index.html",
@@ -39,7 +39,7 @@ self.addEventListener("fetch", (event) => {
   /* 화면 이동은 최신 HTML 우선, 실패하면 캐시 */
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "reload" })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => undefined);
