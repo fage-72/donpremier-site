@@ -147,17 +147,17 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="logo">돈</div>
+    <div class="logo" id="brandLogo">돈</div>
     <div>
-      <div class="brand-name">돈 프리미어</div>
-      <div class="brand-sub">선결제 잔액 조회</div>
+      <div class="brand-name" id="brandName">돈 프리미어</div>
+      <div class="brand-sub" id="brandSub">선결제 잔액 조회</div>
     </div>
   </header>
 
   <section class="hero" id="hero" hidden>
     <div class="hero-top">
-      <span class="hero-brand">DON PREMIER</span>
-      <span class="hero-store">일원동 · 02-3411-6231</span>
+      <span class="hero-brand" id="heroBrand">DON PREMIER</span>
+      <span class="hero-store" id="heroStore">02-3411-6231</span>
     </div>
     <div class="hero-name" id="custName">고객님</div>
     <div class="hero-label">남은 선결제 금액</div>
@@ -188,7 +188,7 @@
 
   <p class="note">
     잔액은 매장에서 적립·사용한 내역을 기준으로 보여드립니다.<br>
-    금액이 맞지 않으면 <b>돈 프리미어(02-3411-6231)</b>로 문의해 주세요.<br>
+    금액이 맞지 않으면 <b id="noteStore">돈 프리미어(02-3411-6231)</b>로 문의해 주세요.<br>
     이 화면은 조회만 되고, 금액은 바뀌지 않습니다.
   </p>
 </div>
@@ -197,7 +197,32 @@
 (function () {
   "use strict";
   var API = "https://donpremier-point.shootjh.workers.dev/api/";
+  var DEFAULT_STORE = "donpremier";
+  var STORE_ID = (function () {
+    try {
+      var s = String(new URLSearchParams(location.search).get("store") || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+      return s || DEFAULT_STORE;
+    } catch (e) { return DEFAULT_STORE; }
+  })();
+  var STORE_INFO = { name: "돈 프리미어", phone: "02-3411-6231" };
   var $ = function (id) { return document.getElementById(id); };
+
+  function renderStore() {
+    var nm = STORE_INFO.name || "돈 프리미어";
+    var ph = STORE_INFO.phone || "";
+    if ($("brandName")) $("brandName").textContent = nm;
+    if ($("brandLogo")) $("brandLogo").textContent = nm.slice(0, 1);
+    if ($("heroBrand")) $("heroBrand").textContent = nm;
+    if ($("heroStore")) $("heroStore").textContent = ph;
+    if ($("noteStore")) $("noteStore").textContent = ph ? nm + "(" + ph + ")" : nm;
+    document.title = nm + " 포인트 조회";
+  }
+  function applyStore(info) {
+    if (!info) return;
+    if (info.name) STORE_INFO.name = info.name;
+    STORE_INFO.phone = info.phone || "";
+    renderStore();
+  }
 
   function digits(s) { return String(s || "").replace(/\D/g, ""); }
   function fmtPhone(d) {
@@ -233,6 +258,7 @@
 
   function render(data) {
     $("status").innerHTML = "";
+    applyStore(data.store);
     var c = data.customer;
     $("hero").hidden = false;
     $("custName").textContent = c.name_masked + " 님";
@@ -261,13 +287,16 @@
   function load(params) {
     clearView();
     setMsg('<div class="spinner"></div>잔액을 확인하고 있습니다…');
+    if (params.indexOf("store=") < 0) params += "&store=" + encodeURIComponent(STORE_ID);
     fetch(API + "pub?" + params).then(function (r) { return r.json(); }).then(function (data) {
       if (!data || !data.ok) {
         setMsg(data && data.error ? esc(data.error) : "조회하지 못했습니다. 잠시 후 다시 시도해 주세요.");
         return;
       }
+      applyStore(data.store);
       if (!data.found) {
-        setMsg("<b>등록된 선결제 내역이 없습니다.</b><br>번호를 다시 확인하시거나 매장(02-3411-6231)으로 문의해 주세요.");
+        var ph = STORE_INFO.phone ? "(" + STORE_INFO.phone + ")" : "";
+        setMsg("<b>등록된 선결제 내역이 없습니다.</b><br>번호를 다시 확인하시거나 매장" + esc(ph) + "으로 문의해 주세요.");
         return;
       }
       render(data);
@@ -286,6 +315,7 @@
   }
 
   function init() {
+    renderStore();
     var q = new URLSearchParams(location.search);
     var token = (q.get("t") || q.get("token") || "").trim();
     if (token) {

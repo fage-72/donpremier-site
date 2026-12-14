@@ -1,11 +1,12 @@
 /* 돈 프리미어 포인트 — 오프라인 셸 캐시
  * 화면(HTML/CSS/아이콘)만 캐시하고, 장부 데이터(/api/)는 항상 네트워크로 보낸다.
  */
-const CACHE = "donpremier-point-v1";
+const CACHE = "donpremier-point-v2";
 const SHELL = [
   "./",
   "./index.html",
   "./check.html",
+  "./master.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
