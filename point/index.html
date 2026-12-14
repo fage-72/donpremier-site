@@ -2217,6 +2217,14 @@
       navigator.serviceWorker.register("sw.js").catch(function () {});
     }
 
+    /* 주소의 매장이 실제로 있는지 먼저 확인 (없는 매장·정지 매장 안내) */
+    verifyStore().then(function (ok) {
+      if (!ok) return;
+      bootAuth();
+    });
+  }
+
+  function bootAuth() {
     var pin = apiPin();
     if (!pin) { showGate(""); return; }
     fetch(API + "pin", { headers: { "X-Admin-Pin": pin, "X-Store": STORE_ID } }).then(function (r) {
@@ -2234,6 +2242,20 @@
       document.body.classList.remove("locked");
       startApp();
     });
+  }
+
+  function verifyStore() {
+    return fetch(API + "store?store=" + encodeURIComponent(STORE_ID)).then(function (r) {
+      return r.json().catch(function () { return {}; });
+    }).then(function (d) {
+      if (d && d.ok) {
+        if (d.store) applyStore(d.store);
+        if (!d.active) { storeBlock("이 매장은 사용이 정지되었습니다. 본사에 문의해 주세요."); return false; }
+        return true;
+      }
+      if (d && d.code === "store_not_found") { storeBlock(d.error); return false; }
+      return true;
+    }).catch(function () { return true; });
   }
 
   if (document.readyState === "loading") {
