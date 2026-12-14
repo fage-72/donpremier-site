@@ -225,6 +225,12 @@
 
   function setMsg(html) { $("status").innerHTML = html === null ? "" : '<div class="card"><div class="msg">' + html + "</div></div>"; }
 
+  function clearView() {
+    $("hero").hidden = true;
+    $("histCard").hidden = true;
+    $("histList").innerHTML = "";
+  }
+
   function render(data) {
     $("status").innerHTML = "";
     var c = data.customer;
@@ -253,6 +259,7 @@
   }
 
   function load(params) {
+    clearView();
     setMsg('<div class="spinner"></div>잔액을 확인하고 있습니다…');
     fetch(API + "pub?" + params).then(function (r) { return r.json(); }).then(function (data) {
       if (!data || !data.ok) {

@@ -1240,7 +1240,7 @@
       mini.innerHTML = hist.map(function (t) {
         var isCharge = t.kind === "charge";
         return '<div class="mini-row"><span class="t">' + esc(dayLabel(t.created_at)) + "</span>" +
-          '<span>' + (isCharge ? "적립" : "사용") + (t.memo ? " · " + esc(t.memo) : "") + "</span>" +
+          '<span>' + (isCharge ? "적립" : "사용") + (t.memo ? " · " + esc(t.memo) : "") + (t.canceled ? " · 취소" : "") + "</span>" +
           '<span class="a ' + (isCharge ? "c" : "u") + '">' + (isCharge ? "+" : "-") + fmt(isCharge ? t.delta : t.amount) + "</span></div>";
       }).join("");
     }
@@ -1486,7 +1486,7 @@
           var isCharge = t.kind === "charge";
           return '<div class="tx' + (t.canceled ? " canceled" : "") + '"><span class="badge ' + (isCharge ? "charge" : "use") + '">' +
             (isCharge ? "적립" : "사용") + "</span><div class=\"t-main\"><div class=\"t-name\">" +
-            esc(t.memo || (isCharge ? "선결제 적립" : "포인트 사용")) + '</div><div class="t-sub">' +
+            esc(t.memo || (isCharge ? "선결제 적립" : "포인트 사용")) + (t.canceled ? " · 취소됨" : "") + '</div><div class="t-sub">' +
             esc(whenLabel(t.created_at)) + " · 잔액 " + fmt(t.balance_after) + "</div></div>" +
             '<div class="t-amt ' + (isCharge ? "c" : "u") + '">' + (isCharge ? "+" : "-") + fmt(isCharge ? t.delta : t.amount) + "</div></div>";
         }).join("");
