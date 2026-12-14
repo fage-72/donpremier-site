@@ -1366,6 +1366,8 @@
     if (a) a.hidden = !ios;
     if (b) b.hidden = ios;
     if ($("installRetry")) $("installRetry").hidden = !installPrompt;
+    var acts = m.querySelector(".modal-acts");
+    if (acts) acts.style.gridTemplateColumns = installPrompt ? "1fr 1fr" : "1fr";
     m.classList.add("show");
     m.setAttribute("aria-hidden", "false");
   }
