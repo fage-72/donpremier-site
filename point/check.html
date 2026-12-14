@@ -314,8 +314,15 @@
     load("phone=" + encodeURIComponent(d));
   }
 
+  function loadStoreInfo() {
+    fetch(API + "store?store=" + encodeURIComponent(STORE_ID)).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok) applyStore(d.store);
+    }).catch(function () {});
+  }
+
   function init() {
     renderStore();
+    loadStoreInfo();
     var q = new URLSearchParams(location.search);
     var token = (q.get("t") || q.get("token") || "").trim();
     if (token) {
