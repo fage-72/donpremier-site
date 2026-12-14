@@ -1307,7 +1307,10 @@
 
   /* ---------------- api ---------------- */
   function apiPin() { try { return localStorage.getItem(PIN_KEY) || ""; } catch (e) { return ""; } }
-  function apiUrl(url) { return API + url; }
+  function apiUrl(url) {
+    if (/^https?:/i.test(url)) return url;
+    return API + String(url).replace(/^api\//, "").replace(/^\/+/, "");
+  }
   function authHeaders(extra) {
     var h = Object.assign({}, extra || {});
     var pin = apiPin();
