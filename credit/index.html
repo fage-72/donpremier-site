@@ -1881,7 +1881,9 @@
       if (r.status === 401) { lockNow("PIN을 다시 입력해 주세요."); throw new Error("401"); }
       return r.text();
     }).then(function (text) {
-      var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+      /* Response.text() 는 UTF-8 BOM 을 떼어낸다 — 엑셀에서 한글이 깨지지 않도록 다시 붙인다 */
+      var csv = text.charAt(0) === "\ufeff" ? text : "\ufeff" + text;
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
