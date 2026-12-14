@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>돈 프리미어 외상장부</title>
+<title>피플 외상장부</title>
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <meta name="googlebot" content="noindex, nofollow" />
-<meta name="description" content="돈 프리미어 매장 전용 외상장부" />
+<meta name="description" content="피플 매장 전용 외상장부" />
 <meta name="theme-color" content="#3b1319" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="돈프 외상" />
+<meta name="apple-mobile-web-app-title" content="피플 외상" />
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="icon" type="image/png" href="icon-192.png" />
@@ -710,7 +710,7 @@
 <div class="auth" id="authScreen">
   <div class="auth-box">
     <div class="auth-logo" id="authLogo">외</div>
-    <h1 class="auth-title" id="authTitle">돈 프리미어 외상장부</h1>
+    <h1 class="auth-title" id="authTitle">피플 외상장부</h1>
     <p class="auth-sub">매장 직원 전용입니다.<br>매장 PIN을 입력해 주세요.</p>
     <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
     <div class="pin-msg" id="pinMsg"></div>
@@ -745,7 +745,7 @@
   <header class="topbar">
     <div class="logo" id="storeLogo">외</div>
     <div>
-      <div class="brand-name" id="storeName">돈 프리미어</div>
+      <div class="brand-name" id="storeName">피플</div>
       <div class="brand-sub" id="storePhone">외상장부</div>
     </div>
     <div class="topbar-right">
@@ -947,7 +947,7 @@
     </div>
     <div class="fld">
       <label for="cfgName">매장명 — 문자·화면에 표시</label>
-      <input id="cfgName" type="text" maxlength="40" autocomplete="off" placeholder="예: 돈 프리미어" />
+      <input id="cfgName" type="text" maxlength="40" autocomplete="off" placeholder="예: 피플" />
     </div>
     <div class="fld">
       <label for="cfgPhone">매장 전화번호 — 안내 문자에 표시</label>
@@ -1043,7 +1043,7 @@
     try { last = normStoreId(localStorage.getItem(LAST_STORE_KEY)); } catch (e) { last = ""; }
     return last || DEFAULT_STORE;
   })();
-  var STORE_INFO = { id: STORE_ID, name: "돈 프리미어", phone: "" };
+  var STORE_INFO = { id: STORE_ID, name: "피플", phone: "" };
   var PIN_KEY = "dpc-pin:" + STORE_ID;
   var PINLEN_KEY = "dpc-pinlen:" + STORE_ID;
   var pinAutoLen = (function () {
@@ -1136,13 +1136,13 @@
 
   /* ---------------- store ---------------- */
   function renderStore() {
-    $("storeName").textContent = STORE_INFO.name || "돈 프리미어";
+    $("storeName").textContent = STORE_INFO.name || "피플";
     $("heroStore").textContent = STORE_INFO.phone || "";
     $("storePhone").textContent = "외상장부" + (STORE_INFO.phone ? " · " + STORE_INFO.phone : "");
-    $("authTitle").textContent = (STORE_INFO.name || "돈 프리미어") + " 외상장부";
+    $("authTitle").textContent = (STORE_INFO.name || "피플") + " 외상장부";
     $("cfgStoreId").textContent = STORE_INFO.id;
     $("cfgInstallStore").textContent = STORE_INFO.id;
-    document.title = (STORE_INFO.name || "돈 프리미어") + " 외상장부";
+    document.title = (STORE_INFO.name || "피플") + " 외상장부";
   }
   function applyStore(info) {
     if (!info) return;

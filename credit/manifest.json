@@ -1,7 +1,7 @@
 {
-  "name": "돈 프리미어 외상장부",
-  "short_name": "돈프 외상",
-  "description": "돈 프리미어 매장 전용 외상장부 — 외상 달기·입금 정산·문자 청구",
+  "name": "피플 외상장부",
+  "short_name": "피플 외상",
+  "description": "피플 매장 전용 외상장부 — 외상 달기·입금 정산·문자 청구",
   "start_url": "/credit/",
   "scope": "/credit/",
   "display": "standalone",
