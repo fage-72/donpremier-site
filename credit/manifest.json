@@ -1,0 +1,19 @@
+{
+  "name": "돈 프리미어 외상장부",
+  "short_name": "돈프 외상",
+  "description": "돈 프리미어 매장 전용 외상장부 — 외상 달기·입금 정산·문자 청구",
+  "start_url": "/credit/",
+  "scope": "/credit/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#3b1319",
+  "background_color": "#fbf3ee",
+  "lang": "ko",
+  "dir": "ltr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

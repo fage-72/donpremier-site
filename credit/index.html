@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>돈 프리미어 외상장부</title>
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="description" content="돈 프리미어 매장 전용 외상장부" />
+<meta name="theme-color" content="#3b1319" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="돈프 외상" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<style>
+  :root {
+    --paper: #fbf3ee;
+    --paper-2: #f4e0da;
+    --surface: #ffffff;
+    --surface-2: #fdf7f3;
+    --surface-3: #f7eae4;
+    --ink: #2c1a19;
+    --ink-2: #4f3532;
+    --muted: #91746c;
+    --line: #eddbd4;
+    --line-strong: #ddc3b9;
+    --wine: #7e2b3c;
+    --wine-deep: #5d1a28;
+    --wine-soft: #f7e3e6;
+    --brass: #a9803e;
+    --pay: #2f7a56;
+    --pay-soft: #e3f0e8;
+    --dark: #3a1a21;
+    --shadow-1: 0 1px 2px rgba(58, 24, 26, .06), 0 8px 24px -18px rgba(58, 24, 26, .45);
+    --shadow-2: 0 18px 40px -28px rgba(45, 14, 18, .58);
+    --r-xl: 26px;
+    --r-lg: 20px;
+    --r-md: 14px;
+    --r-sm: 10px;
+    --mono: "JetBrains Mono", "Pretendard", ui-monospace, monospace;
+    --display: "Hahmlet", "Pretendard", serif;
+    --body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #150f10;
+      --paper-2: #1e1416;
+      --surface: #211819;
+      --surface-2: #271d1e;
+      --surface-3: #2e2223;
+      --ink: #f7e9e4;
+      --ink-2: #e3cfc8;
+      --muted: #a78f87;
+      --line: #3a2a2b;
+      --line-strong: #4c3738;
+      --wine: #e08a9a;
+      --wine-deep: #f0a7b4;
+      --wine-soft: rgba(224, 138, 154, .15);
+      --brass: #dcb277;
+      --pay: #6cc39b;
+      --pay-soft: rgba(108, 195, 155, .14);
+      --dark: #2d1419;
+      --shadow-1: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 26px -20px #000;
+      --shadow-2: 0 22px 44px -30px #000;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 520px at 50% -220px, var(--paper-2), transparent 70%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  input, button, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; letter-spacing: -.02em; }
+  em { font-style: normal; }
+
+  .wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: calc(10px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- header ---------- */
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 4px 2px 12px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 14px;
+    display: grid; place-items: center;
+    font-family: var(--display); font-size: 21px; font-weight: 700;
+    color: #ffe2d8;
+    background: linear-gradient(150deg, #6b2333, #34101a 60%, #7c3040);
+    box-shadow: inset 0 0 0 1px rgba(238, 176, 160, .32), var(--shadow-1);
+    flex: none;
+  }
+  .brand-name { font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: .01em; }
+  .brand-sub { font-size: 12px; color: var(--muted); letter-spacing: .02em; margin-top: 1px; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .ghost-btn {
+    height: 38px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--line-strong); color: var(--ink-2);
+    font-size: 13px; background: var(--surface); box-shadow: var(--shadow-1);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .ghost-btn:active { transform: translateY(1px); }
+  .ghost-btn.icon { width: 38px; padding: 0; justify-content: center; font-size: 16px; }
+  .ghost-btn.icon.off { color: var(--muted); opacity: .72; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    border-radius: var(--r-xl);
+    padding: 18px 20px 16px;
+    color: #f9e3da;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(238, 176, 160, .2), transparent 55%),
+      linear-gradient(155deg, #54182a 0%, #2c0c15 52%, #612435 100%);
+    background-color: #2c0c15;
+    box-shadow: inset 0 0 0 1px rgba(238, 176, 160, .26), inset 0 1px 0 rgba(255, 226, 214, .16), var(--shadow-2);
+    isolation: isolate;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255, 216, 200, .14) 1px, transparent 1px);
+    background-size: 13px 13px; opacity: .5; z-index: -1;
+  }
+  .hero-mark { position: absolute; right: -28px; bottom: -44px; width: 206px; height: 206px; z-index: -1; color: #ffd9c9; opacity: .85; }
+  .hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .hero-brand { font-family: var(--mono); font-size: 10.5px; letter-spacing: .32em; color: rgba(249, 222, 210, .7); text-transform: uppercase; }
+  .hero-store { font-size: 11px; color: rgba(249, 222, 210, .5); }
+  .hero-label { margin-top: 16px; font-size: 12.5px; color: rgba(249, 216, 200, .74); }
+  .hero-amount {
+    display: flex; align-items: flex-end; gap: 5px; margin-top: 2px;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(34px, 10.5vw, 44px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05;
+    background: linear-gradient(100deg, #ffd3c1 10%, #f2b39c 45%, #fff0e6 92%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-amount em { font-size: 17px; font-weight: 500; letter-spacing: 0; padding-bottom: 4px; color: rgba(255, 214, 197, .82); -webkit-text-fill-color: rgba(255, 214, 197, .82); }
+  .hero-rule { margin: 14px 0 12px; height: 1px; background: repeating-linear-gradient(90deg, rgba(245, 200, 184, .34) 0 6px, transparent 6px 12px); }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { min-width: 0; }
+  .stat span { display: block; font-size: 11px; color: rgba(249, 218, 203, .6); }
+  .stat b {
+    display: block; margin-top: 2px; font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: 14px; font-weight: 600; letter-spacing: -.02em; color: #ffe6d9;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .stat b.pay { color: #a7e3c4; }
+
+  /* ---------- layout ---------- */
+  .layout { margin-top: 14px; }
+  .col-left, .col-right { min-width: 0; }
+  .pane { display: none; }
+  .pane.active { display: block; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-lg); padding: 16px;
+    box-shadow: var(--shadow-1); margin-bottom: 12px;
+  }
+  .card-top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .card-top h2 { font-size: 15px; }
+  .hint { font-size: 11.5px; color: var(--muted); font-weight: 400; font-family: var(--body); }
+
+  /* ---------- phone ---------- */
+  .phone-wrap { position: relative; display: flex; align-items: center; }
+  .phone-input {
+    width: 100%; border: 0; outline: 0; background: transparent;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(24px, 7.6vw, 30px); font-weight: 500; letter-spacing: .01em;
+    padding: 6px 40px 8px 2px; color: var(--ink);
+    border-bottom: 2px solid var(--line-strong);
+    transition: border-color .18s;
+  }
+  .phone-input::placeholder { color: var(--line-strong); letter-spacing: .04em; }
+  .phone-input:focus { border-bottom-color: var(--wine); }
+  .clear-btn {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--surface-3); color: var(--muted); font-size: 13px;
+    display: grid; place-items: center;
+  }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .lookup.collapsed .keypad { display: none; }
+  .edit-phone { display: none; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--muted); padding: 4px 2px; text-decoration: underline; text-underline-offset: 3px; }
+  .lookup.collapsed .edit-phone { display: inline-block; }
+  .keypad button {
+    height: 52px; border-radius: var(--r-md);
+    background: var(--surface-2); border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 21px; font-weight: 500; color: var(--ink);
+    transition: background .12s, transform .08s;
+  }
+  .keypad button:active { background: var(--wine-soft); transform: scale(.97); }
+  .keypad .kp-fn { color: var(--muted); font-size: 19px; }
+  .keypad .kp-go {
+    font-family: var(--body); font-size: 15px; font-weight: 600;
+    background: var(--dark); color: #ffe2d8; border-color: transparent;
+  }
+  @media (prefers-color-scheme: dark) { .keypad .kp-go { background: var(--wine-soft); color: var(--wine-deep); } }
+
+  .match-list { margin-top: 12px; display: grid; gap: 6px; }
+  .match-list button {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    padding: 10px 12px; border-radius: var(--r-md);
+    background: var(--surface-2); border: 1px solid var(--line);
+  }
+  .match-list .m-name { font-weight: 600; font-size: 14.5px; }
+  .match-list .m-phone { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .match-list .m-bal { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--wine); }
+
+  /* ---------- person ---------- */
+  .person-top { display: flex; align-items: center; gap: 11px; }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 14px; flex: none;
+    display: grid; place-items: center; font-family: var(--display); font-size: 18px;
+    background: var(--wine-soft); color: var(--wine); border: 1px solid var(--line-strong);
+  }
+  .person-id { min-width: 0; }
+  .person-name { font-size: 17px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .person-phone { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .pill {
+    margin-left: auto; flex: none; font-size: 11px; font-weight: 600;
+    padding: 4px 9px; border-radius: 999px;
+    background: var(--wine-soft); color: var(--wine); border: 1px solid var(--line-strong);
+  }
+  .pill.paid { background: var(--pay-soft); color: var(--pay); border-color: transparent; }
+  .pill.new { background: var(--surface-3); color: var(--muted); }
+  .name-input {
+    width: 100%; margin-top: 12px; padding: 11px 13px;
+    border-radius: var(--r-md); border: 1px solid var(--line-strong);
+    background: var(--surface-2); font-size: 15px; outline: 0;
+  }
+  .name-input:focus { border-color: var(--wine); }
+
+  .balance-box {
+    margin-top: 13px; padding: 12px 14px; border-radius: var(--r-md);
+    background: linear-gradient(100deg, var(--surface-3), var(--surface-2));
+    border: 1px dashed var(--line-strong);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .balance-box > span { font-size: 12.5px; color: var(--muted); }
+  .balance-box b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: clamp(21px, 6.4vw, 25px); font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+  .balance-box em { font-size: 13px; color: var(--muted); margin-left: 3px; }
+  .balance-box.zero b { color: var(--pay); }
+  .mini { margin-top: 10px; display: grid; gap: 5px; }
+  .mini-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+  .mini-row .t { font-family: var(--mono); font-size: 11.5px; flex: none; }
+  .mini-row .m { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mini-row .a { margin-left: auto; font-family: var(--mono); font-variant-numeric: tabular-nums; flex: none; }
+  .mini-row .a.c { color: var(--wine); }
+  .mini-row .a.p { color: var(--pay); }
+  .mini-empty { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- form ---------- */
+  .seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-3); }
+  .seg button {
+    flex: 1; height: 40px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    color: var(--muted); transition: background .16s, color .16s; white-space: nowrap;
+  }
+  .seg button.on { background: var(--wine); color: #fff2ee; box-shadow: var(--shadow-1); }
+  .seg button.on[data-mode="payment"] { background: var(--pay); color: #f2fbf6; }
+  .seg button:disabled { opacity: .38; }
+  @media (prefers-color-scheme: dark) {
+    .seg button.on { background: var(--wine-soft); color: var(--wine-deep); }
+    .seg button.on[data-mode="payment"] { background: var(--pay-soft); color: var(--pay); }
+  }
+  .field-label { display: flex; align-items: baseline; gap: 6px; margin: 16px 0 7px; font-size: 12.5px; color: var(--muted); }
+  .amount-wrap { display: flex; align-items: center; gap: 6px; border-bottom: 2px solid var(--line-strong); padding-bottom: 4px; }
+  .amount-wrap input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(26px, 8.4vw, 32px); font-weight: 600; letter-spacing: -.02em;
+    text-align: right; padding: 2px 0;
+  }
+  .amount-wrap input::placeholder { color: var(--line-strong); }
+  .amount-wrap span { font-size: 15px; color: var(--muted); padding-top: 8px; }
+  .amount-wrap:focus-within { border-bottom-color: var(--wine); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chips button {
+    padding: 8px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink-2);
+  }
+  .chips button.clr { font-family: var(--body); color: var(--muted); font-weight: 500; }
+  .chips button:active { transform: scale(.97); }
+  .fullpay {
+    display: none; width: 100%; margin-top: 10px; height: 46px; border-radius: var(--r-md);
+    background: var(--pay-soft); color: var(--pay); border: 1px solid transparent;
+    font-size: 14.5px; font-weight: 700;
+  }
+  .fullpay.on { background: var(--pay); color: #f2fbf6; }
+  .memo-input {
+    width: 100%; margin-top: 12px; padding: 11px 13px; border-radius: var(--r-md);
+    border: 1px solid var(--line-strong); background: var(--surface-2);
+    font-size: 14px; outline: 0;
+  }
+  .memo-input:focus { border-color: var(--wine); }
+  .form-err {
+    display: none; margin-top: 10px; padding: 10px 12px; border-radius: var(--r-sm);
+    background: var(--wine-soft); color: var(--wine-deep); font-size: 12.5px; line-height: 1.5;
+  }
+  .form-err.show { display: block; }
+  .preview {
+    margin-top: 14px; padding: 10px 12px; border-radius: var(--r-md);
+    background: var(--surface-2); border: 1px solid var(--line);
+    font-size: 13px; color: var(--ink-2);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .preview b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 14.5px; }
+  .preview b.over { color: var(--wine); }
+  .preview b.zero { color: var(--pay); }
+
+  .submit {
+    width: 100%; height: 56px; margin-top: 14px; border-radius: var(--r-md);
+    font-size: 16.5px; font-weight: 700; letter-spacing: -.01em;
+    color: #fff2ee;
+    background: linear-gradient(170deg, #a84157, #852f42 55%, #6d2131);
+    box-shadow: inset 0 1px 0 rgba(255, 226, 220, .35), 0 10px 22px -14px rgba(110, 30, 45, .9);
+    transition: transform .08s, opacity .18s;
+  }
+  .submit.on-pay { background: linear-gradient(170deg, #48a176, #2f7a56 60%, #256348); box-shadow: inset 0 1px 0 rgba(230, 255, 240, .45), 0 10px 22px -14px rgba(20, 90, 60, .85); }
+  .submit:disabled { opacity: .38; box-shadow: none; }
+  .submit:not(:disabled):active { transform: translateY(1px); }
+
+  /* ---------- result ---------- */
+  .result { position: relative; overflow: visible; }
+  .result .stamp {
+    position: absolute; right: 16px; top: -18px;
+    width: 78px; height: 78px; border-radius: 50%;
+    display: grid; place-items: center; text-align: center;
+    border: 2.5px double var(--wine);
+    color: var(--wine);
+    font-family: var(--display); font-size: 15px; font-weight: 700; line-height: 1.1;
+    background: var(--surface);
+    transform: rotate(-14deg) scale(.35); opacity: 0;
+    transition: transform .5s cubic-bezier(.2, 1.5, .4, 1), opacity .3s;
+    box-shadow: 0 6px 18px -12px rgba(120, 20, 40, .7);
+  }
+  .result.show .stamp { transform: rotate(-12deg) scale(1); opacity: 1; }
+  .result.pay .stamp { border-color: var(--pay); color: var(--pay); }
+  .result.cancel .stamp { border-color: var(--muted); color: var(--muted); }
+  .result-head { font-size: 13px; color: var(--muted); padding-right: 94px; min-height: 34px; }
+  .result-amount {
+    margin-top: 4px; font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(29px, 9vw, 36px); font-weight: 600; letter-spacing: -.03em; color: var(--wine);
+  }
+  .result.pay .result-amount { color: var(--pay); }
+  .result.cancel .result-amount { color: var(--muted); font-size: 24px; }
+  .result-balance {
+    margin-top: 10px; padding: 9px 13px; border-radius: var(--r-md);
+    background: var(--surface-2); border: 1px dashed var(--line-strong);
+    font-size: 13px; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .result-balance b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 17px; color: var(--ink); }
+  .result-balance b.zero { color: var(--pay); }
+  .msg-box {
+    margin-top: 12px; padding: 13px 14px; border-radius: var(--r-md);
+    background: var(--surface-3); border: 1px solid var(--line-strong);
+    font-size: 14px; line-height: 1.62; color: var(--ink-2); word-break: keep-all;
+  }
+  .msg-box .msg-label { font-size: 11px; letter-spacing: .06em; color: var(--muted); margin-bottom: 5px; }
+  #resultMsg {
+    display: block; width: 100%; border: 0; outline: 0; padding: 0; margin: 0;
+    background: transparent; color: inherit; resize: none; overflow: hidden;
+    font-family: var(--body); font-size: 14px; line-height: 1.62;
+    user-select: text; -webkit-user-select: text;
+  }
+  .send-row { display: grid; grid-template-columns: 1fr 1fr .82fr; gap: 6px; margin-top: 12px; }
+  .send {
+    height: 50px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 0 4px; letter-spacing: -.02em;
+    background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink);
+  }
+  .send[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  .send.sms { background: var(--dark); color: #ffe2d8; border-color: transparent; }
+  @media (prefers-color-scheme: dark) { .send.sms { background: var(--wine-soft); color: var(--wine-deep); } }
+  .send:active { transform: translateY(1px); }
+  .send-hint { margin-top: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .result-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .btn-soft, .btn-solid { height: 44px; border-radius: var(--r-md); font-size: 13.5px; font-weight: 600; }
+  .btn-soft { background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink-2); }
+  .btn-solid { background: var(--dark); color: #ffe2d8; }
+  @media (prefers-color-scheme: dark) { .btn-solid { background: var(--wine-soft); color: var(--wine-deep); } }
+  .confirm-row {
+    margin-top: 10px; padding: 12px; border-radius: var(--r-md);
+    background: var(--wine-soft); border: 1px solid transparent;
+    display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2);
+  }
+  .confirm-row button { margin-left: auto; padding: 8px 12px; border-radius: var(--r-sm); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .confirm-row .yes { background: var(--wine); color: #fff2ee; }
+  .confirm-row .no { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-2); }
+
+  /* ---------- lists ---------- */
+  .list-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .list-head h2 { font-size: 15px; }
+  .list-head .count { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .search-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .search-row input {
+    flex: 1; min-width: 0; padding: 11px 13px; border-radius: var(--r-md);
+    border: 1px solid var(--line-strong); background: var(--surface); font-size: 14px; outline: 0;
+  }
+  .search-row input:focus { border-color: var(--wine); }
+  .sortseg { display: flex; flex: none; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line-strong); }
+  .sortseg button { padding: 0 11px; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface); }
+  .sortseg button.on { background: var(--wine-soft); color: var(--wine); }
+  .filter-row { display: flex; gap: 6px; margin-bottom: 10px; align-items: center; }
+  .chk {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--line-strong);
+    font-size: 12.5px; font-weight: 600; color: var(--muted); user-select: none;
+  }
+  .chk input { position: absolute; opacity: 0; pointer-events: none; }
+  .chk i {
+    width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--line-strong);
+    display: inline-grid; place-items: center; font-style: normal; font-size: 11px; color: transparent;
+  }
+  .chk input:checked + i { background: var(--wine); border-color: var(--wine); color: #fff2ee; }
+
+  .cust-row {
+    display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
+    padding: 11px 12px; border-radius: var(--r-md); border: 1px solid transparent;
+    background: var(--surface-2);
+  }
+  .cust-row + .cust-row { margin-top: 6px; }
+  .cust-row:active { border-color: var(--wine); }
+  .cust-row .avatar { width: 38px; height: 38px; border-radius: 12px; font-size: 15px; }
+  .cust-row .c-main { min-width: 0; flex: 1; }
+  .cust-row .c-name { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cust-row .c-sub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .cust-row .c-bal { text-align: right; flex: none; display: flex; align-items: baseline; gap: 2px; }
+  .cust-row .c-bal b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 15.5px; font-weight: 600; }
+  .cust-row .c-bal b.paid { color: var(--pay); font-size: 13px; }
+  .cust-row .c-bal span { font-size: 10.5px; color: var(--muted); }
+  .empty-line { padding: 22px 6px; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .filters { display: flex; gap: 6px; margin-bottom: 10px; }
+  .filters button {
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--muted);
+  }
+  .filters button.on { background: var(--dark); border-color: transparent; color: #ffe2d8; }
+  @media (prefers-color-scheme: dark) { .filters button.on { background: var(--wine-soft); color: var(--wine-deep); } }
+
+  .tx {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+    gap: 9px; padding: 10px 2px; border-bottom: 1px solid var(--line);
+  }
+  .tx:last-child { border-bottom: 0; }
+  .tx .badge {
+    font-size: 10.5px; font-weight: 700; padding: 4px 7px; border-radius: 7px; flex: none;
+    background: var(--surface-3); color: var(--muted);
+  }
+  .tx .badge.credit { background: var(--wine-soft); color: var(--wine); }
+  .tx .badge.payment { background: var(--pay-soft); color: var(--pay); }
+  .tx .t-main { min-width: 0; }
+  .tx .t-name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tx .t-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tx .t-amt { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 600; }
+  .tx .t-amt.c { color: var(--wine); }
+  .tx .t-amt.p { color: var(--pay); }
+  .tx .t-amt small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+  .tx.canceled { opacity: .5; }
+  .tx.canceled .t-amt { text-decoration: line-through; }
+  .tx .undo {
+    grid-column: 3; justify-self: end; padding: 6px 9px; border-radius: var(--r-sm);
+    font-size: 11.5px; font-weight: 600; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap;
+  }
+  .tx .undo:active { background: var(--wine-soft); color: var(--wine); }
+  .tx-actions { display: flex; gap: 6px; grid-column: 2 / -1; justify-content: flex-end; margin-top: 6px; }
+  .tx-actions button { padding: 7px 12px; border-radius: var(--r-sm); font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .tx-actions .yes { background: var(--wine); color: #fff2ee; }
+  .tx-actions .no { background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink-2); }
+
+  /* ---------- tab bar ---------- */
+  .tabbar {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: min(460px, calc(100% - 24px));
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    padding: 6px; border-radius: 22px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    border: 1px solid var(--line);
+    box-shadow: 0 -2px 30px -18px rgba(40, 14, 18, .6), 0 10px 30px -22px rgba(40, 14, 18, .8);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    z-index: 30;
+  }
+  .tabbar button {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 7px 0 6px; border-radius: 16px; font-size: 11px; font-weight: 600; color: var(--muted);
+    transition: background .16s, color .16s;
+  }
+  .tabbar svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar button.on { color: var(--wine); background: var(--wine-soft); }
+
+  /* ---------- sheet ---------- */
+  .sheet-bg {
+    position: fixed; inset: 0; background: rgba(34, 10, 14, .46);
+    backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .22s; z-index: 40;
+  }
+  .sheet-bg.open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 102%);
+    width: min(560px, 100%); max-height: 86vh; overflow-y: auto;
+    background: var(--paper); border-radius: 24px 24px 0 0;
+    border: 1px solid var(--line); border-bottom: 0;
+    padding: 10px 16px calc(22px + env(safe-area-inset-bottom));
+    transition: transform .26s cubic-bezier(.2, .9, .3, 1), visibility .26s; z-index: 41;
+    visibility: hidden;
+  }
+  .sheet.open { transform: translate(-50%, 0); visibility: visible; }
+  .sheet-grip { width: 40px; height: 4px; border-radius: 99px; background: var(--line-strong); margin: 2px auto 12px; }
+  .sheet-close {
+    position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--surface-3); color: var(--muted); font-size: 13px;
+  }
+  .sheet-head { display: flex; align-items: center; gap: 11px; padding-right: 46px; }
+  .sheet-head .avatar { width: 46px; height: 46px; border-radius: 15px; }
+  .sheet-bal { margin-left: auto; text-align: right; }
+  .sheet-bal small { display: block; font-size: 10.5px; color: var(--muted); }
+  .sheet-bal b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 19px; }
+  .sheet-bal b.zero { color: var(--pay); }
+  .sheet-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 4px; }
+  .sheet-acts button { height: 44px; border-radius: var(--r-md); font-size: 13.5px; font-weight: 700; }
+  .sheet-acts .c { background: var(--wine-soft); color: var(--wine); }
+  .sheet-acts .p { background: var(--pay-soft); color: var(--pay); }
+  .sheet-send { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .sheet-send a, .sheet-send button {
+    height: 44px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; gap: 5px;
+    font-size: 12.5px; font-weight: 700; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink);
+  }
+  .sheet-send a.sms { background: var(--dark); color: #ffe2d8; border-color: transparent; }
+  .sheet h3 { font-size: 12.5px; color: var(--muted); font-family: var(--body); font-weight: 600; margin: 16px 0 4px; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+    padding: 11px 18px; border-radius: 999px;
+    background: var(--ink); color: var(--paper);
+    font-size: 13px; font-weight: 600;
+    box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .7);
+    transition: opacity .2s, transform .2s; z-index: 50;
+    max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .note { font-size: 12.5px; color: var(--muted); padding: 0 4px 10px; line-height: 1.55; }
+  .note b { color: var(--wine); font-weight: 600; }
+  .csv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .csv-row button {
+    height: 40px; border-radius: var(--r-md); font-size: 12.5px; font-weight: 600;
+    background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink-2);
+  }
+
+  /* ---------- wide ---------- */
+  @media (min-width: 880px) {
+    .wrap { max-width: 1060px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .pane[data-pane="entry"] { display: block; }
+    .col-right .pane { display: none; }
+    .col-right .pane.active { display: block; }
+    .hero { padding: 22px 24px 18px; }
+    .tabbar { width: 420px; }
+  }
+  @media (max-width: 430px) {
+    .topbar { gap: 8px; }
+    .topbar-right { gap: 6px; }
+    #refreshBtn .rlabel { display: none; }
+    #refreshBtn { width: 38px; padding: 0; justify-content: center; }
+    .brand-name { font-size: 15.5px; }
+    .brand-sub { font-size: 10.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+
+  /* ---------- PIN 잠금 ---------- */
+  body.locked { overflow: hidden; }
+  body.locked .wrap, body.locked .tabbar, body.locked .sheet, body.locked .sheet-bg { display: none !important; }
+  .auth {
+    position: fixed; inset: 0; z-index: 90; display: none;
+    align-items: safe center; justify-items: center; overflow-y: auto;
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(238, 176, 160, .16), transparent 60%),
+      linear-gradient(160deg, #45141f 0%, #240a10 60%, #53182a 100%);
+    color: #f9e3da;
+  }
+  body.locked .auth { display: grid; }
+  .auth-box { width: min(340px, 100%); text-align: center; }
+  .auth-logo {
+    width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 20px;
+    display: grid; place-items: center;
+    font-family: var(--display); font-size: 30px; font-weight: 700; color: #ffe2d8;
+    background: linear-gradient(150deg, #713041, #34101a 60%, #8a3a4b);
+    box-shadow: inset 0 0 0 1px rgba(238, 176, 160, .36), 0 14px 30px -18px #000;
+  }
+  .auth-title { font-family: var(--display); font-size: 20px; color: #ffe6dc; }
+  .auth-sub { margin: 8px 0 20px; font-size: 13px; line-height: 1.6; color: rgba(249, 227, 218, .64); }
+  .pin-dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 6px; }
+  .pin-dots i {
+    width: 15px; height: 15px; border-radius: 50%;
+    border: 1.5px solid rgba(245, 200, 184, .5); background: transparent;
+    transition: background .15s, transform .15s, border-color .15s;
+  }
+  .pin-dots i.on { background: #f3c3b1; border-color: #f3c3b1; transform: scale(1.12); }
+  .pin-dots.shake { animation: pshake .32s; }
+  @keyframes pshake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+  .pin-msg { min-height: 18px; font-size: 12px; color: #f2b7a2; margin: 6px 0 14px; }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .pin-pad button {
+    height: 56px; border-radius: 16px;
+    background: rgba(255, 255, 255, .06); color: #fdf0ea;
+    border: 1px solid rgba(245, 200, 184, .16);
+    font-family: var(--mono); font-size: 22px; font-weight: 500;
+  }
+  .pin-pad button:active { background: rgba(245, 200, 184, .22); transform: scale(.97); }
+  .pin-pad .pin-del { font-size: 18px; color: rgba(249, 227, 218, .7); }
+  .pin-pad .pin-go {
+    font-family: var(--body); font-size: 15px; font-weight: 700; color: #fff2ee;
+    background: linear-gradient(170deg, #a84157, #852f42 60%, #6d2131); border-color: transparent;
+  }
+  .auth-foot { margin-top: 18px; font-size: 11.5px; color: rgba(249, 227, 218, .42); line-height: 1.6; }
+  .install-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; height: 46px; margin-top: 14px; border-radius: 14px;
+    border: 1px solid rgba(245, 200, 184, .45); background: rgba(245, 200, 184, .12);
+    color: #ffe6dc; font-size: 13.5px; font-weight: 700;
+  }
+  .install-btn:active { background: rgba(245, 200, 184, .22); }
+  .install-btn.light { border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink-2); }
+  .install-btn[hidden], .switch-store-btn[hidden], .cfg-hint[hidden], .inst-step[hidden], #installRetry[hidden],
+  .auth-switch-box[hidden], .switch-store-box[hidden], .fullpay[hidden] { display: none !important; }
+  .auth-switch { margin-top: 14px; }
+  .auth-switch-btn { font-size: 12.5px; color: rgba(249, 227, 218, .62); text-decoration: underline; text-underline-offset: 3px; padding: 7px 6px; font-weight: 600; }
+  .auth-switch-box { margin-top: 8px; display: grid; gap: 8px; }
+  .auth-switch-box input {
+    width: 100%; padding: 12px 14px; border-radius: 13px; text-align: center;
+    border: 1px solid rgba(245, 200, 184, .35); background: rgba(255, 255, 255, .07);
+    color: #fdf0ea; font-family: var(--mono); font-size: 15px; letter-spacing: .04em; outline: 0;
+  }
+  .auth-switch-box button { height: 44px; border-radius: 13px; font-size: 14px; font-weight: 700; background: rgba(245, 200, 184, .16); border: 1px solid rgba(245, 200, 184, .35); color: #ffe6dc; }
+  .auth-switch-msg { min-height: 16px; margin: 0; font-size: 11.5px; color: #f2b7a2; }
+  body.store-blocked .pin-dots, body.store-blocked .pin-pad, body.store-blocked .auth-foot, body.store-blocked #switchToggle { display: none; }
+  body.store-blocked .auth-sub { margin-bottom: 14px; }
+
+  /* ---------- 모달 ---------- */
+  .modal {
+    position: fixed; inset: 0; z-index: 96; display: none; align-items: flex-end; justify-content: center;
+    background: rgba(26, 8, 12, .56); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  }
+  .modal.show { display: flex; }
+  .modal-box {
+    width: min(520px, 100%); background: var(--surface); border-radius: 22px 22px 0 0;
+    padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+    box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .5); max-height: 92vh; overflow: auto;
+  }
+  @media (min-width: 620px) { .modal { align-items: center; padding: 24px; } .modal-box { border-radius: 22px; } }
+  .modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .modal-head h2 { margin: 0; font-family: var(--display); font-size: 17px; }
+  .modal-head .x { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface-2); font-size: 15px; color: var(--ink-2); }
+  .fld { margin-bottom: 12px; }
+  .fld label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .fld input {
+    width: 100%; padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line-strong);
+    background: var(--surface-2); font-size: 15px; outline: 0; color: var(--ink);
+  }
+  .fld input:focus { border-color: var(--wine); }
+  .modal-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .modal-acts button { height: 46px; border-radius: 14px; font-size: 14.5px; font-weight: 700; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink); }
+  .modal-acts .primary { background: linear-gradient(170deg, #a84157, #852f42 60%, #6d2131); color: #fff2ee; border-color: transparent; }
+  .modal-note { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-strong); font-size: 11.5px; color: var(--muted); line-height: 1.65; }
+  .store-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .store-line a { color: var(--wine); text-decoration: none; font-weight: 600; }
+  .switch-store-btn {
+    display: block; width: 100%; margin-top: 10px; height: 42px; border-radius: 13px;
+    border: 1px dashed var(--line-strong); background: var(--surface-2); font-size: 13px; font-weight: 600; color: var(--ink-2);
+  }
+  .switch-store-box { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+  .switch-store-box input { min-width: 0; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 14px; color: var(--ink); outline: 0; }
+  .switch-store-box button { padding: 0 16px; border-radius: 12px; background: var(--dark); color: #ffe2d8; font-size: 13.5px; font-weight: 700; }
+  .cfg-hint { margin-top: 5px; font-size: 11px; color: var(--muted); line-height: 1.55; }
+  .inst-lead { margin: 0 0 12px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+  .inst-step ol { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.85; color: var(--ink-2); }
+  .inst-ios-art { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 4px 0 12px; padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px dashed var(--line-strong); font-size: 12.5px; color: var(--ink-2); }
+  .inst-ios-art .ios-share { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line-strong); font-size: 15px; }
+  .inst-ios-art .ios-arrow { color: var(--muted); }
+  .inst-ios-art .ios-item { padding: 7px 11px; border-radius: 9px; background: var(--wine-soft); color: var(--wine); font-weight: 700; border: 1px solid var(--line-strong); }
+  .sound-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .sound-row button { height: 42px; border-radius: 13px; border: 1px solid var(--line-strong); background: var(--surface-2); font-size: 13px; font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body class="locked">
+<div class="auth" id="authScreen">
+  <div class="auth-box">
+    <div class="auth-logo" id="authLogo">외</div>
+    <h1 class="auth-title" id="authTitle">돈 프리미어 외상장부</h1>
+    <p class="auth-sub">매장 직원 전용입니다.<br>매장 PIN을 입력해 주세요.</p>
+    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="pin-msg" id="pinMsg"></div>
+    <div class="pin-pad" id="pinPad">
+      <button type="button" data-pin="1">1</button>
+      <button type="button" data-pin="2">2</button>
+      <button type="button" data-pin="3">3</button>
+      <button type="button" data-pin="4">4</button>
+      <button type="button" data-pin="5">5</button>
+      <button type="button" data-pin="6">6</button>
+      <button type="button" data-pin="7">7</button>
+      <button type="button" data-pin="8">8</button>
+      <button type="button" data-pin="9">9</button>
+      <button type="button" class="pin-del" id="pinBack" aria-label="한 자리 지우기">⌫</button>
+      <button type="button" data-pin="0">0</button>
+      <button type="button" class="pin-go" id="pinGo">확인</button>
+    </div>
+    <p class="auth-foot">PIN을 잊으셨다면 사장님께 문의해 주세요.<br>같은 휴대폰에서는 다음부터 바로 열립니다.</p>
+    <button type="button" class="install-btn" id="installBtn">📲 홈화면에 앱(아이콘) 설치하기</button>
+    <div class="auth-switch">
+      <button type="button" class="auth-switch-btn" id="switchToggle">🔀 다른 매장으로 전환</button>
+      <div class="auth-switch-box" id="switchBox" hidden>
+        <input id="switchInput" type="text" maxlength="24" autocomplete="off" placeholder="매장 ID (예: gangnam2)" aria-label="전환할 매장 ID" />
+        <button type="button" id="switchGo">이 매장으로 열기</button>
+        <p class="auth-switch-msg" id="switchMsg"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="logo" id="storeLogo">외</div>
+    <div>
+      <div class="brand-name" id="storeName">돈 프리미어</div>
+      <div class="brand-sub" id="storePhone">외상장부</div>
+    </div>
+    <div class="topbar-right">
+      <button class="ghost-btn icon" id="soundBtn" type="button" aria-label="알림음 끄기" title="알림음 켜짐">🔊</button>
+      <button class="ghost-btn icon" id="cfgBtn" type="button" aria-label="매장 설정" title="매장 설정">⚙️</button>
+      <button class="ghost-btn" id="refreshBtn" type="button" aria-label="새로고침">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/></svg>
+        <span class="rlabel">새로고침</span>
+      </button>
+      <button class="ghost-btn icon" id="lockBtn" type="button" aria-label="잠금" title="잠금">🔒</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="매장 외상 요약">
+    <svg class="hero-mark" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="78" stroke="currentColor" stroke-opacity=".16" stroke-width="1.2" stroke-dasharray="3 8"/>
+      <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-opacity=".1"/>
+      <circle cx="100" cy="100" r="41" stroke="currentColor" stroke-opacity=".08"/>
+      <path d="M64 68h72v58l-18 14-18-14-18 14-18-14z" stroke="currentColor" stroke-opacity=".1"/>
+    </svg>
+    <div class="hero-top">
+      <span class="hero-brand" id="heroBrand">DON PREMIER</span>
+      <span class="hero-store" id="heroStore">02-3411-6231</span>
+    </div>
+    <div class="hero-label">받을 외상 (미수금 합계)</div>
+    <div class="hero-amount"><span id="sumBalance">0</span><em>원</em></div>
+    <div class="hero-rule"></div>
+    <div class="hero-stats">
+      <div class="stat"><span>미수금 있는 고객</span><b id="sumCustomers">0명</b></div>
+      <div class="stat"><span>오늘 외상</span><b id="sumCredit">0원</b></div>
+      <div class="stat"><span>오늘 입금</span><b id="sumPayment" class="pay">0원</b></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="col-left">
+      <section class="pane active" data-pane="entry">
+
+        <div class="card lookup" id="lookupCard">
+          <div class="card-top">
+            <h2>휴대폰 번호</h2>
+            <span class="hint">뒤 4자리만 넣어도 찾아요</span>
+          </div>
+          <div class="phone-wrap">
+            <input id="phoneInput" class="phone-input" type="tel" inputmode="numeric" autocomplete="off"
+                   spellcheck="false" placeholder="010-0000-0000" aria-label="휴대폰 번호" />
+            <button id="clearBtn" class="clear-btn" type="button" aria-label="입력 지우기">✕</button>
+          </div>
+          <div id="matchList" class="match-list" hidden></div>
+          <button type="button" class="edit-phone" id="editPhoneBtn">다른 번호 입력</button>
+          <div class="keypad" id="keypad">
+            <button type="button" data-digit="1">1</button>
+            <button type="button" data-digit="2">2</button>
+            <button type="button" data-digit="3">3</button>
+            <button type="button" data-digit="4">4</button>
+            <button type="button" data-digit="5">5</button>
+            <button type="button" data-digit="6">6</button>
+            <button type="button" data-digit="7">7</button>
+            <button type="button" data-digit="8">8</button>
+            <button type="button" data-digit="9">9</button>
+            <button type="button" id="backspaceBtn" class="kp-fn" aria-label="한 자리 지우기">⌫</button>
+            <button type="button" data-digit="0">0</button>
+            <button type="button" id="searchBtn" class="kp-go">조회</button>
+          </div>
+        </div>
+
+        <div class="note" id="entryNote">번호를 넣으면 <b>미수금</b>이 바로 뜹니다. 신규 손님은 이름을 적고 외상을 달면 그대로 등록됩니다.</div>
+
+        <div class="card person" id="personCard" hidden>
+          <div class="person-top">
+            <div class="avatar" id="personAvatar">고</div>
+            <div class="person-id">
+              <div class="person-name" id="personName">고객</div>
+              <div class="person-phone" id="personPhone"></div>
+            </div>
+            <span class="pill" id="personTag">미수금</span>
+          </div>
+          <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="이름 (필수) — 예: 김민수" hidden />
+          <div class="balance-box" id="balanceBox">
+            <span>남은 외상</span>
+            <div><b id="personBalance">0</b><em>원</em></div>
+          </div>
+          <div class="mini" id="personMini"></div>
+        </div>
+
+        <div class="card form" id="formCard" hidden>
+          <div class="seg" id="modeSeg">
+            <button type="button" data-mode="credit" class="on">＋ 외상 달기</button>
+            <button type="button" data-mode="payment">－ 입금 정산</button>
+          </div>
+          <label class="field-label" for="amountInput">금액 <span class="hint" id="amountHint">외상으로 달 금액</span></label>
+          <div class="amount-wrap">
+            <input id="amountInput" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="금액" />
+            <span>원</span>
+          </div>
+          <button type="button" class="fullpay" id="fullPayBtn">✔ 전액 완납</button>
+          <div class="chips" id="amountChips"></div>
+          <input id="memoInput" class="memo-input" type="text" maxlength="60" placeholder="메모 (선택) — 예: 점심 돈까스 2인" />
+          <div class="form-err" id="formErr"></div>
+          <div class="preview"><span id="previewLabel">외상 등록 후 총 미수금</span><b id="previewValue">—</b></div>
+          <button id="submitBtn" class="submit" type="button" disabled>외상 등록하기</button>
+        </div>
+
+        <div class="card result" id="resultCard" hidden>
+          <div class="stamp" id="stamp">외상</div>
+          <div class="result-head" id="resultHead"></div>
+          <div class="result-amount" id="resultAmount">+0원</div>
+          <div class="result-balance"><span id="resultBalanceLabel">총 외상 합계</span><b id="resultBalance">0원</b></div>
+          <div class="msg-box">
+            <div class="msg-label">손님에게 보낼 안내 문구</div>
+            <textarea id="resultMsg" readonly inputmode="none" rows="4" aria-label="손님에게 보낼 안내 문구"></textarea>
+          </div>
+          <div class="send-row">
+            <a class="send sms" id="smsBtn" href="#" role="button">📱 문자</a>
+            <button class="send" id="shareBtn" type="button">💬 카톡·공유</button>
+            <button class="send" id="copyBtn" type="button">📋 복사</button>
+          </div>
+          <div class="send-hint">📱 문자를 누르면 손님 번호와 문구가 채워진 문자 앱이 바로 열립니다. 💬 카톡·공유는 공유 창에서 카카오톡을 고르면 됩니다.</div>
+          <div class="result-foot">
+            <button class="btn-soft" id="undoBtn" type="button">되돌리기</button>
+            <button class="btn-solid" id="newBtn" type="button">새 손님</button>
+          </div>
+          <div id="undoConfirm"></div>
+        </div>
+
+        <button type="button" class="install-btn light" id="installBtn2">📲 홈화면에 앱(아이콘) 설치하기</button>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="pane" data-pane="customers">
+        <div class="card">
+          <div class="list-head">
+            <h2>고객</h2>
+            <span class="count" id="custCount">0명</span>
+          </div>
+          <div class="search-row">
+            <input id="custSearch" type="text" placeholder="이름 · 번호 검색" aria-label="고객 검색" />
+            <div class="sortseg" id="sortSeg">
+              <button type="button" data-sort="balance" class="on">미수금순</button>
+              <button type="button" data-sort="recent">최근순</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <label class="chk" for="onlyDue"><input type="checkbox" id="onlyDue" /><i>✓</i>미수금 있는 고객만</label>
+          </div>
+          <div id="custList"></div>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="history">
+        <div class="card">
+          <div class="list-head">
+            <h2>거래 내역</h2>
+            <span class="count" id="histCount"></span>
+          </div>
+          <div class="filters" id="histFilter">
+            <button type="button" data-f="all" class="on">전체</button>
+            <button type="button" data-f="today">오늘</button>
+          </div>
+          <div id="histList"></div>
+          <div class="csv-row" style="margin-top:12px">
+            <button type="button" id="csvCustomers" class="csv">⬇ 고객별 미수금 명단</button>
+            <button type="button" id="csvTx">⬇ 전체 거래내역</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button type="button" data-tab="entry" class="on">
+    <svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3.5-2.4L12 20l-3.5-2.4L5 20z"/><path d="M9 8h6M9 12h6"/></svg>
+    장부
+  </button>
+  <button type="button" data-tab="customers">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2A3.2 3.2 0 0 1 16 11"/><path d="M18 20c0-2.4-.9-4.1-2.4-5.3"/></svg>
+    고객
+  </button>
+  <button type="button" data-tab="history">
+    <svg viewBox="0 0 24 24"><path d="M8 6h11M8 12h11M8 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>
+    내역
+  </button>
+</nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-grip"></div>
+  <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">✕</button>
+  <div id="sheetBody"></div>
+</div>
+
+<div class="modal" id="cfgModal" aria-hidden="true" role="dialog" aria-label="매장 설정">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>⚙️ 매장 설정</h2>
+      <button class="x" id="cfgClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="fld">
+      <label for="cfgName">매장명 — 문자·화면에 표시</label>
+      <input id="cfgName" type="text" maxlength="40" autocomplete="off" placeholder="예: 돈 프리미어" />
+    </div>
+    <div class="fld">
+      <label for="cfgPhone">매장 전화번호 — 안내 문자에 표시</label>
+      <input id="cfgPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="예: 02-3411-6231" />
+    </div>
+    <div class="fld">
+      <label for="cfgPinNew">새 매장 PIN — 숫자 4~12자리 (바꿀 때만 입력)</label>
+      <input id="cfgPinNew" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="예: 6231" />
+      <div class="cfg-hint">비워 두면 지금 PIN 그대로입니다. 바꾸면 이 폰은 새 PIN으로 자동 저장되고, 다른 직원 폰은 새 PIN을 한 번 다시 입력해야 합니다.</div>
+    </div>
+    <div class="modal-acts">
+      <button class="primary" id="cfgSave" type="button">저장</button>
+      <button id="cfgCancel" type="button">닫기</button>
+    </div>
+    <div class="modal-note">
+      저장하면 이 매장의 안내 문자와 화면에 바로 반영됩니다.
+      <div class="store-line"><span>매장 ID: <b id="cfgStoreId">donpremier</b></span><a href="master.html">총괄 관리자 →</a></div>
+      <button type="button" class="switch-store-btn" id="cfgSwitchToggle">🔀 다른 매장으로 전환</button>
+      <div class="switch-store-box" id="cfgSwitchBox" hidden>
+        <input id="cfgSwitchInput" type="text" maxlength="24" autocomplete="off" placeholder="매장 ID (예: gangnam2)" aria-label="전환할 매장 ID" />
+        <button type="button" id="cfgSwitchGo">열기</button>
+      </div>
+    </div>
+    <div class="modal-note" style="border-top:0;padding-top:6px">
+      <b style="color:var(--ink-2)">⤓ 매장 폰 홈 화면 아이콘</b>
+      <div style="margin-top:8px">아이콘으로 설치하면 주소 없이 한 번에 열리고, 항상 이 매장(<b id="cfgInstallStore">donpremier</b>) 장부로 시작합니다.</div>
+      <button type="button" class="switch-store-btn" id="cfgInstallBtn" style="margin-top:10px">📲 홈화면에 앱(아이콘) 설치하기</button>
+      <div class="cfg-hint" id="cfgInstallDone" hidden>✓ 이 폰은 이미 홈 화면 앱(아이콘)으로 열고 있습니다.</div>
+    </div>
+    <div class="modal-note" style="border-top:0;padding-top:6px">
+      <b style="color:var(--ink-2)">🔔 알림음 미리 듣기</b>
+      <div class="sound-row">
+        <button id="testCredit" type="button">＋ 외상음</button>
+        <button id="testPayment" type="button">－ 입금음</button>
+      </div>
+      <div style="margin-top:8px">헤더의 🔊 버튼으로 소리를 끄고 켤 수 있습니다. (기본 켜짐)</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="installModal" aria-hidden="true" role="dialog" aria-label="홈 화면에 앱 설치">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>📲 홈 화면에 앱(아이콘) 설치</h2>
+      <button class="x" id="installClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="inst-lead">바탕화면에 아이콘으로 설치하면 주소를 치지 않고, 항상 이 매장 외상장부로 바로 열립니다.</p>
+    <div class="inst-step" data-ios>
+      <div class="inst-ios-art" aria-hidden="true">
+        <span class="ios-share">☐<i>↑</i></span>
+        <span class="ios-arrow">→</span>
+        <span class="ios-item">＋ 홈 화면에 추가</span>
+      </div>
+      <ol>
+        <li>사파리 화면 <b>아래 가운데의 공유 버튼</b>(<b>☐↑</b>)을 누릅니다.</li>
+        <li>목록을 내려 <b>‘홈 화면에 추가’</b>를 누릅니다.</li>
+        <li>오른쪽 위 <b>‘추가’</b>를 누르면 바탕화면에 아이콘이 설치됩니다.</li>
+      </ol>
+    </div>
+    <div class="inst-step" data-other>
+      <ol>
+        <li>브라우저 오른쪽 위 <b>⋮ (메뉴)</b>를 누릅니다.</li>
+        <li><b>‘앱 설치’</b> 또는 <b>‘홈 화면에 추가’</b>를 누릅니다.</li>
+        <li>확인을 누르면 바탕화면에 아이콘이 설치됩니다.</li>
+      </ol>
+    </div>
+    <div class="modal-acts" style="grid-template-columns:1fr 1fr;margin-top:14px">
+      <button class="primary" id="installRetry" type="button">브라우저 설치 창 열기</button>
+      <button id="installClose2" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DEFAULT_STORE = "donpremier";
+  var API = "https://donpremier-credit.shootjh.workers.dev/api/";
+  var LAST_STORE_KEY = "dpc_last_store";
+  function normStoreId(v) { return String(v == null ? "" : v).trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24); }
+  /* 매장 구분: 주소의 ?store=ID → 없으면 이 폰에서 마지막에 쓰던 매장 → 없으면 donpremier */
+  var STORE_ID = (function () {
+    var fromUrl = "";
+    try { fromUrl = normStoreId(new URLSearchParams(location.search).get("store")); } catch (e) { fromUrl = ""; }
+    if (fromUrl) {
+      try { localStorage.setItem(LAST_STORE_KEY, fromUrl); } catch (e) {}
+      return fromUrl;
+    }
+    var last = "";
+    try { last = normStoreId(localStorage.getItem(LAST_STORE_KEY)); } catch (e) { last = ""; }
+    return last || DEFAULT_STORE;
+  })();
+  var STORE_INFO = { id: STORE_ID, name: "돈 프리미어", phone: "" };
+  var PIN_KEY = "dpc-pin:" + STORE_ID;
+  var PINLEN_KEY = "dpc-pinlen:" + STORE_ID;
+  var pinAutoLen = (function () {
+    try { var v = parseInt(localStorage.getItem(PINLEN_KEY), 10); return v >= 4 && v <= 12 ? v : 4; } catch (e) { return 4; }
+  })();
+  var SOUND_KEY = "dpc-sound";
+  var TAB_KEY = "dpc-tab";
+  var fatalStore = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = {
+    data: null,
+    phone: "",
+    customer: null,
+    isNew: false,
+    matches: [],
+    mode: "credit",
+    amount: 0,
+    full: false,
+    memo: "",
+    tab: "entry",
+    custSort: "balance",
+    custQuery: "",
+    onlyDue: false,
+    histFilter: "all",
+    listHistory: [],
+    result: null,
+    pendingUndo: false,
+    pendingCancel: null,
+    busy: false,
+    lookupSeq: 0,
+    msgBase: "",
+    resultPhone: "",
+    resultKind: "credit"
+  };
+  var pinBuf = "";
+  var started = false;
+
+  /* ---------------- helpers ---------------- */
+  function fmt(n) {
+    var v = Number(n);
+    if (!isFinite(v)) v = 0;
+    return v < 0 ? "-" + Math.abs(v).toLocaleString("ko-KR") : v.toLocaleString("ko-KR");
+  }
+  function won(n) { return fmt(n) + "원"; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function digitsOnly(s) { return String(s || "").replace(/\D/g, ""); }
+  function formatPhone(d) {
+    d = digitsOnly(d).slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+  }
+  function validPhone(d) { return /^01\d{9}$/.test(d); }
+  function parseDate(iso) {
+    if (!iso) return null;
+    var p = String(iso).replace("T", " ").split(/[-: ]/).map(Number);
+    if (p.length < 5) return null;
+    return new Date(p[0], p[1] - 1, p[2], p[3] || 0, p[4] || 0, p[5] || 0);
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function whenLabel(iso) {
+    var d = parseDate(iso);
+    if (!d) return "";
+    var now = new Date();
+    var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    var hm = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    if (sameDay) return "오늘 " + hm;
+    return (d.getMonth() + 1) + "/" + d.getDate() + " " + hm;
+  }
+  function shortWon(v) {
+    v = Number(v) || 0;
+    if (v >= 10000) {
+      var m = v / 10000;
+      return (m % 1 === 0 ? m : m.toFixed(1).replace(/\.0$/, "")) + "만";
+    }
+    return (v / 1000) + "천";
+  }
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2100);
+  }
+
+  /* ---------------- store ---------------- */
+  function renderStore() {
+    $("storeName").textContent = STORE_INFO.name || "돈 프리미어";
+    $("heroStore").textContent = STORE_INFO.phone || "";
+    $("storePhone").textContent = "외상장부" + (STORE_INFO.phone ? " · " + STORE_INFO.phone : "");
+    $("authTitle").textContent = (STORE_INFO.name || "돈 프리미어") + " 외상장부";
+    $("cfgStoreId").textContent = STORE_INFO.id;
+    $("cfgInstallStore").textContent = STORE_INFO.id;
+    document.title = (STORE_INFO.name || "돈 프리미어") + " 외상장부";
+  }
+  function applyStore(info) {
+    if (!info) return;
+    STORE_INFO = { id: info.id || STORE_ID, name: info.name || STORE_INFO.name, phone: info.phone || "" };
+    renderStore();
+  }
+  function storeBlock(msg) {
+    fatalStore = true;
+    document.body.classList.add("store-blocked");
+    $("authLogo").textContent = "!";
+    $("authTitle").textContent = "매장을 열 수 없습니다";
+    $("pinMsg").textContent = "";
+    var sub = document.querySelector(".auth-sub");
+    if (sub) sub.innerHTML = esc(msg || "매장을 찾을 수 없습니다.") + "<br>매장 ID를 확인해 주세요.";
+    document.body.classList.add("locked");
+    if ($("switchBox").hidden) { $("switchBox").hidden = false; }
+  }
+  function switchStore(raw) {
+    var id = normStoreId(raw);
+    if (!id) { $("switchMsg").textContent = "매장 ID를 입력해 주세요."; return; }
+    try { localStorage.setItem(LAST_STORE_KEY, id); } catch (e) {}
+    location.href = location.pathname + "?store=" + encodeURIComponent(id);
+  }
+  function openSwitch() {
+    $("switchBox").hidden = false;
+    var inp = $("switchInput");
+    inp.value = STORE_ID === DEFAULT_STORE ? "" : STORE_ID;
+    if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
+  }
+  function goSwitch() { switchStore($("switchInput").value); }
+
+  /* ---------------- sound ---------------- */
+  var soundOn = (function () { try { return localStorage.getItem(SOUND_KEY) !== "0"; } catch (e) { return true; } })();
+  var actx = null;
+  function audioCtx() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!actx) { try { actx = new C(); } catch (e) { return null; } }
+    return actx;
+  }
+  function unlockAudio() {
+    var c = audioCtx();
+    if (c && c.state === "suspended") { c.resume().catch(function () {}); }
+  }
+  function tone(c, freq, startAt, dur, type, peak) {
+    var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + startAt;
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak || .14, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  }
+  function bell(c, freq, startAt, dur, peak) {
+    tone(c, freq, startAt, dur, "sine", peak || .12);
+    tone(c, freq * 2, startAt, dur * .6, "sine", (peak || .12) * .3);
+  }
+  function playSound(kind) {
+    if (!soundOn) return;
+    var c = audioCtx();
+    if (!c) return;
+    unlockAudio();
+    if (kind === "credit") {
+      /* 외상 달기: 낮고 또렷한 두 음 — 장부에 적히는 소리 */
+      tone(c, 349.23, 0, .13, "triangle", .16);
+      tone(c, 233.08, .1, .24, "triangle", .15);
+      tone(c, 466.16, .1, .2, "sine", .05);
+    } else if (kind === "full") {
+      /* 전액 완납: 세 음 상승 마무리 */
+      bell(c, 659.25, 0, .45, .15);
+      bell(c, 987.77, .09, .5, .13);
+      bell(c, 1318.51, .19, .75, .1);
+    } else if (kind === "payment") {
+      /* 입금 정산: 밝은 상승 차임 */
+      bell(c, 587.33, 0, .5, .16);
+      bell(c, 880, .1, .55, .13);
+      bell(c, 1174.66, .2, .7, .09);
+    } else {
+      /* 취소·오류 */
+      tone(c, 392, 0, .11, "square", .1);
+      tone(c, 311.13, .13, .17, "square", .09);
+    }
+  }
+  function renderSoundBtn() {
+    var b = $("soundBtn");
+    b.textContent = soundOn ? "🔊" : "🔇";
+    b.classList.toggle("off", !soundOn);
+    b.setAttribute("aria-label", soundOn ? "알림음 끄기" : "알림음 켜기");
+  }
+  function toggleSound() {
+    soundOn = !soundOn;
+    try { localStorage.setItem(SOUND_KEY, soundOn ? "1" : "0"); } catch (e) {}
+    renderSoundBtn();
+    if (soundOn) { unlockAudio(); playSound("payment"); }
+    toast(soundOn ? "알림음 켜짐" : "알림음 꺼짐");
+  }
+
+  /* ---------------- install ---------------- */
+  var installPrompt = null;
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  }
+  function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream; }
+  function renderInstall() {
+    var show = !isStandalone();
+    $("installBtn").hidden = !show;
+    $("installBtn2").hidden = !show;
+    $("cfgInstallBtn").hidden = !show;
+    $("cfgInstallDone").hidden = show;
+  }
+  function openInstallGuide() {
+    $("installModal").classList.add("show");
+    $("installModal").setAttribute("aria-hidden", "false");
+    var ios = isIOS();
+    document.querySelectorAll("#installModal [data-ios]").forEach(function (el) { el.hidden = !ios; });
+    document.querySelectorAll("#installModal [data-other]").forEach(function (el) { el.hidden = ios; });
+    $("installRetry").hidden = !installPrompt;
+  }
+  function closeInstallGuide() {
+    $("installModal").classList.remove("show");
+    $("installModal").setAttribute("aria-hidden", "true");
+  }
+  function startInstall() {
+    if (installPrompt) {
+      installPrompt.prompt();
+      installPrompt.userChoice.then(function () { installPrompt = null; renderInstall(); }, function () { renderInstall(); });
+      return;
+    }
+    openInstallGuide();
+  }
+
+  /* ---------------- settings ---------------- */
+  function openCfg() {
+    $("cfgName").value = STORE_INFO.name || "";
+    $("cfgPhone").value = STORE_INFO.phone || "";
+    $("cfgPinNew").value = "";
+    $("cfgModal").classList.add("show");
+    $("cfgModal").setAttribute("aria-hidden", "false");
+    renderInstall();
+  }
+  function closeCfg() {
+    $("cfgModal").classList.remove("show");
+    $("cfgModal").setAttribute("aria-hidden", "true");
+  }
+  function saveCfg() {
+    var body = { store_name: ($("cfgName").value || "").trim(), phone: ($("cfgPhone").value || "").trim() };
+    var pin = ($("cfgPinNew").value || "").trim();
+    if (!body.store_name) { toast("매장명을 입력해 주세요."); return; }
+    if (pin && !/^\d{4,12}$/.test(pin)) { toast("PIN은 숫자 4~12자리로 입력해 주세요."); return; }
+    if (pin) body.pin = pin;
+    $("cfgSave").disabled = true;
+    postJSON("api/store/settings", body).then(function (res) {
+      $("cfgSave").disabled = false;
+      if (!res || !res.ok) { toast((res && res.error) || "저장하지 못했습니다."); return; }
+      if (pin) { try { localStorage.setItem(PIN_KEY, pin); localStorage.setItem(PINLEN_KEY, String(pin.length)); } catch (e) {} pinAutoLen = pin.length; }
+      applyStore(res.store);
+      closeCfg();
+      toast("매장 설정을 저장했어요" + (pin ? " · 새 PIN 적용" : ""));
+      refreshData();
+    }).catch(function () { $("cfgSave").disabled = false; toast("서버에 연결하지 못했습니다."); });
+  }
+
+  /* ---------------- api ---------------- */
+  function apiPin() { try { return localStorage.getItem(PIN_KEY) || ""; } catch (e) { return ""; } }
+  function apiUrl(url) { return API + url; }
+  function authHeaders(extra) {
+    var h = Object.assign({}, extra || {});
+    var pin = apiPin();
+    if (pin) h["X-Admin-Pin"] = pin;
+    h["X-Store"] = STORE_ID;
+    return h;
+  }
+  function fetchJSON(url, opts) {
+    opts = opts || {};
+    opts.headers = authHeaders(opts.headers || {});
+    return fetch(apiUrl(url), opts).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: "서버 응답을 읽지 못했습니다." }; }).then(function (d) {
+        d = d || {};
+        d._status = r.status;
+        if (r.status === 401) {
+          if (d.code === "store_not_found" || d.code === "store_inactive") { storeBlock(d.error); }
+          else if (!document.body.classList.contains("locked")) { lockNow("PIN을 다시 입력해 주세요."); }
+        }
+        return d;
+      });
+    });
+  }
+  function postJSON(url, body) {
+    return fetchJSON(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  }
+
+  /* ---------------- data ---------------- */
+  function applyLoad(data) {
+    state.data = data;
+    renderSummary((data && data.summary) || {});
+    renderCustomers();
+    if (state.customer) {
+      var found = ((data && data.customers) || []).filter(function (c) { return c.id === state.customer.id; })[0];
+      if (found) state.customer = found;
+    }
+  }
+  function renderSummary(s) {
+    $("sumBalance").textContent = fmt(s.total_outstanding || 0);
+    $("sumCustomers").textContent = fmt(s.customers_with_balance || 0) + "명";
+    $("sumCredit").textContent = won(s.today_credit || 0);
+    $("sumPayment").textContent = won(s.today_payment || 0);
+  }
+  function renderCustomers() {
+    if (!state.data) return;
+    var list = state.data.customers || [];
+    var q = (state.custQuery || "").trim().toLowerCase();
+    var qd = digitsOnly(q);
+    var rows = list.filter(function (c) {
+      if (state.onlyDue && !(c.balance > 0)) return false;
+      if (!q) return true;
+      if ((c.name || "").toLowerCase().indexOf(q) >= 0) return true;
+      if (qd && digitsOnly(c.phone).indexOf(qd) >= 0) return true;
+      return false;
+    });
+    if (state.custSort === "balance") {
+      rows = rows.slice().sort(function (a, b) { return (b.balance - a.balance) || (a.id - b.id); });
+    } else {
+      rows = rows.slice().sort(function (a, b) { return String(b.updated_at).localeCompare(String(a.updated_at)); });
+    }
+    $("custCount").textContent = rows.length + "명";
+    if (!rows.length) {
+      $("custList").innerHTML = '<div class="empty-line">' +
+        (list.length ? "조건에 맞는 고객이 없습니다." : "아직 외상 고객이 없습니다.<br>장부에서 번호를 넣고 첫 외상을 달아 보세요.") + "</div>";
+      return;
+    }
+    $("custList").innerHTML = rows.map(function (c) {
+      var paid = !(c.balance > 0);
+      return '<button type="button" class="cust-row" data-cid="' + c.id + '">' +
+        '<div class="avatar">' + esc((c.display || "고").slice(0, 1)) + "</div>" +
+        '<div class="c-main"><div class="c-name">' + esc(c.display) + "</div>" +
+        '<div class="c-sub">' + esc(c.phone_fmt) + (c.last_visit ? " · " + esc(whenLabel(c.last_visit)) : "") + "</div></div>" +
+        '<div class="c-bal"><b class="' + (paid ? "paid" : "") + '">' + (paid ? "완납" : fmt(c.balance)) + "</b>" +
+        (paid ? "" : "<span>원</span>") + "</div></button>";
+    }).join("");
+  }
+  function renderHistory() {
+    var rows = (state.listHistory || []).slice();
+    if (state.histFilter === "today") {
+      var today = (state.data && state.data.summary && state.data.summary.today) || "";
+      rows = rows.filter(function (t) { return t.day === today; });
+    }
+    $("histCount").textContent = rows.length ? rows.length + "건" : "";
+    if (!rows.length) {
+      $("histList").innerHTML = '<div class="empty-line">' + (state.histFilter === "today" ? "오늘 처리한 내역이 없습니다." : "거래 내역이 없습니다.") + "</div>";
+      return;
+    }
+    $("histList").innerHTML = rows.map(function (t) {
+      var isCredit = t.kind === "credit";
+      var confirming = state.pendingCancel === t.id;
+      return '<div class="tx' + (t.canceled ? " canceled" : "") + '">' +
+        '<span class="badge ' + (isCredit ? "credit" : "payment") + '">' + (isCredit ? "외상" : "입금") + "</span>" +
+        '<div class="t-main"><div class="t-name">' + esc(t.display) + (t.memo ? " · " + esc(t.memo) : "") + (t.canceled ? " · 취소됨" : "") + "</div>" +
+        '<div class="t-sub">' + esc(whenLabel(t.created_at)) + " · 잔액 " + fmt(t.balance_after) + "</div></div>" +
+        '<div class="t-amt ' + (isCredit ? "c" : "p") + '">' + (isCredit ? "+" : "-") + fmt(t.amount) + "</div>" +
+        (t.canceled ? "" : '<button type="button" class="undo" data-cancel="' + t.id + '">취소</button>') +
+        (confirming
+          ? '<div class="tx-actions">' +
+            '<button type="button" class="no" data-cancel-no="1">그만</button>' +
+            '<button type="button" class="yes" data-cancel-yes="' + t.id + '">' + (isCredit ? "외상 취소" : "입금 취소") + " 확정</button>" +
+            "</div>"
+          : "") +
+        "</div>";
+    }).join("");
+  }
+  function refreshData() {
+    return fetchJSON("api/load").then(function (data) {
+      if (data && data.ok) { applyLoad(data); renderEntry(); }
+    }).catch(function () {});
+  }
+  function refreshHistory() {
+    var f = state.histFilter;
+    return fetchJSON("api/history?filter=" + f).then(function (res) {
+      if (res && res.ok) { state.listHistory = res.transactions || []; renderHistory(); }
+    }).catch(function () {});
+  }
+
+  /* ---------------- entry ---------------- */
+  function setPhone(d) {
+    d = digitsOnly(d).slice(0, 11);
+    state.phone = d;
+    $("phoneInput").value = formatPhone(d);
+    clearResult();
+    state.customer = null;
+    state.isNew = false;
+    state.matches = [];
+    state.amount = 0;
+    state.full = false;
+    state.memo = "";
+    $("memoInput").value = "";
+    $("amountInput").value = "";
+    $("lookupCard").classList.remove("collapsed");
+    renderEntry();
+  }
+  function scheduleLookup() {
+    clearTimeout(scheduleLookup._t);
+    var q = state.phone;
+    if (q.length < 4) {
+      state.customer = null; state.isNew = false; state.matches = [];
+      renderEntry();
+      return;
+    }
+    scheduleLookup._t = setTimeout(lookupNow, 320);
+  }
+  function lookupNow() {
+    var q = state.phone;
+    if (q.length < 2) { toast("번호를 4자리 이상 입력해 주세요."); return; }
+    var seq = ++state.lookupSeq;
+    return fetchJSON("api/customer?phone=" + encodeURIComponent(q)).then(function (res) {
+      if (seq !== state.lookupSeq) return;
+      if (!res || !res.ok) {
+        if (res && res._status === 401) return;
+        toast((res && res.error) || "고객을 조회하지 못했습니다.");
+        return;
+      }
+      if (res.found) {
+        state.customer = res.customer;
+        state.isNew = false;
+        state.matches = res.matches || [];
+        state.phone = res.customer.phone;
+        $("phoneInput").value = res.customer.phone_fmt;
+        $("lookupCard").classList.add("collapsed");
+        if (!(res.customer.balance > 0) && state.mode === "payment") state.mode = "credit";
+      } else if (res.ambiguous) {
+        state.customer = null;
+        state.isNew = false;
+        state.matches = res.matches || [];
+        $("lookupCard").classList.remove("collapsed");
+      } else {
+        state.customer = null;
+        state.matches = [];
+        state.isNew = validPhone(q);
+        if (state.isNew) {
+          $("lookupCard").classList.add("collapsed");
+          state.mode = "credit";
+        }
+      }
+      renderEntry();
+    }).catch(function () {
+      if (seq !== state.lookupSeq) return;
+      toast("서버에 연결하지 못했습니다.");
+    });
+  }
+  function scrollToEntry() {
+    setTimeout(function () {
+      var el = state.customer ? $("personCard") : $("lookupCard");
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  }
+  function renderEntry() {
+    var c = state.customer;
+    var showPerson = !!c || state.isNew;
+    $("personCard").hidden = !showPerson;
+    $("formCard").hidden = !showPerson;
+    var ml = $("matchList");
+    if (state.matches.length > 1) {
+      ml.hidden = false;
+      ml.innerHTML = state.matches.map(function (m) {
+        return '<button type="button" data-mid="' + m.id + '"><div><div class="m-name">' + esc(m.display) + '</div>' +
+          '<div class="m-phone">' + esc(m.phone_fmt) + "</div></div>" +
+          '<div class="m-bal">' + (m.balance > 0 ? fmt(m.balance) + "원" : "완납") + "</div></button>";
+      }).join("");
+    } else {
+      ml.hidden = true;
+      ml.innerHTML = "";
+    }
+    if (!showPerson) { state.result = null; $("resultCard").hidden = true; return; }
+    renderPerson();
+    renderForm();
+  }
+  function renderPerson() {
+    var c = state.customer;
+    var name, phone, balance, tag, cls;
+    if (c) {
+      name = c.display;
+      phone = c.phone_fmt;
+      balance = Number(c.balance) || 0;
+      tag = balance > 0 ? "미수금 " + shortWon(balance) : "완납";
+      cls = balance > 0 ? "" : "paid";
+      $("nameInput").hidden = true;
+    } else {
+      name = "신규 고객";
+      phone = formatPhone(state.phone);
+      balance = 0;
+      tag = "신규";
+      cls = "new";
+      $("nameInput").hidden = false;
+    }
+    $("personAvatar").textContent = (name || "고").slice(0, 1);
+    $("personName").textContent = name;
+    $("personPhone").textContent = phone;
+    $("personTag").textContent = tag;
+    $("personTag").className = "pill " + cls;
+    $("personBalance").textContent = fmt(balance);
+    $("balanceBox").classList.toggle("zero", balance === 0 && !!c);
+    /* 최근 거래 3건 */
+    var mini = $("personMini");
+    if (!c) {
+      mini.innerHTML = '<div class="mini-empty">이름을 적고 외상을 달면 새 고객으로 등록됩니다.</div>';
+      return;
+    }
+    var hist = ((state.data && state.data.recent) || []).filter(function (t) { return t.customer_id === c.id; }).slice(0, 3);
+    if (!hist.length) { mini.innerHTML = '<div class="mini-empty">거래 내역이 없습니다.</div>'; return; }
+    mini.innerHTML = hist.map(function (t) {
+      var isCredit = t.kind === "credit";
+      return '<div class="mini-row"><span class="t">' + esc(whenLabel(t.created_at)) + "</span>" +
+        '<span class="m">' + esc(t.memo || (isCredit ? "외상" : "입금")) + "</span>" +
+        '<span class="a ' + (isCredit ? "c" : "p") + '">' + (isCredit ? "+" : "-") + fmt(t.amount) + "</span></div>";
+    }).join("");
+  }
+  function renderChips() {
+    var vals = state.mode === "credit" ? [5000, 10000, 20000, 30000, 50000, 100000] : [10000, 20000, 30000, 50000];
+    $("amountChips").innerHTML = vals.map(function (v) {
+      return '<button type="button" data-add="' + v + '">+' + shortWon(v) + "</button>";
+    }).join("") + '<button type="button" data-add="0" class="clr">지우기</button>';
+  }
+  function amountValue() { return Number(state.amount) || 0; }
+  function renderForm() {
+    if (!state.customer && !state.isNew) return;
+    var isPay = state.mode === "payment";
+    var c = state.customer;
+    var balance = c ? Number(c.balance) || 0 : 0;
+    Array.prototype.forEach.call($("modeSeg").querySelectorAll("button"), function (b) {
+      var on = b.getAttribute("data-mode") === state.mode;
+      b.classList.toggle("on", on);
+      b.disabled = (!c && b.getAttribute("data-mode") === "payment") || (c && balance <= 0 && b.getAttribute("data-mode") === "payment");
+    });
+    $("amountHint").textContent = isPay ? "입금(정산)받은 금액" : "외상으로 달 금액";
+    $("memoInput").placeholder = isPay ? "메모 (선택) — 예: 계좌이체 입금" : "메모 (선택) — 예: 점심 돈까스 2인";
+    renderChips();
+    var fp = $("fullPayBtn");
+    if (isPay && balance > 0) {
+      fp.hidden = false;
+      fp.textContent = "✔ 전액 완납 (" + won(balance) + ")";
+      fp.classList.toggle("on", state.full);
+    } else {
+      fp.hidden = true;
+      fp.classList.remove("on");
+    }
+    var amt = amountValue();
+    if (document.activeElement !== $("amountInput")) {
+      $("amountInput").value = amt ? fmt(amt) : "";
+    }
+    var pv = $("previewValue");
+    var pl = $("previewLabel");
+    if (isPay) {
+      pl.textContent = "정산 후 남은 외상";
+      if (!amt) { pv.textContent = "—"; pv.className = ""; }
+      else if (amt > balance) { pv.textContent = "미수금 초과"; pv.className = "over"; }
+      else {
+        var left = balance - amt;
+        pv.textContent = won(left) + (left === 0 ? " (완납)" : "");
+        pv.className = left === 0 ? "zero" : "";
+      }
+    } else {
+      pl.textContent = "외상 등록 후 총 미수금";
+      pv.textContent = amt ? won(balance + amt) : "—";
+      pv.className = "";
+    }
+    var btn = $("submitBtn");
+    btn.textContent = isPay ? (state.full || (amt === balance && balance > 0) ? "전액 완납 처리하기" : "입금 정산하기") : "외상 등록하기";
+    btn.classList.toggle("on-pay", isPay);
+    var errEl = $("formErr");
+    if (!errEl.dataset.keep) { errEl.classList.remove("show"); errEl.textContent = ""; }
+    btn.disabled = state.busy || amt <= 0 || (isPay && amt > balance);
+  }
+  function formError(msg) {
+    var el = $("formErr");
+    el.textContent = msg;
+    el.classList.add("show");
+    el.dataset.keep = "1";
+    setTimeout(function () { delete el.dataset.keep; }, 2600);
+  }
+
+  /* ---------------- submit ---------------- */
+  function submit() {
+    if (state.busy) return;
+    var c = state.customer;
+    var phone = c ? c.phone : state.phone;
+    var name = c ? (c.name || "") : (($("nameInput").value || "").trim());
+    var amount = amountValue();
+    if (!validPhone(phone)) { formError("휴대폰 번호 11자리를 정확히 입력해 주세요."); return; }
+    if (amount <= 0) { formError("금액을 입력해 주세요."); return; }
+    if (!c && !name) { formError("처음 등록하는 고객은 이름을 입력해 주세요."); $("nameInput").focus(); return; }
+    state.busy = true;
+    renderForm();
+    var isPay = state.mode === "payment";
+    var payload = { phone: phone, amount: amount, memo: state.memo };
+    if (!isPay) payload.name = name;
+    if (isPay && state.full) payload.full = true;
+    var url = isPay ? "api/payment" : "api/credit";
+    postJSON(url, payload).then(function (res) {
+      state.busy = false;
+      if (!res || !res.ok) {
+        renderForm();
+        if (res && res._status === 401) return;
+        formError((res && res.error) || "처리하지 못했습니다.");
+        toast((res && res.error) ? String(res.error).slice(0, 60) : "처리하지 못했습니다.");
+        return;
+      }
+      state.customer = res.customer;
+      state.isNew = false;
+      state.amount = 0;
+      state.full = false;
+      state.memo = "";
+      $("amountInput").value = "";
+      $("memoInput").value = "";
+      $("nameInput").value = "";
+      $("formErr").classList.remove("show");
+      showResult(res, isPay ? (res.paid_full ? "full" : "payment") : "credit");
+      renderEntry();
+      var bal = Number(res.customer.balance) || 0;
+      playSound(isPay ? (bal === 0 ? "full" : "payment") : "credit");
+      refreshData();
+      refreshHistory();
+      setTimeout(function () {
+        $("resultCard").scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 90);
+    }).catch(function () {
+      state.busy = false;
+      renderForm();
+      toast("서버에 연결하지 못했습니다.");
+    });
+  }
+
+  function showResult(res, kind) {
+    state.result = {
+      kind: kind,
+      id: (res.transaction && res.transaction.id) || (res.canceled_transaction && res.canceled_transaction.id) || 0,
+      message: res.message || "",
+      phone: res.sms_phone || (res.customer && res.customer.phone) || "",
+      amount: (res.transaction && res.transaction.amount) || (res.canceled_transaction && res.canceled_transaction.amount) || 0,
+      balance: (res.customer && res.customer.balance) || 0
+    };
+    state.msgBase = state.result.message;
+    state.resultPhone = state.result.phone;
+    state.resultKind = kind;
+    var card = $("resultCard");
+    card.hidden = false;
+    card.className = "card result show" + (kind === "payment" || kind === "full" ? " pay" : "") + (kind === "cancel" ? " cancel" : "");
+    var stamp = $("stamp");
+    var head = $("resultHead");
+    var nameStr = (res.customer && res.customer.display) || "";
+    var when = whenLabel(new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 19));
+    if (kind === "credit") {
+      stamp.textContent = "외상";
+      head.textContent = nameStr + "님 · 외상 등록 (" + when + ")";
+    } else if (kind === "payment") {
+      stamp.textContent = "입금";
+      head.textContent = nameStr + "님 · 입금 정산 (" + when + ")";
+    } else if (kind === "full") {
+      stamp.textContent = "완납";
+      head.textContent = nameStr + "님 · 전액 완납 완료 (" + when + ")";
+    } else {
+      stamp.textContent = "취소";
+      head.textContent = nameStr + "님 · 방금 내역 취소 (" + when + ")";
+    }
+    var amtEl = $("resultAmount");
+    if (kind === "credit") amtEl.textContent = "+" + won(state.result.amount);
+    else if (kind === "cancel") amtEl.textContent = "취소 " + won(state.result.amount);
+    else amtEl.textContent = "-" + won(state.result.amount);
+    $("resultBalanceLabel").textContent = kind === "credit" ? "총 외상 합계" : "남은 외상";
+    var rb = $("resultBalance");
+    rb.textContent = won(state.result.balance);
+    rb.className = state.result.balance === 0 ? "zero" : "";
+    $("resultMsg").value = state.result.message;
+    autosizeMsg();
+    var tel = digitsOnly(state.result.phone);
+    var a = $("smsBtn");
+    if (tel && state.result.message) {
+      a.setAttribute("href", smsHref(tel, state.result.message));
+      a.removeAttribute("aria-disabled");
+    } else {
+      a.setAttribute("href", "#");
+      a.setAttribute("aria-disabled", "true");
+    }
+    $("undoBtn").hidden = kind === "cancel" || !state.result.id;
+    $("undoConfirm").innerHTML = "";
+    state.pendingUndo = false;
+  }
+  function clearResult() {
+    state.result = null;
+    $("resultCard").hidden = true;
+    $("resultCard").className = "card result";
+    $("undoConfirm").innerHTML = "";
+    state.pendingUndo = false;
+  }
+
+  /* ---------------- message send ---------------- */
+  function smsHref(tel, text) {
+    var enc = encodeURIComponent(text || "");
+    if (!text) return "sms:" + tel;
+    return isIOS() ? "sms:" + tel + "&body=" + enc : "sms:" + tel + "?body=" + enc;
+  }
+  function autosizeMsg() {
+    var ta = $("resultMsg");
+    ta.style.height = "auto";
+    ta.style.height = Math.max(72, ta.scrollHeight) + "px";
+  }
+  function shareMessage(text, title) {
+    text = text || ($("resultMsg") && $("resultMsg").value) || "";
+    if (!text) return;
+    if (navigator.share) {
+      navigator.share({ title: title || (STORE_INFO.name + " 외상장부"), text: text }).catch(function (e) {
+        if (e && e.name === "AbortError") return;
+        copyMessage(text);
+      });
+    } else {
+      copyMessage(text);
+      toast("공유 기능이 없어 문구를 복사했어요. 카톡에 붙여넣으세요");
+    }
+  }
+  function copyText(text) {
+    return new Promise(function (resolve, reject) {
+      var ok = false;
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      if (ok) { resolve(); return; }
+      reject(new Error("copy unsupported"));
+    });
+  }
+  function copyMessage(text) {
+    text = text || ($("resultMsg") && $("resultMsg").value) || "";
+    if (!text) return;
+    var done = function () { toast("복사됨! 문자·카톡에 붙여넣으세요"); };
+    var fallback = function () {
+      copyText(text).then(done).catch(function () {
+        var ta = $("resultMsg");
+        try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+        toast("문구를 선택했어요. 길게 눌러 '복사'를 눌러 주세요");
+      });
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------------- cancel ---------------- */
+  function doCancel(id, fromHistory) {
+    postJSON("api/cancel", { id: id }).then(function (res) {
+      if (!res || !res.ok) { toast((res && res.error) || "취소하지 못했습니다."); state.pendingCancel = null; renderHistory(); return; }
+      state.pendingUndo = false;
+      state.pendingCancel = null;
+      playSound("cancel");
+      state.customer = res.customer;
+      showResult(res, "cancel");
+      renderEntry();
+      refreshData();
+      refreshHistory();
+      if (!fromHistory) $("resultCard").scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function () { toast("서버에 연결하지 못했습니다."); state.pendingCancel = null; renderHistory(); });
+  }
+
+  /* ---------------- tabs & sheet ---------------- */
+  function goTab(name, keepScroll) {
+    state.tab = name;
+    document.querySelectorAll(".pane").forEach(function (p) {
+      p.classList.toggle("active", p.getAttribute("data-pane") === name);
+    });
+    document.querySelectorAll("#tabbar button").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-tab") === name);
+    });
+    try { sessionStorage.setItem(TAB_KEY, name); } catch (e) {}
+    if (name === "customers") renderCustomers();
+    if (name === "history") { renderHistory(); refreshHistory(); }
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function openSheet(html) {
+    $("sheetBody").innerHTML = html;
+    $("sheet").classList.add("open");
+    $("sheetBg").classList.add("open");
+    $("sheet").setAttribute("aria-hidden", "false");
+  }
+  function closeSheet() {
+    $("sheet").classList.remove("open");
+    $("sheetBg").classList.remove("open");
+    $("sheet").setAttribute("aria-hidden", "true");
+    setTimeout(function () { if (!$("sheet").classList.contains("open")) $("sheetBody").innerHTML = ""; }, 300);
+  }
+  function txRowHtml(t) {
+    var isCredit = t.kind === "credit";
+    return '<div class="tx' + (t.canceled ? " canceled" : "") + '">' +
+      '<span class="badge ' + (isCredit ? "credit" : "payment") + '">' + (isCredit ? "외상" : "입금") + "</span>" +
+      '<div class="t-main"><div class="t-name">' + esc(t.memo || (isCredit ? "외상" : "입금 정산")) + (t.canceled ? " · 취소됨" : "") + "</div>" +
+      '<div class="t-sub">' + esc(whenLabel(t.created_at)) + " · 잔액 " + fmt(t.balance_after) + "</div></div>" +
+      '<div class="t-amt ' + (isCredit ? "c" : "p") + '">' + (isCredit ? "+" : "-") + fmt(t.amount) + "</div></div>";
+  }
+  function openCustomer(id) {
+    fetchJSON("api/customer?id=" + id).then(function (res) {
+      if (!res || !res.ok) { toast((res && res.error) || "고객을 불러오지 못했습니다."); return; }
+      var c = res.customer;
+      var hist = res.history || [];
+      var bal = Number(c.balance) || 0;
+      var body = '<div class="sheet-head"><div class="avatar">' + esc((c.display || "고").slice(0, 1)) + "</div>" +
+        '<div><div class="person-name">' + esc(c.display) + '</div><div class="person-phone">' + esc(c.phone_fmt) + "</div></div>" +
+        '<div class="sheet-bal"><small>남은 외상</small><b class="' + (bal === 0 ? "zero" : "") + '">' + (bal === 0 ? "완납" : won(bal)) + "</b></div></div>" +
+        '<div class="sheet-acts"><button type="button" class="c" data-sheet-mode="credit">＋ 외상 달기</button>' +
+        '<button type="button" class="p" data-sheet-mode="payment"' + (bal === 0 ? " disabled" : "") + ">－ 입금 정산</button></div>";
+      if (bal > 0) {
+        var claim = res.claim_message || "";
+        body += '<div class="sheet-send">' +
+          '<a class="sms" href="' + esc(smsHref(digitsOnly(c.phone), claim)) + '" role="button">📱 정산 요청 문자</a>' +
+          '<button type="button" data-sheet-share="1">💬 카톡·공유</button></div>' +
+          '<button type="button" class="switch-store-btn" data-sheet-copy="1" style="margin-top:8px">📋 청구 문구 복사</button>';
+      }
+      body += "<h3>거래 내역 " + (hist.length ? "· " + hist.length + "건" : "") + "</h3>";
+      body += hist.length ? hist.map(txRowHtml).join("") : '<div class="empty-line">거래 내역이 없습니다.</div>';
+      openSheet(body);
+      $("sheetBody").setAttribute("data-cid", c.id);
+      $("sheetBody").setAttribute("data-phone", c.phone);
+      $("sheetBody").setAttribute("data-claim", res.claim_message || "");
+    });
+  }
+
+  /* ---------------- csv ---------------- */
+  function downloadCsv(kind) {
+    fetch(apiUrl("api/export.csv?kind=" + (kind || "transactions")), { headers: authHeaders({}) }).then(function (r) {
+      if (r.status === 401) { lockNow("PIN을 다시 입력해 주세요."); throw new Error("401"); }
+      return r.text();
+    }).then(function (text) {
+      var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = kind === "customers" ? "돈프리미어-외상-고객명단.csv" : "돈프리미어-외상-거래내역.csv";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      toast("CSV 파일을 저장합니다");
+    }).catch(function () { toast("내려받지 못했습니다."); });
+  }
+
+  /* ---------------- events ---------------- */
+  function bind() {
+    document.addEventListener("pointerdown", function () { unlockAudio(); }, true);
+    $("soundBtn").addEventListener("click", toggleSound);
+    $("cfgBtn").addEventListener("click", openCfg);
+    $("installBtn").addEventListener("click", startInstall);
+    $("installBtn2").addEventListener("click", startInstall);
+    $("cfgInstallBtn").addEventListener("click", startInstall);
+    $("installClose").addEventListener("click", closeInstallGuide);
+    $("installClose2").addEventListener("click", closeInstallGuide);
+    $("installRetry").addEventListener("click", function () { installPrompt ? startInstall() : openInstallGuide(); });
+    $("installModal").addEventListener("click", function (e) { if (e.target && e.target.id === "installModal") closeInstallGuide(); });
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      installPrompt = e;
+      renderInstall();
+    });
+    window.addEventListener("appinstalled", function () {
+      installPrompt = null;
+      renderInstall();
+      toast("홈 화면에 설치했어요");
+    });
+    $("cfgClose").addEventListener("click", closeCfg);
+    $("cfgCancel").addEventListener("click", closeCfg);
+    $("cfgSave").addEventListener("click", saveCfg);
+    $("cfgModal").addEventListener("click", function (e) { if (e.target && e.target.id === "cfgModal") closeCfg(); });
+    $("cfgSwitchToggle").addEventListener("click", function () {
+      var box = $("cfgSwitchBox");
+      box.hidden = !box.hidden;
+      if (!box.hidden) setTimeout(function () { try { $("cfgSwitchInput").focus(); } catch (e) {} }, 60);
+    });
+    $("cfgSwitchGo").addEventListener("click", function () { switchStore($("cfgSwitchInput").value); });
+    $("cfgSwitchInput").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); switchStore($("cfgSwitchInput").value); } });
+    $("testCredit").addEventListener("click", function () { unlockAudio(); playSound("credit"); });
+    $("testPayment").addEventListener("click", function () { unlockAudio(); playSound("payment"); });
+
+    var phoneInput = $("phoneInput");
+    phoneInput.addEventListener("input", function () {
+      var d = digitsOnly(phoneInput.value).slice(0, 11);
+      state.phone = d;
+      phoneInput.value = formatPhone(d);
+      state.customer = null;
+      state.isNew = false;
+      state.matches = [];
+      clearResult();
+      $("lookupCard").classList.remove("collapsed");
+      renderEntry();
+      scheduleLookup();
+    });
+    phoneInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); lookupNow(); }
+    });
+    phoneInput.addEventListener("focus", function () {
+      var v = phoneInput.value;
+      setTimeout(function () { try { phoneInput.setSelectionRange(v.length, v.length); } catch (e) {} }, 0);
+    });
+    $("keypad").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-digit")) {
+        if (state.phone.length >= 11) return;
+        setPhone(state.phone + b.getAttribute("data-digit"));
+        scheduleLookup();
+      } else if (b.id === "backspaceBtn") {
+        setPhone(state.phone.slice(0, -1));
+        scheduleLookup();
+      } else if (b.id === "searchBtn") {
+        lookupNow();
+      }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      setPhone("");
+      try { phoneInput.focus(); } catch (e) {}
+    });
+    $("editPhoneBtn").addEventListener("click", function () {
+      $("lookupCard").classList.remove("collapsed");
+      try { phoneInput.focus(); phoneInput.setSelectionRange(phoneInput.value.length, phoneInput.value.length); } catch (e) {}
+      setTimeout(function () { $("lookupCard").scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
+    });
+    $("matchList").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-mid]");
+      if (!b) return;
+      var id = parseInt(b.getAttribute("data-mid"), 10);
+      var m = state.matches.filter(function (x) { return x.id === id; })[0];
+      if (!m) return;
+      state.customer = m;
+      state.isNew = false;
+      state.matches = [];
+      state.phone = m.phone;
+      $("phoneInput").value = m.phone_fmt;
+      $("lookupCard").classList.add("collapsed");
+      renderEntry();
+      setTimeout(function () { $("personCard").scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    });
+    $("nameInput").addEventListener("input", function () {
+      if (!state.customer) $("formErr").classList.remove("show");
+    });
+    $("modeSeg").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-mode]");
+      if (!b || b.disabled) return;
+      state.mode = b.getAttribute("data-mode");
+      state.full = false;
+      renderForm();
+    });
+    $("amountInput").addEventListener("input", function (e) {
+      var d = digitsOnly(e.target.value).slice(0, 9);
+      state.amount = d ? parseInt(d, 10) : 0;
+      state.full = false;
+      e.target.value = state.amount ? fmt(state.amount) : "";
+      renderForm();
+    });
+    $("amountChips").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var v = parseInt(b.getAttribute("data-add"), 10) || 0;
+      state.amount = v ? (amountValue() + v) : 0;
+      state.full = false;
+      $("amountInput").value = state.amount ? fmt(state.amount) : "";
+      renderForm();
+    });
+    $("fullPayBtn").addEventListener("click", function () {
+      var c = state.customer;
+      var bal = c ? Number(c.balance) || 0 : 0;
+      if (bal <= 0) return;
+      state.full = true;
+      state.amount = bal;
+      $("amountInput").value = fmt(bal);
+      renderForm();
+    });
+    $("memoInput").addEventListener("input", function (e) { state.memo = e.target.value; });
+    $("submitBtn").addEventListener("click", submit);
+    $("lockBtn").addEventListener("click", function () { lockNow("PIN을 다시 입력해 주세요."); });
+    $("undoBtn").addEventListener("click", function () {
+      if (!state.result || !state.result.id) return;
+      if (!state.pendingUndo) {
+        state.pendingUndo = true;
+        $("undoConfirm").innerHTML = '<div class="confirm-row"><b>방금 내역을 취소할까요?</b>' +
+          '<button type="button" class="no" id="undoNo">그만</button>' +
+          '<button type="button" class="yes" id="undoYes">취소 확정</button></div>';
+        $("undoNo").onclick = function () { state.pendingUndo = false; $("undoConfirm").innerHTML = ""; };
+        $("undoYes").onclick = function () { doCancel(state.result.id, false); };
+      }
+    });
+    $("newBtn").addEventListener("click", function () {
+      clearResult();
+      setPhone("");
+      state.mode = "credit";
+      state.amount = 0;
+      state.memo = "";
+      $("amountInput").value = "";
+      $("memoInput").value = "";
+      $("nameInput").value = "";
+      $("lookupCard").classList.remove("collapsed");
+      renderEntry();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(function () { try { phoneInput.focus(); } catch (e) {} }, 220);
+    });
+    $("refreshBtn").addEventListener("click", function () {
+      refreshData().then(function () { refreshHistory(); toast("새로고침 완료"); });
+    });
+    $("tabbar").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-tab]");
+      if (!b) return;
+      goTab(b.getAttribute("data-tab"));
+    });
+    $("custSearch").addEventListener("input", function (e) { state.custQuery = e.target.value; renderCustomers(); });
+    $("sortSeg").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-sort]");
+      if (!b) return;
+      state.custSort = b.getAttribute("data-sort");
+      Array.prototype.forEach.call($("sortSeg").querySelectorAll("button"), function (x) {
+        x.classList.toggle("on", x === b);
+      });
+      renderCustomers();
+    });
+    $("onlyDue").addEventListener("change", function (e) { state.onlyDue = e.target.checked; renderCustomers(); });
+    $("custList").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-cid]");
+      if (!b) return;
+      openCustomer(parseInt(b.getAttribute("data-cid"), 10));
+    });
+    $("histFilter").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-f]");
+      if (!b) return;
+      state.histFilter = b.getAttribute("data-f");
+      Array.prototype.forEach.call($("histFilter").querySelectorAll("button"), function (x) {
+        x.classList.toggle("on", x === b);
+      });
+      renderHistory();
+    });
+    $("histList").addEventListener("click", function (e) {
+      var ask = e.target.closest("button[data-cancel]");
+      if (ask) {
+        state.pendingCancel = parseInt(ask.getAttribute("data-cancel"), 10);
+        renderHistory();
+        return;
+      }
+      if (e.target.closest("button[data-cancel-no]")) {
+        state.pendingCancel = null;
+        renderHistory();
+        return;
+      }
+      var yes = e.target.closest("button[data-cancel-yes]");
+      if (yes) {
+        doCancel(parseInt(yes.getAttribute("data-cancel-yes"), 10), true);
+        toast("내역을 취소했어요");
+      }
+    });
+    $("csvCustomers").addEventListener("click", function () { downloadCsv("customers"); });
+    $("csvTx").addEventListener("click", function () { downloadCsv("transactions"); });
+    $("sheetClose").addEventListener("click", closeSheet);
+    $("sheetBg").addEventListener("click", closeSheet);
+    $("sheetBody").addEventListener("click", function (e) {
+      var mode = e.target.closest("button[data-sheet-mode]");
+      if (mode) {
+        var phone = $("sheetBody").getAttribute("data-phone") || "";
+        var m = mode.getAttribute("data-sheet-mode");
+        closeSheet();
+        goTab("entry");
+        setPhone(phone);
+        state.mode = m;
+        lookupNow().then(function () {
+          if (m === "payment" && state.customer && (state.customer.balance > 0)) {
+            state.full = true;
+            state.amount = state.customer.balance;
+          }
+          renderForm();
+          scrollToEntry();
+        });
+        return;
+      }
+      if (e.target.closest("[data-sheet-share]")) {
+        shareMessage($("sheetBody").getAttribute("data-claim") || "");
+        return;
+      }
+      if (e.target.closest("[data-sheet-copy]")) {
+        copyMessage($("sheetBody").getAttribute("data-claim") || "");
+      }
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && started && !document.body.classList.contains("locked")) {
+        refreshData();
+        if (state.tab === "history") refreshHistory();
+      }
+    });
+  }
+
+  /* ---------------- PIN 잠금 ---------------- */
+  function renderPin() {
+    var box = $("pinDots");
+    var total = Math.max(4, pinBuf.length);
+    var dots = box.querySelectorAll("i");
+    if (dots.length !== total) {
+      box.innerHTML = "";
+      for (var k = 0; k < total; k++) box.appendChild(document.createElement("i"));
+      dots = box.querySelectorAll("i");
+    }
+    for (var i = 0; i < dots.length; i++) dots[i].className = i < pinBuf.length ? "on" : "";
+  }
+  function showGate(msg) {
+    document.body.classList.add("locked");
+    $("pinMsg").textContent = msg || "";
+    renderPin();
+  }
+  function lockNow(msg) {
+    try { localStorage.removeItem(PIN_KEY); } catch (e) {}
+    pinBuf = "";
+    showGate(msg || "");
+  }
+  function tryPin() {
+    if (pinBuf.length < 4) { $("pinMsg").textContent = "PIN 4자리 이상을 입력해 주세요."; return; }
+    var pin = pinBuf;
+    $("pinMsg").textContent = "확인 중…";
+    fetch(API + "pin", { headers: { "X-Admin-Pin": pin, "X-Store": STORE_ID } }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (r.ok) {
+          try {
+            localStorage.setItem(PIN_KEY, pin);
+            localStorage.setItem(PINLEN_KEY, String(pin.length));
+          } catch (e) {}
+          pinAutoLen = pin.length;
+          pinBuf = "";
+          renderPin();
+          $("pinMsg").textContent = "";
+          document.body.classList.remove("locked");
+          if (d && d.store) applyStore(d.store);
+          unlockAudio();
+          startApp();
+          return;
+        }
+        if (d && (d.code === "store_not_found" || d.code === "store_inactive")) { storeBlock(d.error); return; }
+        pinBuf = "";
+        pinAutoLen = 0;
+        renderPin();
+        $("pinMsg").textContent = "PIN이 맞지 않습니다. 다시 입력하고 [확인]을 눌러 주세요.";
+        var box = $("pinDots");
+        box.classList.remove("shake");
+        void box.offsetWidth;
+        box.classList.add("shake");
+      });
+    }).catch(function () {
+      $("pinMsg").textContent = "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    });
+  }
+  function pinAutoSubmit() {
+    if (pinAutoLen === 4 && pinBuf.length === 4) setTimeout(tryPin, 90);
+  }
+  function bindAuth() {
+    $("pinPad").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-pin")) {
+        if (pinBuf.length >= 12) return;
+        pinBuf += b.getAttribute("data-pin");
+        renderPin();
+        $("pinMsg").textContent = "";
+        pinAutoSubmit();
+      } else if (b.id === "pinBack") {
+        pinBuf = pinBuf.slice(0, -1);
+        renderPin();
+        $("pinMsg").textContent = "";
+      } else if (b.id === "pinGo") {
+        tryPin();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!document.body.classList.contains("locked")) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (/^[0-9]$/.test(e.key)) {
+        if (pinBuf.length < 12) { pinBuf += e.key; renderPin(); $("pinMsg").textContent = ""; pinAutoSubmit(); }
+      } else if (e.key === "Backspace") {
+        pinBuf = pinBuf.slice(0, -1); renderPin();
+      } else if (e.key === "Enter") {
+        tryPin();
+      }
+    });
+    $("switchToggle").addEventListener("click", openSwitch);
+    $("switchGo").addEventListener("click", goSwitch);
+    $("switchInput").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); goSwitch(); } });
+  }
+
+  function startApp() {
+    if (started) return;
+    started = true;
+    refreshData();
+    refreshHistory();
+    renderEntry();
+    if (window.matchMedia("(min-width: 880px)").matches) { try { $("phoneInput").focus(); } catch (e) {} }
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    bind();
+    bindAuth();
+    renderStore();
+    renderSoundBtn();
+    renderInstall();
+    var savedTab = null;
+    try { savedTab = sessionStorage.getItem(TAB_KEY); } catch (e) {}
+    var tab = savedTab === "customers" || savedTab === "history" ? savedTab : "entry";
+    goTab(tab, true);
+
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+
+    verifyStore().then(function (ok) {
+      if (!ok) return;
+      bootAuth();
+    });
+  }
+
+  function bootAuth() {
+    var pin = apiPin();
+    if (!pin) { showGate(""); return; }
+    fetch(API + "pin", { headers: { "X-Admin-Pin": pin, "X-Store": STORE_ID } }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (r.ok) {
+          document.body.classList.remove("locked");
+          if (d && d.store) applyStore(d.store);
+          startApp();
+          return;
+        }
+        if (d && (d.code === "store_not_found" || d.code === "store_inactive")) { storeBlock(d.error); return; }
+        lockNow("PIN을 다시 입력해 주세요.");
+      });
+    }).catch(function () {
+      document.body.classList.remove("locked");
+      startApp();
+    });
+  }
+
+  function verifyStore() {
+    return fetch(API + "store?store=" + encodeURIComponent(STORE_ID)).then(function (r) {
+      return r.json().catch(function () { return {}; });
+    }).then(function (d) {
+      if (d && d.ok) {
+        if (d.store) applyStore(d.store);
+        if (!d.active) { storeBlock("이 매장은 사용이 정지되었습니다. 본사에 문의해 주세요."); return false; }
+        return true;
+      }
+      if (d && d.code === "store_not_found") { storeBlock(d.error); return false; }
+      return true;
+    }).catch(function () { return true; });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

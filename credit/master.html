@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>돈 프리미어 외상장부 총괄 관리자</title>
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="theme-color" content="#3b1319" />
+<meta name="description" content="돈 프리미어 외상장부 다중 매장 총괄 관리자" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<style>
+  :root {
+    --paper: #fbf3ee;
+    --surface: #ffffff;
+    --surface-2: #fdf7f3;
+    --surface-3: #f7eae4;
+    --ink: #2c1a19;
+    --ink-2: #4f3532;
+    --muted: #91746c;
+    --line: #eddbd4;
+    --line-strong: #ddc3b9;
+    --gold: #9c3549;
+    --gold-deep: #7b2436;
+    --gold-soft: #f7e3e6;
+    --brown: #3a1a21;
+    --use: #2f7a56;
+    --use-soft: #e3f0e8;
+    --ok: #2f7a56;
+    --danger: #b23b3b;
+    --mono: "JetBrains Mono", "Pretendard", ui-monospace, monospace;
+    --display: "Hahmlet", "Pretendard", serif;
+    --body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    --shadow-1: 0 1px 2px rgba(58,37,18,.06), 0 8px 24px -18px rgba(58,37,18,.45);
+    --shadow-2: 0 18px 40px -28px rgba(40,24,10,.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #150f10; --surface: #211819; --surface-2: #271d1e; --surface-3: #2e2223;
+      --ink: #f7e9e4; --ink-2: #e3cfc8; --muted: #a78f87; --line: #3a2a2b; --line-strong: #4c3738;
+      --gold: #e08a9a; --gold-deep: #f0a7b4; --gold-soft: rgba(224,138,154,.15);
+      --brown: #2d1419; --use: #6cc39b; --use-soft: rgba(108,195,155,.14); --ok: #6cc39b;
+      --danger: #ef8080;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(1000px 460px at 50% -200px, var(--surface-3), transparent 70%), var(--paper);
+    color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  input, button, select { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)); }
+
+  /* ---------- header ---------- */
+  .top { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; }
+  .logo {
+    width: 44px; height: 44px; border-radius: 15px; display: grid; place-items: center;
+    font-family: var(--display); font-size: 20px; font-weight: 700; color: #ffe9bd;
+    background: linear-gradient(150deg, #4a2f1b, #2a1a0f 60%, #5a3a20);
+    box-shadow: inset 0 0 0 1px rgba(228,183,106,.35), var(--shadow-1); flex: none;
+  }
+  .brand-name { font-family: var(--display); font-size: 17px; font-weight: 600; }
+  .brand-sub { font-size: 11.5px; color: var(--muted); letter-spacing: .04em; }
+  .top-right { margin-left: auto; display: flex; gap: 8px; }
+  .ghost-btn {
+    height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-strong);
+    color: var(--ink-2); font-size: 13px; background: var(--surface); box-shadow: var(--shadow-1);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .ghost-btn:active { transform: translateY(1px); }
+
+  /* ---------- summary ---------- */
+  .hero {
+    position: relative; overflow: hidden; border-radius: 24px; padding: 18px 20px 16px; color: #f9e3da;
+    background: radial-gradient(120% 90% at 100% 0%, rgba(238,176,160,.2), transparent 55%),
+                linear-gradient(155deg, #54182a 0%, #2c0c15 52%, #612435 100%);
+    box-shadow: inset 0 0 0 1px rgba(238,176,160,.26), inset 0 1px 0 rgba(255,226,214,.16), var(--shadow-2);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .hero-brand { font-family: var(--mono); font-size: 10.5px; letter-spacing: .3em; color: rgba(249,222,210,.7); }
+  .hero-date { font-size: 11px; color: rgba(249,222,210,.5); }
+  .hero-main { display: flex; align-items: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .hero-label { font-size: 12px; color: rgba(249,216,200,.74); width: 100%; }
+  .hero-amount {
+    display: flex; align-items: flex-end; gap: 5px; font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(30px, 8vw, 40px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05;
+    background: linear-gradient(100deg, #ffd3c1 10%, #f2b39c 45%, #fff0e6 92%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-amount em { font-size: 16px; font-weight: 500; -webkit-text-fill-color: rgba(255,214,197,.82); padding-bottom: 4px; }
+  .hero-rule { margin: 14px 0 12px; height: 1px; background: repeating-linear-gradient(90deg, rgba(245,200,184,.34) 0 6px, transparent 6px 12px); }
+  .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 12px; }
+  @media (min-width: 640px) { .hero-stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat span { display: block; font-size: 11px; color: rgba(249,218,203,.6); }
+  .stat b { display: block; margin-top: 2px; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 600; color: #ffe6d9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat b.use { color: #a7e3c4; }
+
+  /* ---------- section ---------- */
+  .sec-head { display: flex; align-items: center; gap: 10px; margin: 22px 2px 10px; }
+  .sec-head h2 { margin: 0; font-family: var(--display); font-size: 16px; }
+  .sec-head .count { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+  .sec-head .ghost-btn { margin-left: auto; }
+
+  /* ---------- store cards ---------- */
+  .stores { display: grid; gap: 12px; }
+  @media (min-width: 720px) { .stores { grid-template-columns: 1fr 1fr; } }
+  .store {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 16px; box-shadow: var(--shadow-1);
+  }
+  .store.off { opacity: .72; }
+  .sc-top { display: flex; align-items: flex-start; gap: 10px; }
+  .sc-name { font-family: var(--display); font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .tag { font-family: var(--body); font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--surface-3); color: var(--muted); }
+  .tag.on { background: rgba(47,122,86,.12); color: var(--ok); }
+  .tag.off { background: rgba(178,59,59,.12); color: var(--danger); }
+  .sc-id { margin-top: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); word-break: break-all; }
+  .sc-bal { margin-left: auto; text-align: right; flex: none; }
+  .sc-bal span { display: block; font-size: 10.5px; color: var(--muted); }
+  .sc-bal b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 700; }
+  .sc-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px;
+    padding-top: 11px; border-top: 1px dashed var(--line);
+  }
+  .sc-stats span { display: block; font-size: 10.5px; color: var(--muted); }
+  .sc-stats b { display: block; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; }
+  .sc-stats b.c { color: var(--gold-deep); }
+  .sc-stats b.u { color: var(--use); }
+  .sc-acts { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 7px; margin-top: 13px; }
+  .sc-acts a, .sc-acts button {
+    height: 40px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-2);
+    font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  }
+  .sc-acts a { background: linear-gradient(170deg, #a84157, #852f42 60%, #6d2131); color: #fff2ee; border-color: transparent; }
+  .sc-acts button.danger { color: var(--danger); }
+  .sc-share { display: grid; grid-template-columns: 1.25fr 1fr .8fr; gap: 7px; margin-top: 7px; }
+  .sc-share button {
+    height: 36px; border-radius: 11px; border: 1px dashed var(--line-strong); background: transparent;
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px;
+  }
+  .sc-share button:active { background: var(--surface-3); transform: translateY(1px); }
+
+  /* ---------- QR ---------- */
+  .qr-frame {
+    display: grid; place-items: center; margin: 2px auto 12px; padding: 12px;
+    width: fit-content; background: #fff; border: 1px solid var(--line-strong); border-radius: 18px;
+  }
+  .qr-frame canvas { display: block; width: 220px; height: 220px; }
+  .qr-name { font-family: var(--display); font-size: 15px; font-weight: 600; }
+  .qr-url { margin-top: 3px; font-family: var(--mono); font-size: 11px; color: var(--muted); word-break: break-all; line-height: 1.5; }
+  .qr-pin { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+  .qr-pin b { font-family: var(--mono); font-size: 16px; letter-spacing: .1em; color: var(--gold-deep); }
+  @media (max-width: 380px) { .qr-frame canvas { width: 190px; height: 190px; } }
+
+  /* ---------- add form ---------- */
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; box-shadow: var(--shadow-1); }
+  .fld { margin-bottom: 11px; }
+  .fld label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .fld input, .fld select {
+    width: 100%; padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line-strong);
+    background: var(--surface-2); font-size: 15px; outline: 0;
+  }
+  .fld input:focus, .fld select:focus { border-color: var(--gold); }
+  .fld .hint { margin-top: 4px; font-size: 11px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+  .btn-primary {
+    width: 100%; height: 48px; border-radius: 14px; font-size: 15px; font-weight: 700;
+    background: linear-gradient(170deg, #a84157, #852f42 60%, #6d2131); color: #fff2ee;
+  }
+  .btn-primary:disabled { opacity: .55; }
+
+  /* ---------- modal ---------- */
+  .modal { position: fixed; inset: 0; z-index: 96; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(24,15,8,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .modal.show { display: flex; }
+  .modal-box {
+    width: min(480px, 100%); background: var(--surface); border-radius: 22px; padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 24px 60px -24px rgba(0,0,0,.6); max-height: 92vh; overflow: auto;
+  }
+  .modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .modal-head h2 { margin: 0; font-family: var(--display); font-size: 17px; }
+  .modal-head .x { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface-2); font-size: 15px; }
+  .modal-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .modal-acts button { height: 46px; border-radius: 14px; font-size: 14.5px; font-weight: 700; border: 1px solid var(--line-strong); background: var(--surface-2); }
+  .modal-acts .primary { background: linear-gradient(170deg, #a84157, #852f42 60%, #6d2131); color: #fff2ee; border-color: transparent; }
+  .modal-acts .danger { background: var(--danger); color: #fff; border-color: transparent; }
+  .modal-note { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ---------- login ---------- */
+  .gate {
+    position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 24px 20px;
+    background: radial-gradient(120% 80% at 50% 0%, rgba(228,183,106,.18), transparent 60%),
+                linear-gradient(160deg, #45141f 0%, #240a10 60%, #53182a 100%);
+    color: #f7e7cb;
+  }
+  body.locked .gate { display: grid; }
+  body.locked .wrap { display: none; }
+  .gate-box { width: min(340px, 100%); text-align: center; }
+  .gate-logo {
+    width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 20px; display: grid; place-items: center;
+    font-family: var(--display); font-size: 28px; font-weight: 700; color: #ffe9bd;
+    background: linear-gradient(150deg, #55371f, #2a1a0f 60%, #66421f);
+    box-shadow: inset 0 0 0 1px rgba(228,183,106,.38), 0 14px 30px -18px #000;
+  }
+  .gate-title { font-family: var(--display); font-size: 20px; color: #ffe6dc; }
+  .gate-sub { margin: 8px 0 18px; font-size: 13px; line-height: 1.6; color: rgba(249,227,218,.62); }
+  .gate input {
+    width: 100%; padding: 15px 16px; border-radius: 15px; text-align: center;
+    border: 1px solid rgba(245,200,184,.35); background: rgba(255,255,255,.07);
+    color: #ffe2d8; font-family: var(--mono); font-size: 20px; letter-spacing: .28em; outline: 0;
+  }
+  .gate input::placeholder { letter-spacing: .1em; font-size: 14px; color: rgba(249,227,218,.35); }
+  .gate button {
+    width: 100%; height: 50px; margin-top: 10px; border-radius: 15px; font-size: 15px; font-weight: 700;
+    background: linear-gradient(170deg, #a84157, #852f42 60%, #6d2131); color: #fff2ee;
+  }
+  .gate-msg { min-height: 18px; margin: 10px 0 0; font-size: 12px; color: #f0b9a0; }
+  .gate-foot { margin-top: 16px; font-size: 11.5px; color: rgba(249,227,218,.42); line-height: 1.6; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+    max-width: min(520px, 90vw); padding: 12px 18px; border-radius: 999px;
+    background: rgba(40,26,14,.94); color: #ffe2d8; font-size: 13px; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 120;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .empty { padding: 26px 10px; text-align: center; color: var(--muted); font-size: 13.5px; }
+</style>
+</head>
+<body class="locked">
+
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <div class="gate-logo">總</div>
+    <h1 class="gate-title">총괄 관리자</h1>
+    <p class="gate-sub">돈 프리미어 외상장부 · 다중 매장 관리<br>총괄 관리자 코드를 입력해 주세요.</p>
+    <input id="codeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="관리자 코드" aria-label="총괄 관리자 코드" />
+    <button id="codeGo" type="button">들어가기</button>
+    <p class="gate-msg" id="codeMsg"></p>
+    <p class="gate-foot">이 화면은 매장 전체 현황과 매장 추가·수정·삭제를 관리합니다.<br>코드는 사장님만 보관해 주세요.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo">總</div>
+    <div>
+      <div class="brand-name">총괄 관리자</div>
+      <div class="brand-sub" id="subTitle">전체 매장 현황</div>
+    </div>
+    <div class="top-right">
+      <button class="ghost-btn" id="refreshBtn" type="button">새로고침</button>
+      <button class="ghost-btn" id="lockBtn" type="button" aria-label="잠금">🔒</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="전체 현황">
+    <div class="hero-top">
+      <span class="hero-brand">TOTAL OVERVIEW</span>
+      <span class="hero-date" id="todayLabel"></span>
+    </div>
+    <div class="hero-main">
+      <div class="hero-label">전체 매장 받을 외상(미수금)</div>
+      <div class="hero-amount"><span id="totBalance">0</span><em>원</em></div>
+    </div>
+    <div class="hero-rule"></div>
+    <div class="hero-stats">
+      <div class="stat"><span>활성 매장</span><b id="totStores">0곳</b></div>
+      <div class="stat"><span>전체 고객</span><b id="totCustomers">0명</b></div>
+      <div class="stat"><span>오늘 외상</span><b id="totCharge">0원</b></div>
+      <div class="stat"><span>오늘 입금</span><b id="totUse" class="use">0원</b></div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>매장 목록</h2>
+    <span class="count" id="storeCount"></span>
+    <button class="ghost-btn" id="addToggle" type="button">＋ 새 매장</button>
+  </div>
+
+  <div id="stores" class="stores"></div>
+
+  <p style="margin:10px 4px 0;font-size:11.5px;color:var(--muted);line-height:1.7">
+    · [🔗 주소 복사] 매장 전용 주소를 복사합니다. [📲 공유] 카톡·문자로 주소와 PIN을 함께 보냅니다. [🔳 QR] 매장 폰 카메라로 찍어 바로 접속하는 QR입니다.
+  </p>
+
+  <section class="card" id="addCard" hidden style="margin-top:14px">
+    <div class="sec-head" style="margin-top:0">
+      <h2>새 매장 추가</h2>
+      <button class="ghost-btn" id="addClose" type="button" style="height:32px;padding:0 11px;font-size:12px">닫기</button>
+    </div>
+    <div class="fld">
+      <label for="newId">매장 ID (영문·숫자·하이픈, 주소에 쓰입니다)</label>
+      <input id="newId" type="text" maxlength="24" autocomplete="off" placeholder="예: gangnam2" />
+      <div class="hint">매장 앱 주소: index.html?store=<b>매장ID</b></div>
+    </div>
+    <div class="grid2">
+      <div class="fld">
+        <label for="newName">매장명</label>
+        <input id="newName" type="text" maxlength="40" autocomplete="off" placeholder="예: 돈 프리미어 강남점" />
+      </div>
+      <div class="fld">
+        <label for="newPhone">매장 전화번호</label>
+        <input id="newPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="예: 02-3411-6231" />
+      </div>
+    </div>
+    <div class="fld">
+      <label for="newPin">매장 PIN (숫자 4~12자리)</label>
+      <input id="newPin" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="예: 6231" />
+    </div>
+    <button class="btn-primary" id="addSave" type="button">매장 만들기</button>
+    <div class="modal-note">만든 뒤에는 카드의 [🔗 주소 복사]·[📲 공유]·[🔳 QR]로 그 매장 직원에게 접속 주소와 PIN을 보내면 됩니다.</div>
+  </section>
+
+  <p style="margin:18px 4px 0;font-size:11.5px;color:var(--muted);line-height:1.7">
+    · 매장마다 고객·거래 장부가 완전히 분리됩니다.<br>
+    · 매장을 정지하면 그 매장 앱은 PIN 입력이 막히고, 총괄 관리자는 계속 열 수 있습니다.<br>
+    · 삭제하면 그 매장의 고객·거래 기록이 모두 지워지며 되돌릴 수 없습니다.
+  </p>
+</div>
+
+<!-- 매장 수정 -->
+<div class="modal" id="editModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>매장 수정</h2>
+      <button class="x" id="editClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="fld">
+      <label for="edName">매장명</label>
+      <input id="edName" type="text" maxlength="40" />
+    </div>
+    <div class="grid2">
+      <div class="fld">
+        <label for="edPhone">매장 전화번호</label>
+        <input id="edPhone" type="tel" inputmode="tel" maxlength="20" />
+      </div>
+      <div class="fld">
+        <label for="edPin">매장 PIN (숫자 4~12자리)</label>
+        <input id="edPin" type="text" inputmode="numeric" maxlength="12" />
+      </div>
+    </div>
+    <div class="fld">
+      <label for="edActive">상태</label>
+      <select id="edActive">
+        <option value="1">활성 (사용 중)</option>
+        <option value="0">정지 (앱 잠금)</option>
+      </select>
+    </div>
+    <div class="modal-acts">
+      <button class="primary" id="edSave" type="button">저장</button>
+      <button id="edCancel" type="button">닫기</button>
+    </div>
+    <div class="modal-note" id="edMeta"></div>
+  </div>
+</div>
+
+<!-- 매장 QR -->
+<div class="modal" id="qrModal" aria-hidden="true">
+  <div class="modal-box" style="text-align:center">
+    <div class="modal-head">
+      <h2 id="qrTitle">매장 QR</h2>
+      <button class="x" id="qrClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="qr-frame"><canvas id="qrCanvas" width="220" height="220" role="img" aria-label="매장 접속 QR 코드"></canvas></div>
+    <div class="qr-name" id="qrName"></div>
+    <div class="qr-url" id="qrUrl"></div>
+    <div class="qr-pin">매장 PIN <b id="qrPin">-</b></div>
+    <div class="modal-acts" style="margin-top:14px">
+      <button class="primary" id="qrSend" type="button">📲 공유·보내기</button>
+      <button id="qrCopyMsg" type="button">안내문 복사</button>
+    </div>
+    <div class="modal-note" style="text-align:left">
+      매장 폰 카메라로 이 QR을 찍으면 그 매장 전용 화면이 바로 열립니다.<br>
+      열린 화면에서 <b>[📲 홈화면에 앱(아이콘) 설치하기]</b>를 누르면 바탕화면 아이콘으로 설치됩니다.<br>
+      (아이폰은 공유 버튼 → 홈 화면에 추가) 아이콘을 눌러도 이 매장 장부로 바로 열립니다.
+    </div>
+  </div>
+</div>
+
+<!-- 매장 삭제 확인 -->
+<div class="modal" id="delModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>매장 삭제</h2>
+      <button class="x" id="delClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p style="font-size:14px;line-height:1.7;margin:0 0 14px" id="delText"></p>
+    <div class="modal-acts">
+      <button id="delCancel" type="button">취소</button>
+      <button class="danger" id="delYes" type="button">삭제</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/qrcode.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var API = "https://donpremier-credit.shootjh.workers.dev/api/";
+  var CODE_KEY = "dpc-master";
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = { code: "", data: null, editId: "", delId: "", qrId: "" };
+
+  /* 매장 앱 주소: 이 페이지가 있는 폴더 기준 (?store=매장ID) */
+  function basePath() {
+    return location.origin + location.pathname.replace(/[^/]*$/, "");
+  }
+  function storeUrl(id) {
+    return basePath() + "?store=" + encodeURIComponent(id);
+  }
+  function shareMessage(s) {
+    return "[" + (s.store_name || "돈 프리미어") + " 외상장부]\n" +
+      "접속 주소: " + storeUrl(s.store_id) + "\n" +
+      "매장 PIN: " + (s.pin || "-") + "\n\n" +
+      "위 주소를 열고 PIN을 누르면 바로 쓸 수 있습니다.\n" +
+      "[홈 화면에 추가]를 누르면 매장 폰에 아이콘으로 설치됩니다.";
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function shareOrCopy(s) {
+    var msg = shareMessage(s);
+    if (navigator.share) {
+      navigator.share({ title: (s.store_name || "돈 프리미어") + " 외상장부", text: msg }).then(function () {}, function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText(msg).then(function (ok) { toast(ok ? "공유를 쓸 수 없어 안내문을 복사했습니다" : "복사하지 못했습니다"); });
+      });
+      return;
+    }
+    copyText(msg).then(function (ok) { toast(ok ? "안내문(주소·PIN)을 복사했습니다" : "복사하지 못했습니다"); });
+  }
+  function drawQr(canvas, text) {
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var size = 220;
+    canvas.width = size; canvas.height = size;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size);
+    if (typeof qrcode !== "function") return;
+    var q = qrcode(0, "M");
+    q.addData(text);
+    q.make();
+    var n = q.getModuleCount(), quiet = 2, total = n + quiet * 2;
+    var cell = size / total;
+    ctx.fillStyle = "#111";
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (q.isDark(r, c)) ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+  }
+
+  function fmt(n) {
+    var v = Number(n);
+    if (!isFinite(v)) v = 0;
+    return v.toLocaleString("ko-KR");
+  }
+  function won(n) { return fmt(n) + "원"; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+  function headers(extra) {
+    var h = extra || {};
+    h["X-Master-Code"] = state.code;
+    return h;
+  }
+  function fetchJSON(url, opts) {
+    opts = opts || {};
+    opts.headers = headers(opts.headers || {});
+    return fetch(API + url, opts).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: "서버 응답을 읽지 못했습니다." }; }).then(function (d) {
+        if (r.status === 401) { lock("관리자 코드를 다시 입력해 주세요."); return { ok: false, code: "master_required", error: "총괄 관리자 코드가 필요합니다." }; }
+        return d;
+      });
+    });
+  }
+  function postJSON(url, body) {
+    return fetchJSON(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    });
+  }
+
+  /* ---------------- login ---------------- */
+  function lock(msg) {
+    try { sessionStorage.removeItem(CODE_KEY); } catch (e) {}
+    state.code = "";
+    state.data = null;
+    document.body.classList.add("locked");
+    $("codeInput").value = "";
+    $("codeMsg").textContent = msg || "";
+    setTimeout(function () { try { $("codeInput").focus(); } catch (e) {} }, 60);
+  }
+  function tryCode() {
+    var code = ($("codeInput").value || "").trim();
+    if (!code) { $("codeMsg").textContent = "관리자 코드를 입력해 주세요."; return; }
+    $("codeMsg").textContent = "확인 중…";
+    state.code = code;
+    fetchJSON("master/overview").then(function (d) {
+      if (d && d.ok) {
+        try { sessionStorage.setItem(CODE_KEY, code); } catch (e) {}
+        $("codeMsg").textContent = "";
+        document.body.classList.remove("locked");
+        apply(d);
+        return;
+      }
+      state.code = "";
+      $("codeMsg").textContent = (d && d.code === "master_required") ? "관리자 코드가 맞지 않습니다." : ((d && d.error) || "확인하지 못했습니다.");
+    }).catch(function () {
+      state.code = "";
+      $("codeMsg").textContent = "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    });
+  }
+
+  /* ---------------- render ---------------- */
+  function apply(data) {
+    state.data = data;
+    var t = data.totals || {};
+    $("totStores").textContent = (t.active_stores || 0) + "곳";
+    $("totCustomers").textContent = (t.customers || 0) + "명";
+    $("totBalance").textContent = fmt(t.outstanding || 0);
+    $("totCharge").textContent = won(t.today_credit || 0);
+    $("totUse").textContent = won(t.today_payment || 0);
+    $("todayLabel").textContent = data.today || "";
+    $("subTitle").textContent = "전체 " + (t.stores || 0) + "개 매장 · 활성 " + (t.active_stores || 0) + "곳";
+    $("storeCount").textContent = (data.stores || []).length + "곳";
+    renderStores(data.stores || []);
+  }
+
+  function renderStores(stores) {
+    if (!stores.length) {
+      $("stores").innerHTML = '<div class="card empty">아직 등록된 매장이 없습니다. [＋ 새 매장]으로 추가해 주세요.</div>';
+      return;
+    }
+    $("stores").innerHTML = stores.map(function (s) {
+      var url = "index.html?store=" + encodeURIComponent(s.store_id);
+      return '<div class="store' + (s.active ? "" : " off") + '">' +
+        '<div class="sc-top">' +
+          '<div style="min-width:0">' +
+            '<div class="sc-name">' + esc(s.store_name) +
+              '<span class="tag ' + (s.active ? "on" : "off") + '">' + (s.active ? "활성" : "정지") + '</span>' +
+            '</div>' +
+            '<div class="sc-id">' + esc(s.store_id) + " · " + esc(s.phone || "전화번호 없음") + " · PIN " + esc(s.pin || "-") + '</div>' +
+          '</div>' +
+          '<div class="sc-bal"><span>미수금</span><b>' + fmt(s.outstanding) + '</b></div>' +
+        '</div>' +
+        '<div class="sc-stats">' +
+          '<div><span>고객</span><b>' + s.customers + '명</b></div>' +
+          '<div><span>미수금 고객</span><b>' + (s.with_balance || 0) + '명</b></div>' +
+          '<div><span>오늘 외상</span><b class="c">' + fmt(s.today_credit) + '</b></div>' +
+          '<div><span>오늘 입금</span><b class="u">' + fmt(s.today_payment) + '</b></div>' +
+        '</div>' +
+        '<div class="sc-acts">' +
+          '<a href="' + url + '" target="_blank" rel="noopener">매장 열기</a>' +
+          '<button type="button" data-edit="' + esc(s.store_id) + '">수정</button>' +
+          '<button type="button" class="danger" data-del="' + esc(s.store_id) + '">삭제</button>' +
+        '</div>' +
+        '<div class="sc-share">' +
+          '<button type="button" data-copy="' + esc(s.store_id) + '">🔗 주소 복사</button>' +
+          '<button type="button" data-share="' + esc(s.store_id) + '">📲 공유</button>' +
+          '<button type="button" data-qr="' + esc(s.store_id) + '">🔳 QR</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function findStore(id) {
+    return ((state.data && state.data.stores) || []).filter(function (s) { return s.store_id === id; })[0] || null;
+  }
+
+  function load() {
+    return fetchJSON("master/overview").then(function (d) {
+      if (d && d.ok) apply(d);
+      else toast((d && d.error) || "현황을 불러오지 못했습니다.");
+    }).catch(function () { toast("서버에 연결하지 못했습니다."); });
+  }
+
+  /* ---------------- 공유·QR ---------------- */
+  function copyAddress(id) {
+    var s = findStore(id);
+    if (!s) return;
+    copyText(storeUrl(s.store_id)).then(function (ok) {
+      toast(ok ? "매장 주소를 복사했습니다 · PIN " + (s.pin || "-") : "복사하지 못했습니다");
+    });
+  }
+  function openQr(id) {
+    var s = findStore(id);
+    if (!s) return;
+    var url = storeUrl(s.store_id);
+    state.qrId = id;
+    $("qrTitle").textContent = "🔳 " + (s.store_name || s.store_id) + " QR";
+    $("qrName").textContent = s.store_name || s.store_id;
+    $("qrUrl").textContent = url;
+    $("qrPin").textContent = s.pin || "-";
+    drawQr($("qrCanvas"), url);
+    $("qrModal").classList.add("show");
+    $("qrModal").setAttribute("aria-hidden", "false");
+  }
+  function closeQr() {
+    $("qrModal").classList.remove("show");
+    $("qrModal").setAttribute("aria-hidden", "true");
+    state.qrId = "";
+  }
+
+  /* ---------------- edit ---------------- */
+  function openEdit(id) {
+    var s = findStore(id);
+    if (!s) return;
+    state.editId = id;
+    $("edName").value = s.store_name || "";
+    $("edPhone").value = s.phone || "";
+    $("edPin").value = s.pin || "";
+    $("edActive").value = s.active ? "1" : "0";
+    $("edMeta").innerHTML = "매장 ID: <b>" + esc(s.store_id) + "</b> · 고객 " + s.customers + "명 · 미수금 " + fmt(s.outstanding) + "원<br>" +
+      '매장 앱 주소: <span style="word-break:break-all">' + esc(storeUrl(s.store_id)) + "</span>";
+    $("editModal").classList.add("show");
+    $("editModal").setAttribute("aria-hidden", "false");
+  }
+  function closeEdit() {
+    $("editModal").classList.remove("show");
+    $("editModal").setAttribute("aria-hidden", "true");
+    state.editId = "";
+  }
+  function saveEdit() {
+    var id = state.editId;
+    if (!id) return;
+    var name = ($("edName").value || "").trim();
+    var phone = ($("edPhone").value || "").trim();
+    var pin = ($("edPin").value || "").trim();
+    var active = $("edActive").value;
+    if (!name) { toast("매장명을 입력해 주세요."); return; }
+    if (!/^\d{4,12}$/.test(pin)) { toast("매장 PIN은 숫자 4~12자리입니다."); return; }
+    var btn = $("edSave");
+    btn.disabled = true;
+    postJSON("master/store/update", { store_id: id, store_name: name, phone: phone, pin: pin, active: Number(active) }).then(function (d) {
+      btn.disabled = false;
+      if (!d || !d.ok) { toast((d && d.error) || "수정하지 못했습니다."); return; }
+      closeEdit();
+      toast("매장 정보를 수정했습니다");
+      load();
+    }).catch(function () { btn.disabled = false; toast("서버에 연결하지 못했습니다."); });
+  }
+
+  /* ---------------- delete ---------------- */
+  function openDel(id) {
+    var s = findStore(id);
+    if (!s) return;
+    state.delId = id;
+    $("delText").innerHTML = "<b>" + esc(s.store_name) + "</b> (" + esc(s.store_id) + ") 매장을 삭제할까요?<br>" +
+      "고객 " + s.customers + "명, 거래 기록이 모두 지워지며 <b>되돌릴 수 없습니다.</b>";
+    $("delModal").classList.add("show");
+    $("delModal").setAttribute("aria-hidden", "false");
+  }
+  function closeDel() {
+    $("delModal").classList.remove("show");
+    $("delModal").setAttribute("aria-hidden", "true");
+    state.delId = "";
+  }
+  function doDelete() {
+    var id = state.delId;
+    if (!id) return;
+    $("delYes").disabled = true;
+    postJSON("master/store/delete", { store_id: id }).then(function (d) {
+      $("delYes").disabled = false;
+      if (!d || !d.ok) { toast((d && d.error) || "삭제하지 못했습니다."); return; }
+      closeDel();
+      toast("매장을 삭제했습니다");
+      load();
+    }).catch(function () { $("delYes").disabled = false; toast("서버에 연결하지 못했습니다."); });
+  }
+
+  /* ---------------- add ---------------- */
+  function openAdd() {
+    $("addCard").hidden = false;
+    $("newId").focus();
+  }
+  function closeAdd() {
+    $("addCard").hidden = true;
+  }
+  function addStore() {
+    var body = {
+      store_id: ($("newId").value || "").trim().toLowerCase(),
+      store_name: ($("newName").value || "").trim(),
+      phone: ($("newPhone").value || "").trim(),
+      pin: ($("newPin").value || "").trim()
+    };
+    if (!body.store_id) { toast("매장 ID를 입력해 주세요."); return; }
+    if (!body.store_name) { toast("매장명을 입력해 주세요."); return; }
+    if (!/^\d{4,12}$/.test(body.pin)) { toast("매장 PIN은 숫자 4~12자리입니다."); return; }
+    var btn = $("addSave");
+    btn.disabled = true;
+    btn.textContent = "만드는 중…";
+    postJSON("master/store", body).then(function (d) {
+      btn.disabled = false;
+      btn.textContent = "매장 만들기";
+      if (!d || !d.ok) { toast((d && d.error) || "매장을 만들지 못했습니다."); return; }
+      $("newId").value = "";
+      $("newName").value = "";
+      $("newPhone").value = "";
+      $("newPin").value = "";
+      closeAdd();
+      toast("매장을 추가했습니다");
+      load();
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = "매장 만들기";
+      toast("서버에 연결하지 못했습니다.");
+    });
+  }
+
+  /* ---------------- bind ---------------- */
+  function bind() {
+    $("codeGo").addEventListener("click", tryCode);
+    $("codeInput").addEventListener("keydown", function (e) { if (e.key === "Enter") tryCode(); });
+
+    $("lockBtn").addEventListener("click", function () { lock("잠갔습니다. 코드를 입력해 주세요."); });
+    $("refreshBtn").addEventListener("click", function () { load().then(function () { toast("새로고침 완료"); }); });
+
+    $("addToggle").addEventListener("click", function () {
+      if ($("addCard").hidden) openAdd(); else closeAdd();
+    });
+    $("addClose").addEventListener("click", closeAdd);
+    $("addSave").addEventListener("click", addStore);
+
+    $("stores").addEventListener("click", function (e) {
+      var ed = e.target.closest("[data-edit]");
+      if (ed) { openEdit(ed.getAttribute("data-edit")); return; }
+      var dl = e.target.closest("[data-del]");
+      if (dl) { openDel(dl.getAttribute("data-del")); return; }
+      var cp = e.target.closest("[data-copy]");
+      if (cp) { copyAddress(cp.getAttribute("data-copy")); return; }
+      var sh = e.target.closest("[data-share]");
+      if (sh) { var ss = findStore(sh.getAttribute("data-share")); if (ss) shareOrCopy(ss); return; }
+      var qr = e.target.closest("[data-qr]");
+      if (qr) { openQr(qr.getAttribute("data-qr")); return; }
+    });
+
+    $("qrClose").addEventListener("click", closeQr);
+    $("qrModal").addEventListener("click", function (e) { if (e.target && e.target.id === "qrModal") closeQr(); });
+    $("qrCopyMsg").addEventListener("click", function () {
+      var s = findStore(state.qrId);
+      if (!s) return;
+      copyText(shareMessage(s)).then(function (ok) { toast(ok ? "안내문(주소·PIN)을 복사했습니다" : "복사하지 못했습니다"); });
+    });
+    $("qrSend").addEventListener("click", function () {
+      var s = findStore(state.qrId);
+      if (s) shareOrCopy(s);
+    });
+
+    $("editClose").addEventListener("click", closeEdit);
+    $("edCancel").addEventListener("click", closeEdit);
+    $("edSave").addEventListener("click", saveEdit);
+    $("editModal").addEventListener("click", function (e) { if (e.target && e.target.id === "editModal") closeEdit(); });
+
+    $("delClose").addEventListener("click", closeDel);
+    $("delCancel").addEventListener("click", closeDel);
+    $("delYes").addEventListener("click", doDelete);
+    $("delModal").addEventListener("click", function (e) { if (e.target && e.target.id === "delModal") closeDel(); });
+  }
+
+  function init() {
+    bind();
+    var saved = "";
+    try { saved = sessionStorage.getItem(CODE_KEY) || ""; } catch (e) {}
+    if (!saved) { lock(""); return; }
+    state.code = saved;
+    fetchJSON("master/overview").then(function (d) {
+      if (d && d.ok) {
+        document.body.classList.remove("locked");
+        apply(d);
+      } else {
+        lock("관리자 코드를 다시 입력해 주세요.");
+      }
+    }).catch(function () {
+      lock("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
