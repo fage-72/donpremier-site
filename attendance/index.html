@@ -973,7 +973,7 @@
       var btn = $("gateGo");
       btn.disabled = true; btn.textContent = "확인 중…";
       adminPin = v;
-      api("/admin/load?month=" + encodeURIComponent(adminMonth || currentMonth()))
+      api("/admin/load?month=" + encodeURIComponent(adminMonth || currentMonth()), { admin: true })
         .then(function (res) {
           adminData = res; adminMonth = res.month;
           if (!dailyDate) dailyDate = res.today;
@@ -995,7 +995,7 @@
   }
 
   function enterAdmin() {
-    api("/admin/load?month=" + encodeURIComponent(adminMonth || currentMonth()))
+    api("/admin/load?month=" + encodeURIComponent(adminMonth || currentMonth()), { admin: true })
       .then(function (res) {
         adminData = res; adminMonth = res.month;
         if (!dailyDate) dailyDate = res.today;
@@ -1009,14 +1009,14 @@
   }
 
   function loadDay(date) {
-    return api("/admin/day?date=" + encodeURIComponent(date)).then(function (res) {
+    return api("/admin/day?date=" + encodeURIComponent(date), { admin: true }).then(function (res) {
       dailyDate = res.date;
       dailyShifts = res.shifts || [];
     });
   }
 
   function loadAdmin(month) {
-    return api("/admin/load?month=" + encodeURIComponent(month || "")).then(function (res) {
+    return api("/admin/load?month=" + encodeURIComponent(month || ""), { admin: true }).then(function (res) {
       adminData = res; adminMonth = res.month;
     });
   }
@@ -1134,8 +1134,8 @@
       var btn = $("efSave");
       btn.disabled = true; btn.textContent = "저장 중…";
       var p = edit
-        ? api("/admin/employee/update", { method: "POST", body: Object.assign({ id: emp.id }, body) })
-        : api("/admin/employee", { method: "POST", body: body });
+        ? api("/admin/employee/update", { method: "POST", admin: true, body: Object.assign({ id: emp.id }, body) })
+        : api("/admin/employee", { method: "POST", admin: true, body: body });
       p.then(function () {
         closeSheet(); toast(edit ? "직원 정보를 수정했어요" : "직원을 등록했어요");
         return reloadAfterChange();
@@ -1153,7 +1153,7 @@
         message: "직원 화면에서 사라지고 출퇴근을 기록할 수 없게 돼요. 이전 근무 기록과 급여 계산은 그대로 남고, 언제든 복직시킬 수 있어요.",
         confirmText: "퇴사 처리", danger: true,
         onConfirm: function () {
-          return api("/admin/employee/update", { method: "POST", body: { id: emp.id, active: 0 } })
+          return api("/admin/employee/update", { method: "POST", admin: true, body: { id: emp.id, active: 0 } })
             .then(function () { toast(emp.name + " 님을 퇴사 처리했어요"); return reloadAfterChange(); })
             .catch(function (err) { toast(err.message); });
         }
@@ -1164,7 +1164,7 @@
         message: "직원 화면에 다시 나타나 출퇴근을 기록할 수 있게 돼요.",
         confirmText: "복직",
         onConfirm: function () {
-          return api("/admin/employee/update", { method: "POST", body: { id: emp.id, active: 1 } })
+          return api("/admin/employee/update", { method: "POST", admin: true, body: { id: emp.id, active: 1 } })
             .then(function () { toast(emp.name + " 님을 복직시켰어요"); return reloadAfterChange(); })
             .catch(function (err) { toast(err.message); });
         }
@@ -1178,7 +1178,7 @@
       message: "근무 기록이 없는 직원만 삭제할 수 있어요. 삭제하면 되돌릴 수 없습니다.",
       confirmText: "삭제", danger: true,
       onConfirm: function () {
-        return api("/admin/employee/delete", { method: "POST", body: { id: emp.id } })
+        return api("/admin/employee/delete", { method: "POST", admin: true, body: { id: emp.id } })
           .then(function () { toast("직원을 삭제했어요"); return reloadAfterChange(); })
           .catch(function (err) { toast(err.message); });
       }
@@ -1290,8 +1290,8 @@
       var btn = $("sfSave");
       btn.disabled = true; btn.textContent = "저장 중…";
       var p = edit
-        ? api("/admin/shift/update", { method: "POST", body: Object.assign({ id: shift.id }, body) })
-        : api("/admin/shift", { method: "POST", body: body });
+        ? api("/admin/shift/update", { method: "POST", admin: true, body: Object.assign({ id: shift.id }, body) })
+        : api("/admin/shift", { method: "POST", admin: true, body: body });
       p.then(function () {
         closeSheet(); toast(edit ? "출퇴근 기록을 수정했어요" : "출퇴근 기록을 추가했어요");
         return reloadAfterChange();
@@ -1309,7 +1309,7 @@
       message: "삭제한 기록은 되돌릴 수 없어요. 급여 계산에서도 빠집니다.",
       confirmText: "삭제", danger: true,
       onConfirm: function () {
-        return api("/admin/shift/delete", { method: "POST", body: { id: id } })
+        return api("/admin/shift/delete", { method: "POST", admin: true, body: { id: id } })
           .then(function () { toast("기록을 삭제했어요"); return reloadAfterChange(); })
           .catch(function (err) { toast(err.message); });
       }
@@ -1466,7 +1466,7 @@
     $("setStoreSave").addEventListener("click", function () {
       var v = $("setStoreName").value.trim();
       if (!v) { toast("매장명을 입력해 주세요."); return; }
-      api("/admin/settings", { method: "POST", body: { store_name: v } })
+      api("/admin/settings", { method: "POST", admin: true, body: { store_name: v } })
         .then(function (res) {
           adminData.store_name = res.store_name;
           toast("매장명을 저장했어요");
@@ -1478,7 +1478,7 @@
       var v = $("setAdminPin").value.trim();
       if (!/^\d{4,12}$/.test(v)) { toast("관리자 PIN을 숫자 4~12자리로 입력해 주세요."); return; }
       var btn = $("setAdminPinSave"); btn.disabled = true;
-      api("/admin/settings", { method: "POST", body: { admin_pin: v } })
+      api("/admin/settings", { method: "POST", admin: true, body: { admin_pin: v } })
         .then(function () {
           adminPin = v; sessionStorage.setItem("dpa_admin_pin", v);
           $("setAdminPin").value = "";
@@ -1490,7 +1490,7 @@
     box.querySelectorAll('input[name="pinMode"]').forEach(function (r) {
       r.addEventListener("change", function () {
         var on = r.value === "1";
-        api("/admin/settings", { method: "POST", body: { pin_mode: on } })
+        api("/admin/settings", { method: "POST", admin: true, body: { pin_mode: on } })
           .then(function (res) {
             adminData.pin_mode = res.pin_mode;
             toast(on ? "직원별 4자리 PIN 모드를 켰어요" : "원터치 확인 모드로 바꿨어요");
