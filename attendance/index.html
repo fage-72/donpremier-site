@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>돈 프리미어 출퇴근</title>
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="description" content="돈 프리미어 매장 전용 직원 출퇴근·급여 장부" />
+<meta name="theme-color" content="#3b2314" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="돈프 출퇴근" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<style>
+  :root {
+    --paper: #fbf5e9;
+    --paper-2: #f3e8d4;
+    --surface: #ffffff;
+    --surface-2: #fdf8ee;
+    --surface-3: #f6ecda;
+    --ink: #2a1c12;
+    --ink-2: #4b3524;
+    --muted: #8b7358;
+    --line: #e9dcc4;
+    --line-strong: #dcc9a8;
+    --gold: #b98427;
+    --gold-deep: #8a5f14;
+    --gold-soft: #f6e6c4;
+    --brown: #3b2517;
+    --brown-2: #4a2e1a;
+    --ok: #2f7a56;
+    --ok-soft: #e2f0e8;
+    --warn: #b1522b;
+    --warn-soft: #f8e3d8;
+    --danger: #b3261e;
+    --danger-soft: #fff2f0;
+    --shadow-1: 0 1px 2px rgba(58, 37, 18, .06), 0 8px 24px -18px rgba(58, 37, 18, .45);
+    --shadow-2: 0 18px 40px -28px rgba(40, 24, 10, .55);
+    --r-xl: 26px;
+    --r-lg: 20px;
+    --r-md: 14px;
+    --r-sm: 10px;
+    --mono: "JetBrains Mono", "Pretendard", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --display: "Hahmlet", "Pretendard", "Apple SD Gothic Neo", serif;
+    --body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14100c;
+      --paper-2: #1b1610;
+      --surface: #201a14;
+      --surface-2: #251e17;
+      --surface-3: #2c241b;
+      --ink: #f6ecdc;
+      --ink-2: #e2d3bd;
+      --muted: #a08f79;
+      --line: #362b20;
+      --line-strong: #48392a;
+      --gold: #e0b264;
+      --gold-deep: #f0c87f;
+      --gold-soft: rgba(224, 178, 100, .16);
+      --brown: #2b1d12;
+      --brown-2: #3a2818;
+      --ok: #6cc39b;
+      --ok-soft: rgba(108, 195, 155, .16);
+      --warn: #e58f66;
+      --warn-soft: rgba(229, 143, 102, .14);
+      --danger: #f08a80;
+      --danger-soft: rgba(240, 138, 128, .12);
+      --shadow-1: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 26px -20px #000;
+      --shadow-2: 0 22px 44px -30px #000;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 520px at 50% -220px, var(--paper-2), transparent 70%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  input, select, button { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -.02em; }
+  em { font-style: normal; }
+  [hidden] { display: none !important; }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: calc(10px + env(safe-area-inset-top)) 14px calc(56px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 4px 2px 12px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 14px;
+    display: grid; place-items: center;
+    font-family: var(--display); font-size: 22px; font-weight: 700;
+    color: #ffe9bd;
+    background: linear-gradient(150deg, #4a2f1b, #2a1a0f 60%, #5a3a20);
+    box-shadow: inset 0 0 0 1px rgba(228, 183, 106, .35), var(--shadow-1);
+    flex: none;
+  }
+  .brand-name { font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+  .brand-sub { font-size: 12px; color: var(--muted); letter-spacing: .04em; margin-top: 1px; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .ghost-btn {
+    height: 38px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--line-strong); color: var(--ink-2);
+    font-size: 13px; font-weight: 600; background: var(--surface); box-shadow: var(--shadow-1);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .ghost-btn:active { transform: translateY(1px); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    border-radius: var(--r-xl);
+    padding: 18px 20px 16px;
+    color: #f7e7cb;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(228, 183, 106, .22), transparent 55%),
+      linear-gradient(155deg, #4b301c 0%, #2c1b10 52%, #55361f 100%);
+    background-color: #2c1b10;
+    box-shadow: inset 0 0 0 1px rgba(228, 183, 106, .28), inset 0 1px 0 rgba(255, 236, 200, .18), var(--shadow-2);
+    isolation: isolate;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255, 226, 176, .16) 1px, transparent 1px);
+    background-size: 13px 13px; opacity: .5; z-index: -1;
+  }
+  .hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .hero-brand { font-family: var(--mono); font-size: 10.5px; letter-spacing: .3em; color: rgba(246, 227, 191, .72); text-transform: uppercase; }
+  .hero-store { font-size: 11px; color: rgba(246, 227, 191, .62); letter-spacing: .02em; }
+  .hero-date { margin-top: 14px; font-size: 13px; color: rgba(247, 222, 179, .78); letter-spacing: .02em; }
+  .hero-time {
+    display: flex; align-items: baseline; gap: 4px; margin-top: 1px;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(40px, 12vw, 52px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05;
+    background: linear-gradient(100deg, #ffe0a8 10%, #f3c777 45%, #fff0cf 92%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-time .sec { font-size: .48em; font-weight: 500; letter-spacing: 0; -webkit-text-fill-color: rgba(255, 226, 175, .78); }
+  .hero-rule { margin: 14px 0 12px; height: 1px; background: repeating-linear-gradient(90deg, rgba(240, 209, 154, .38) 0 6px, transparent 6px 12px); }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { min-width: 0; }
+  .stat span { display: block; font-size: 11px; color: rgba(246, 224, 184, .6); letter-spacing: .01em; }
+  .stat b { display: block; margin-top: 2px; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 600; letter-spacing: -.02em; color: #ffedc8; white-space: nowrap; }
+  .stat b.open { color: #ffd28a; }
+  .stat b.done { color: #d9c5a3; }
+
+  /* ---------- section head ---------- */
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 2px 10px; }
+  .sec-head h2 { font-size: 17px; }
+  .hint { font-size: 11.5px; color: var(--muted); font-weight: 400; font-family: var(--body); }
+
+  /* ---------- employee cards ---------- */
+  .emp-list { display: grid; gap: 10px; }
+  .emp-card {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-lg); padding: 14px 14px; box-shadow: var(--shadow-1);
+    transition: transform .08s ease, border-color .15s;
+  }
+  .emp-card:active { transform: scale(.985); }
+  .emp-card.open { border-color: var(--gold); box-shadow: inset 3px 0 0 var(--gold), var(--shadow-1); }
+  .emp-card.done { box-shadow: inset 3px 0 0 var(--line-strong), var(--shadow-1); }
+  .emp-avatar {
+    width: 46px; height: 46px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    font-family: var(--display); font-size: 20px; font-weight: 700; color: #ffe9bd;
+    background: linear-gradient(150deg, #4a2f1b, #2a1a0f 60%, #5a3a20);
+    box-shadow: inset 0 0 0 1px rgba(228, 183, 106, .3);
+  }
+  .emp-avatar.big { width: 54px; height: 54px; font-size: 23px; }
+  .emp-main { min-width: 0; flex: 1; }
+  .emp-name { display: block; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  .emp-job {
+    font-size: 11px; font-weight: 500; color: var(--muted); font-family: var(--body);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 7px; margin-left: 4px; vertical-align: 2px;
+  }
+  .emp-status { display: block; font-size: 12.5px; margin-top: 3px; color: var(--muted); }
+  .emp-status.open { color: var(--gold-deep); font-weight: 600; }
+  .emp-status .elapsed { font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--gold-deep); }
+  .emp-go {
+    flex: none; padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: var(--brown); color: #ffe9bd;
+  }
+  .emp-go.open { background: var(--gold); color: #fffaf0; }
+  @media (prefers-color-scheme: dark) { .emp-go.open { color: #24170b; } }
+
+  .empty {
+    text-align: center; color: var(--muted); font-size: 13px; padding: 26px 14px;
+    border: 1px dashed var(--line-strong); border-radius: var(--r-lg); background: var(--surface-2); line-height: 1.6;
+  }
+  .note-card {
+    margin-top: 16px; font-size: 12px; color: var(--muted); background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 14px; box-shadow: var(--shadow-1);
+  }
+  .note-card strong { color: var(--ink-2); font-size: 12.5px; }
+  .note-card p { margin: 4px 0 0; line-height: 1.55; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: var(--r-md); font-weight: 700; font-size: 14px; padding: 11px 14px;
+    background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink-2);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled] { opacity: .55; pointer-events: none; }
+  .btn.primary {
+    background: linear-gradient(150deg, #4a2f1b, #2a1a0f 60%, #5a3a20);
+    color: #ffe9bd; border-color: transparent; box-shadow: var(--shadow-1);
+  }
+  .btn.dark { background: var(--brown); color: #ffe9bd; border-color: transparent; }
+  .btn.ghost { width: 100%; background: var(--surface); }
+  .btn.big { width: 100%; min-height: 56px; font-size: 17px; border-radius: var(--r-lg); }
+  .btn.text { width: 100%; background: transparent; border: none; color: var(--muted); font-weight: 600; padding: 11px; }
+  .btn.mini { padding: 8px 12px; font-size: 12.5px; border-radius: 10px; }
+  .btn.sm { padding: 9px 13px; font-size: 13px; }
+  .btn.danger { color: var(--danger); border-color: var(--line-strong); background: var(--danger-soft); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* ---------- sheets ---------- */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(20, 12, 6, .52);
+    display: flex; align-items: flex-end; justify-content: center;
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+  .sheet {
+    width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+    background: var(--surface); border-radius: 26px 26px 0 0;
+    padding: 12px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 -20px 50px rgba(0, 0, 0, .28);
+    animation: sheet-up .22s ease;
+  }
+  @keyframes sheet-up { from { transform: translateY(26px); opacity: .5; } to { transform: translateY(0); opacity: 1; } }
+  .grip { width: 40px; height: 4px; border-radius: 999px; background: var(--line-strong); margin: 2px auto 14px; }
+  .emp-sheet-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .emp-sheet-head .grow { flex: 1; min-width: 0; }
+  .emp-sheet-head h3 { font-size: 21px; }
+  .emp-sheet-head h3 small { font-size: 12px; color: var(--muted); font-weight: 500; font-family: var(--body); margin-left: 4px; }
+  .sheet-status { margin: 3px 0 0; font-size: 12.5px; color: var(--gold-deep); font-weight: 600; }
+  .sheet-x {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--surface-3); color: var(--muted);
+    display: grid; place-items: center; font-size: 13px; flex: none;
+  }
+  .sheet-err {
+    margin: 10px 0 0; font-size: 12.5px; color: var(--danger); background: var(--danger-soft);
+    border: 1px solid var(--line-strong); padding: 9px 11px; border-radius: 10px; line-height: 1.45;
+  }
+  .pin-field { display: flex; flex-direction: column; gap: 5px; margin: 6px 0 14px; }
+  .pin-field label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .pin-field input, .pin-input {
+    height: 50px; width: 100%; text-align: center; font-family: var(--mono); font-size: 21px;
+    letter-spacing: .5em; border-radius: var(--r-md); border: 1.5px solid var(--line-strong);
+    background: var(--surface-2); outline: none;
+  }
+  .pin-field input:focus, .pin-input:focus { border-color: var(--gold); }
+  .pin-input { margin: 12px 0 4px; }
+
+  .result-hero { text-align: center; padding: 6px 0 2px; }
+  .result-badge {
+    width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%;
+    background: var(--ok-soft); color: var(--ok); font-size: 30px; display: grid; place-items: center;
+  }
+  .result-hero.out .result-badge { background: var(--gold-soft); color: var(--gold-deep); }
+  .result-hero h3 { font-size: 23px; }
+  .result-hero > p { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 6px; }
+  .result-grid div { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 8px; }
+  .result-grid small { display: block; font-size: 11px; color: var(--muted); }
+  .result-grid b { display: block; margin-top: 2px; font-family: var(--mono); font-size: 17px; color: var(--ink); letter-spacing: -.02em; }
+  .result-note { font-size: 11.5px !important; color: var(--muted) !important; margin-top: 6px !important; }
+  .result-sub { font-size: 12px !important; color: var(--gold-deep) !important; font-weight: 600; margin-top: 2px !important; }
+  #resMyBtn { margin-top: 16px; }
+
+  .month-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px 0 12px; }
+  .month-nav strong { font-family: var(--display); font-size: 18px; min-width: 104px; text-align: center; }
+  .nav-btn {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--surface); border: 1px solid var(--line-strong); font-size: 20px; line-height: 1; color: var(--ink-2);
+    box-shadow: var(--shadow-1); flex: none;
+  }
+  .nav-btn:active { transform: scale(.94); }
+
+  .my-summary {
+    background: linear-gradient(150deg, var(--gold-soft), var(--surface-2));
+    border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: 14px;
+  }
+  .my-total small, .my-grid small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .my-total b { display: block; font-family: var(--mono); font-size: 24px; letter-spacing: -.02em; color: var(--ink); }
+  .my-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .my-grid div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 10px; }
+  .my-grid b { display: block; font-family: var(--mono); font-size: 16px; }
+  .my-note { margin: 10px 0 0; font-size: 11px; color: var(--muted); }
+  .my-open-note { margin: 8px 0 0; font-size: 11.5px; color: var(--warn); font-weight: 600; }
+  .my-list { margin-top: 10px; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+  .my-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .my-row:last-child { border-bottom: none; }
+  .my-row .d { font-size: 12.5px; font-weight: 700; }
+  .my-row .t { font-family: var(--mono); font-size: 12px; color: var(--muted); grid-column: 1; }
+  .my-row .m { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .my-row.open { background: var(--gold-soft); }
+  .my-row.open .t { color: var(--gold-deep); font-weight: 600; }
+  .myloading { text-align: center; color: var(--muted); font-size: 13px; padding: 26px 0; }
+
+  /* ---------- admin ---------- */
+  .admin-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .admin-title { flex: 1; text-align: center; font-family: var(--display); font-weight: 700; font-size: 16px; }
+  .admin-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px; box-shadow: var(--shadow-1); margin-bottom: 14px;
+  }
+  .admin-tabs button { height: 38px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .admin-tabs button.active { background: var(--brown); color: #ffe9bd; }
+  .adm-list { display: grid; gap: 10px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+    padding: 14px; box-shadow: var(--shadow-1);
+  }
+  .adm-emp.inactive { opacity: .78; }
+  .adm-emp-top { display: flex; align-items: center; gap: 12px; }
+  .adm-emp-top .grow { flex: 1; min-width: 0; }
+  .adm-name { font-size: 16px; font-weight: 700; }
+  .adm-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .adm-sub b { color: var(--ink-2); font-family: var(--mono); }
+  .adm-emp .btn-row { margin-top: 10px; }
+  .badge { font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-deep); font-weight: 700; vertical-align: 2px; }
+  .badge.off { background: var(--surface-3); color: var(--muted); }
+
+  .day-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .day-nav input[type="date"] {
+    flex: 1; min-width: 0; height: 40px; border-radius: 12px; border: 1px solid var(--line-strong);
+    background: var(--surface); padding: 0 10px; font-family: var(--mono); font-size: 13.5px; box-shadow: var(--shadow-1);
+  }
+  .day-title { font-size: 12.5px; color: var(--muted); margin: 0 2px 10px; font-weight: 600; }
+  .shift-list { display: grid; gap: 10px; }
+  .shift-card.open { border-color: var(--gold); box-shadow: inset 3px 0 0 var(--gold), var(--shadow-1); }
+  .shift-top { display: flex; align-items: flex-start; gap: 10px; }
+  .shift-top .grow { flex: 1; min-width: 0; }
+  .shift-top strong { font-size: 15px; }
+  .shift-range { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
+  .shift-range small { color: var(--muted); font-family: var(--body); }
+  .shift-note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .shift-mins { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--gold-deep); white-space: nowrap; padding-top: 2px; }
+  .shift-card .btn-row { margin-top: 10px; }
+
+  .pay-card { padding: 10px 10px 6px; }
+  .table-scroll { overflow-x: auto; }
+  .pay-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .pay-table th { font-size: 10.5px; color: var(--muted); font-weight: 600; text-align: right; padding: 4px 3px 8px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+  .pay-table th:first-child, .pay-table td:first-child { text-align: left; }
+  .pay-table td { padding: 9px 3px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+  .pay-table td.who b { display: block; font-size: 13px; }
+  .pay-table td.who small { display: block; color: var(--muted); font-size: 10px; font-weight: 500; }
+  .pay-table td.work b { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--ink); white-space: nowrap; }
+  .pay-table td.wage { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
+  .pay-table td.pay b { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+  .pay-table .sub { display: block; color: var(--muted); font-size: 10px; font-family: var(--mono); white-space: nowrap; }
+  .pay-table tbody tr:last-child td { border-bottom: 1px solid var(--line-strong); }
+  .pay-table tfoot td { border-top: 2px solid var(--brown); border-bottom: none; background: var(--surface-2); padding: 10px 3px; }
+  .pay-table tfoot td:first-child { border-radius: 8px 0 0 8px; }
+  .pay-table tfoot td:last-child { border-radius: 0 8px 8px 0; }
+
+  .formula-note {
+    font-size: 11.5px; color: var(--muted); background: var(--surface-2);
+    border: 1px dashed var(--line-strong); border-radius: var(--r-md);
+    padding: 10px 12px; margin: 10px 0 12px; line-height: 1.6;
+  }
+  .formula-note b { color: var(--ink-2); }
+
+  .card-h { font-size: 14.5px; margin-bottom: 8px; }
+  .card + .card { margin-top: 10px; }
+  .field-row { display: flex; gap: 8px; align-items: center; }
+  .field-row input {
+    flex: 1; min-width: 0; height: 42px; border-radius: 12px; border: 1px solid var(--line-strong);
+    background: var(--surface-2); padding: 0 11px; font-size: 14px; outline: none;
+  }
+  .field-row input:focus { border-color: var(--gold); }
+  .field-hint { display: block; margin: 6px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .radio-card {
+    display: flex; gap: 10px; align-items: flex-start; padding: 10px 11px;
+    border: 1px solid var(--line); border-radius: var(--r-md); margin-top: 8px; background: var(--surface-2); cursor: pointer;
+  }
+  .radio-card input { margin-top: 3px; accent-color: var(--gold); }
+  .radio-card b { display: block; font-size: 13.5px; }
+  .radio-card span { display: block; font-size: 11px; color: var(--muted); line-height: 1.45; }
+  .link-box {
+    font-family: var(--mono); font-size: 12px; word-break: break-all;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px;
+  }
+  #qrWrap { margin-top: 12px; text-align: center; }
+  #qrCanvas { width: 200px; height: 200px; border-radius: 12px; background: #fff; box-shadow: var(--shadow-1); }
+
+  /* ---------- forms in sheets ---------- */
+  .form-title { font-size: 19px; margin-bottom: 12px; }
+  .form { display: grid; gap: 10px; margin-bottom: 6px; }
+  .form label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .form input, .form select {
+    height: 44px; border-radius: 12px; border: 1px solid var(--line-strong);
+    background: var(--surface-2); padding: 0 11px; font-size: 15px; outline: none; width: 100%;
+  }
+  .form input:focus, .form select:focus { border-color: var(--gold); }
+  .form .req { color: var(--danger); }
+  .form .field-hint { font-weight: 400; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form + .btn.big { margin-top: 12px; }
+  .confirm-title { font-size: 19px; margin-bottom: 8px; }
+  .confirm-msg { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .gate-head { display: flex; align-items: center; gap: 12px; }
+  .gate-head h3 { font-size: 19px; }
+  .gate-head p { margin: 2px 0 0; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px); z-index: 200;
+    background: #2a1c12; color: #ffe9bd; padding: 10px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; max-width: calc(100vw - 40px); text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; box-shadow: var(--shadow-2);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (min-width: 720px) {
+    .wrap { padding-top: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="logo" aria-hidden="true">돈</div>
+    <div>
+      <div class="brand-name">돈 프리미어</div>
+      <div class="brand-sub">직원 출퇴근 · 급여</div>
+    </div>
+    <div class="topbar-right">
+      <button class="ghost-btn" id="installBtn" hidden>📲 설치</button>
+      <button class="ghost-btn" id="adminBtn">관리자</button>
+    </div>
+  </header>
+
+  <!-- ================= 직원 화면 ================= -->
+  <section id="viewEmployee">
+    <div class="hero">
+      <div class="hero-top">
+        <span class="hero-brand">DON PREMIER · ATTENDANCE</span>
+        <span class="hero-store" id="heroStore">돈 프리미어</span>
+      </div>
+      <div class="hero-date" id="heroDate">불러오는 중…</div>
+      <div class="hero-time" id="heroTime">--:--<span class="sec">:--</span></div>
+      <div class="hero-rule"></div>
+      <div class="hero-stats">
+        <div class="stat"><span>재직 직원</span><b id="statTotal">–</b></div>
+        <div class="stat"><span>근무 중</span><b id="statOpen" class="open">–</b></div>
+        <div class="stat"><span>오늘 완료</span><b id="statDone" class="done">–</b></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>직원을 눌러 출퇴근</h2>
+      <span class="hint">이름 선택 → 확인 → 기록</span>
+    </div>
+    <div id="empList" class="emp-list"></div>
+    <div id="empEmpty" class="empty" hidden>아직 등록된 직원이 없어요.<br>오른쪽 위 <b>관리자</b>에서 직원을 추가해 주세요.</div>
+
+    <div class="note-card">
+      <strong>급여 계산 안내</strong>
+      <p>시급은 <b>주휴수당 포함 금액</b>이에요. 월 급여 = 총 근무시간(분) ÷ 60 × 시급 (원 단위 반올림). 완료된 근무만 합산합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 관리자 화면 ================= -->
+  <section id="viewAdmin" hidden>
+    <div class="admin-bar">
+      <button class="ghost-btn" id="adminBackBtn">← 직원 화면</button>
+      <span class="admin-title">관리자 모드</span>
+      <button class="ghost-btn" id="adminLockBtn">잠금</button>
+    </div>
+    <nav class="admin-tabs" id="adminTabs">
+      <button data-tab="employees">직원</button>
+      <button data-tab="shifts">출퇴근</button>
+      <button data-tab="payroll">급여</button>
+      <button data-tab="share">설정·공유</button>
+    </nav>
+    <div id="adminContent"></div>
+  </section>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" id="sheetBox" role="dialog" aria-modal="true"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/qrcode.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var API = "https://donpremier-attendance.shootjh.workers.dev/api";
+  var APP_URL = "https://www.donpremier.com/attendance/";
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+  var state = null;          // /api/state
+  var adminData = null;      // /api/admin/load
+  var adminPin = sessionStorage.getItem("dpa_admin_pin") || "";
+  var adminTab = "employees";
+  var adminMonth = "";
+  var dailyDate = "";
+  var dailyShifts = null;
+  var currentMy = null;
+  var installPrompt = null;
+  var audioCtx = null;
+
+  /* ---------------------------------------------------------- helpers */
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function won(n) { return Number(n || 0).toLocaleString("ko-KR"); }
+  function wonW(n) { return won(n) + "원"; }
+  function fmtMin(mins) {
+    var m = Math.max(0, Math.round(Number(mins) || 0));
+    var h = Math.floor(m / 60), mm = m % 60;
+    if (h && mm) return h + "시간 " + mm + "분";
+    if (h) return h + "시간";
+    return mm + "분";
+  }
+  function hm(iso) { return String(iso || "").slice(11, 16); }
+  function avatarChar(name) { return String(name || "?").trim().charAt(0) || "?"; }
+  function kstParts() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, da = d.getUTCDate();
+    var hh = pad(d.getUTCHours()), mi = pad(d.getUTCMinutes()), ss = pad(d.getUTCSeconds());
+    var wd = WD[d.getUTCDay()];
+    return {
+      date: y + "-" + pad(mo) + "-" + pad(da),
+      month: y + "-" + pad(mo),
+      hm: hh + ":" + mi,
+      sec: ss,
+      fullDate: y + "년 " + mo + "월 " + da + "일 " + wd + "요일"
+    };
+  }
+  function dayLabel(dateStr) {
+    var d = new Date(dateStr + "T00:00:00Z");
+    if (isNaN(d.getTime())) return dateStr;
+    return (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일 (" + WD[d.getUTCDay()] + ")";
+  }
+  function dateFull(dateStr) {
+    var d = new Date(dateStr + "T00:00:00Z");
+    if (isNaN(d.getTime())) return dateStr;
+    return d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일 " + WD[d.getUTCDay()] + "요일";
+  }
+  function monthLabel(ym) { return ym.slice(0, 4) + "년 " + parseInt(ym.slice(5, 7), 10) + "월"; }
+  function addMonth(ym, delta) {
+    var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7)) - 1 + delta;
+    y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+    return y + "-" + pad(m + 1);
+  }
+  function shiftDate(s, delta) {
+    var d = new Date(s + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() + delta);
+    return d.toISOString().slice(0, 10);
+  }
+  function elapsedText(inIso) {
+    var ms = Date.now() - Date.parse(inIso + "+09:00");
+    var mins = Math.max(0, Math.floor(ms / 60000));
+    return fmtMin(mins) + " 경과";
+  }
+
+  /* ---------------------------------------------------------- toast/sound */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2300);
+  }
+
+  function playTone(kind) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var notes = kind === "in"
+        ? [[523.25, 0], [659.25, 0.09], [783.99, 0.18]]
+        : [[659.25, 0], [880, 0.1], [1046.5, 0.2]];
+      var now = audioCtx.currentTime;
+      notes.forEach(function (n) {
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, now + n[1]);
+        g.gain.exponentialRampToValueAtTime(0.16, now + n[1] + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + n[1] + 0.34);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + n[1]); o.stop(now + n[1] + 0.4);
+      });
+    } catch (e) { /* 소리 실패는 무시 */ }
+  }
+
+  /* ---------------------------------------------------------- sheets */
+  var sheetBackdrop = $("sheetBackdrop"), sheetBox = $("sheetBox");
+  function openSheet(html) {
+    sheetBox.innerHTML = html;
+    sheetBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    sheetBox.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closeSheet); });
+    var x = sheetBox.querySelector(".sheet-x");
+    if (x) x.addEventListener("click", closeSheet);
+  }
+  function closeSheet() {
+    sheetBackdrop.hidden = true;
+    sheetBox.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+  sheetBackdrop.addEventListener("click", function (ev) { if (ev.target === sheetBackdrop) closeSheet(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !sheetBackdrop.hidden) closeSheet(); });
+
+  function confirmSheet(opts) {
+    openSheet(
+      '<div class="grip"></div>' +
+      '<h3 class="confirm-title">' + esc(opts.title) + '</h3>' +
+      '<p class="confirm-msg">' + esc(opts.message) + '</p>' +
+      '<button class="btn ' + (opts.danger ? "danger" : "primary") + ' big" id="cfYes">' + esc(opts.confirmText || "확인") + '</button>' +
+      '<button class="btn text" data-close>' + esc(opts.cancelText || "취소") + '</button>'
+    );
+    $("cfYes").addEventListener("click", function () {
+      var p = opts.onConfirm && opts.onConfirm();
+      if (p && p.then) { $("cfYes").disabled = true; p.then(function () { closeSheet(); }, function () { closeSheet(); }); }
+      else closeSheet();
+    });
+  }
+
+  /* ---------------------------------------------------------- api */
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { "Content-Type": "application/json" };
+    if (opts.admin) headers["X-Admin-Pin"] = adminPin;
+    if (opts.empPin) headers["X-Emp-Pin"] = opts.empPin;
+    var init = { method: opts.method || "GET", headers: headers, cache: "no-store" };
+    if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
+    return fetch(API + path, init).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!res.ok) {
+          var err = new Error((data && data.error) || ("요청을 처리하지 못했어요 (" + res.status + ")"));
+          err.status = res.status; err.code = data && data.code; err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.top = "-1000px";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand("copy"); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  function shareText(text) {
+    if (navigator.share) {
+      navigator.share({ title: "돈 프리미어 출퇴근", text: text }).catch(function () {});
+    } else {
+      copyText(text).then(function (ok) { toast(ok ? "공유를 지원하지 않아 복사했어요" : "복사하지 못했어요"); });
+    }
+  }
+
+  /* ---------------------------------------------------------- employee view */
+  function findEmp(id) {
+    if (!state) return null;
+    for (var i = 0; i < state.employees.length; i++) if (state.employees[i].id === id) return state.employees[i];
+    return null;
+  }
+
+  function renderState() {
+    if (!state) return;
+    $("heroStore").textContent = state.store_name;
+    var emps = state.employees || [];
+    var openN = 0, doneN = 0;
+    emps.forEach(function (e) { if (e.status === "open") openN++; else if (e.status === "done") doneN++; });
+    $("statTotal").textContent = emps.length + "명";
+    $("statOpen").textContent = openN + "명";
+    $("statDone").textContent = doneN + "명";
+
+    var list = $("empList");
+    list.innerHTML = "";
+    emps.forEach(function (e) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "emp-card " + e.status;
+      b.setAttribute("data-emp-id", e.id);
+      var statusHtml;
+      if (e.status === "open") {
+        statusHtml = '<span class="emp-status open">근무 중 · ' + esc(hm(e.open.clock_in)) + ' 출근' +
+          (e.open.work_date !== state.today ? " (" + esc(dayLabel(e.open.work_date)) + ")" : "") +
+          ' <span class="elapsed" data-open-in="' + esc(e.open.clock_in) + '">' + esc(elapsedText(e.open.clock_in)) + '</span></span>';
+      } else if (e.status === "done") {
+        statusHtml = '<span class="emp-status done">퇴근 완료 · 오늘 ' + esc(fmtMin(e.today_minutes)) + '</span>';
+      } else {
+        statusHtml = '<span class="emp-status none">출근 전</span>';
+      }
+      b.innerHTML =
+        '<span class="emp-avatar">' + esc(avatarChar(e.name)) + '</span>' +
+        '<span class="emp-main">' +
+          '<span class="emp-name">' + esc(e.name) + (e.job ? ' <em class="emp-job">' + esc(e.job) + '</em>' : '') + '</span>' +
+          statusHtml +
+        '</span>' +
+        '<span class="emp-go ' + e.status + '">' + (e.status === "open" ? "퇴근" : "출근") + '</span>';
+      b.addEventListener("click", function () { openEmployeeSheet(e.id); });
+      list.appendChild(b);
+    });
+    $("empEmpty").hidden = emps.length > 0;
+    $("empList").hidden = emps.length === 0;
+  }
+
+  function refreshStateSilent() {
+    return api("/state").then(function (res) { state = res; renderState(); return res; });
+  }
+
+  function openEmployeeSheet(empId) {
+    var emp = findEmp(empId);
+    if (!emp) return;
+    var isOpen = emp.status === "open";
+    var statusTxt = emp.status === "open"
+      ? "근무 중 · " + hm(emp.open.clock_in) + " 출근" + (emp.open.work_date !== state.today ? " (" + dayLabel(emp.open.work_date) + ")" : "")
+      : emp.status === "done"
+        ? "퇴근 완료 · 오늘 " + fmtMin(emp.today_minutes)
+        : "출근 전";
+    var html =
+      '<div class="grip"></div>' +
+      '<div class="emp-sheet-head">' +
+        '<span class="emp-avatar big">' + esc(avatarChar(emp.name)) + '</span>' +
+        '<div class="grow"><h3>' + esc(emp.name) + (emp.job ? ' <small>' + esc(emp.job) + '</small>' : '') + '</h3>' +
+        '<p class="sheet-status">' + esc(statusTxt) + '</p></div>' +
+        '<button class="sheet-x" type="button" aria-label="닫기">✕</button>' +
+      '</div>' +
+      (emp.pin_required ? '<div class="pin-field"><label for="empPin">직원 PIN 4자리</label><input id="empPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>' : "") +
+      '<p class="sheet-err" id="sheetErr" hidden></p>' +
+      '<button class="btn primary big" id="confirmActBtn" type="button">' + (isOpen ? "퇴근하기" : "출근하기") + '</button>' +
+      '<button class="btn ghost" id="sheetMyBtn" type="button" style="margin-top:8px">내 이번 달 기록</button>' +
+      '<button class="btn text" type="button" data-close>닫기</button>';
+    openSheet(html);
+
+    var errEl = $("sheetErr"), pinInput = $("empPin");
+    if (pinInput) { setTimeout(function () { pinInput.focus(); }, 80); }
+    $("confirmActBtn").addEventListener("click", function () {
+      var pin = pinInput ? pinInput.value.trim() : "";
+      errEl.hidden = true;
+      if (emp.pin_required && !/^\d{4}$/.test(pin)) {
+        errEl.textContent = "직원 PIN 4자리를 입력해 주세요.";
+        errEl.hidden = false;
+        if (pinInput) pinInput.focus();
+        return;
+      }
+      var btn = $("confirmActBtn");
+      btn.disabled = true; btn.textContent = "처리 중…";
+      api(isOpen ? "/clock-out" : "/clock-in", { method: "POST", body: { employee_id: emp.id, pin: pin || undefined } })
+        .then(function (res) {
+          playTone(isOpen ? "out" : "in");
+          return refreshStateSilent().then(function () {
+            showResultSheet(emp, isOpen ? "out" : "in", res, pin);
+          });
+        })
+        .catch(function (err) {
+          btn.disabled = false; btn.textContent = isOpen ? "퇴근하기" : "출근하기";
+          errEl.textContent = err.message;
+          errEl.hidden = false;
+          if (err.code === "pin_wrong" && pinInput) { pinInput.value = ""; pinInput.focus(); }
+          if (err.code === "already_open" || err.code === "not_open" || err.code === "inactive") {
+            refreshStateSilent().catch(function () {});
+          }
+        });
+    });
+    $("sheetMyBtn").addEventListener("click", function () {
+      var pin = pinInput ? pinInput.value.trim() : "";
+      openMySheet(emp, (state && state.month) || kstParts().month, pin);
+    });
+  }
+
+  function showResultSheet(emp, kind, res, pin) {
+    var html = '<div class="grip"></div>';
+    if (kind === "in") {
+      html += '<div class="result-hero">' +
+        '<div class="result-badge">✓</div>' +
+        '<h3>출근 완료</h3>' +
+        '<p>' + esc(emp.name) + ' · ' + esc(hm(res.shift.clock_in)) + ' 출근</p>' +
+        '</div>';
+    } else {
+      var s = res.shift;
+      html += '<div class="result-hero out">' +
+        '<div class="result-badge">✓</div>' +
+        '<h3>퇴근 완료</h3>' +
+        '<p>' + esc(emp.name) + ' · ' + esc(hm(s.clock_out)) + ' 퇴근</p>' +
+        '<div class="result-grid">' +
+          '<div><small>오늘 근무</small><b>' + esc(fmtMin(s.minutes)) + '</b></div>' +
+          '<div><small>오늘 예상 급여</small><b>' + esc(wonW(res.shift_pay)) + '</b></div>' +
+        '</div>' +
+        '<p class="result-note">시급 ' + esc(wonW(res.hourly_wage)) + ' (주휴수당 포함) × ' + esc(fmtMin(s.minutes)) + '</p>';
+      if (res.day_minutes > s.minutes) {
+        html += '<p class="result-sub">오늘 합계 ' + esc(fmtMin(res.day_minutes)) + ' · 예상 급여 ' + esc(wonW(res.day_pay)) + '</p>';
+      }
+      html += '</div>';
+    }
+    html += '<button class="btn primary big" id="resMyBtn" type="button">내 이번 달 기록</button>' +
+      '<button class="btn text" type="button" data-close>닫기</button>';
+    openSheet(html);
+    $("resMyBtn").addEventListener("click", function () {
+      var fresh = findEmp(emp.id) || emp;
+      var m = (res.now || "").slice(0, 7) || kstParts().month;
+      openMySheet(fresh, m, pin || "");
+    });
+  }
+
+  /* ---------------------------------------------------------- my record sheet */
+  function pinPromptHtml(errMsg) {
+    return '<div class="pin-field"><label for="myPin">직원 PIN 4자리</label>' +
+      '<input id="myPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>' +
+      '<p class="sheet-err" id="myErr" ' + (errMsg ? "" : "hidden") + '>' + esc(errMsg || "") + '</p>' +
+      '<button class="btn primary big" id="myPinGo" type="button">확인</button>';
+  }
+
+  function openMySheet(emp, month, pin) {
+    currentMy = { emp: emp, month: month || kstParts().month, pin: pin || "", loading: false };
+    var needsPin = emp.pin_required && !/^\d{4}$/.test(currentMy.pin);
+    openSheet(
+      '<div class="grip"></div>' +
+      '<div class="emp-sheet-head">' +
+        '<span class="emp-avatar">' + esc(avatarChar(emp.name)) + '</span>' +
+        '<div class="grow"><h3>' + esc(emp.name) + (emp.job ? ' <small>' + esc(emp.job) + '</small>' : '') + '</h3>' +
+        '<p class="sheet-status">내 이번 달 기록</p></div>' +
+        '<button class="sheet-x" type="button" aria-label="닫기">✕</button>' +
+      '</div>' +
+      '<div class="month-nav">' +
+        '<button class="nav-btn" id="myPrev" type="button" aria-label="이전 달">‹</button>' +
+        '<strong id="myMonthLabel">' + esc(monthLabel(currentMy.month)) + '</strong>' +
+        '<button class="nav-btn" id="myNext" type="button" aria-label="다음 달">›</button>' +
+      '</div>' +
+      '<div id="myBody"></div>'
+    );
+    $("myPrev").addEventListener("click", function () { moveMyMonth(-1); });
+    $("myNext").addEventListener("click", function () { moveMyMonth(1); });
+    if (needsPin) {
+      $("myBody").innerHTML = pinPromptHtml("");
+      bindMyPin();
+      var inp = $("myPin"); if (inp) setTimeout(function () { inp.focus(); }, 80);
+    } else {
+      loadMyRecord();
+    }
+  }
+
+  function bindMyPin() {
+    var inp = $("myPin"), btn = $("myPinGo");
+    if (!inp || !btn) return;
+    var go = function () {
+      var v = inp.value.trim();
+      var errEl = $("myErr");
+      errEl.hidden = true;
+      if (!/^\d{4}$/.test(v)) { errEl.textContent = "직원 PIN 4자리를 입력해 주세요."; errEl.hidden = false; return; }
+      currentMy.pin = v;
+      loadMyRecord();
+    };
+    btn.addEventListener("click", go);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+  }
+
+  function moveMyMonth(delta) {
+    currentMy.month = addMonth(currentMy.month, delta);
+    $("myMonthLabel").textContent = monthLabel(currentMy.month);
+    if (currentMy.emp.pin_required && !/^\d{4}$/.test(currentMy.pin)) {
+      $("myBody").innerHTML = pinPromptHtml("");
+      bindMyPin();
+    } else {
+      loadMyRecord();
+    }
+  }
+
+  function loadMyRecord() {
+    if (!currentMy) return;
+    var box = $("myBody"); if (!box) return;
+    box.innerHTML = '<div class="myloading">불러오는 중…</div>';
+    api("/my?employee_id=" + currentMy.emp.id + "&month=" + encodeURIComponent(currentMy.month), { empPin: currentMy.pin || undefined })
+      .then(function (data) { renderMyBody(data); })
+      .catch(function (err) {
+        if (err.code === "pin_wrong") {
+          currentMy.pin = "";
+          box.innerHTML = pinPromptHtml("직원 PIN 4자리가 맞지 않습니다. 다시 입력해 주세요.");
+          bindMyPin();
+        } else {
+          box.innerHTML = '<p class="sheet-err">' + esc(err.message) + '</p>';
+        }
+      });
+  }
+
+  function renderMyBody(data) {
+    var box = $("myBody"); if (!box) return;
+    var html = '<div class="my-summary">' +
+      '<div class="my-total"><small>총 근무</small><b>' + esc(fmtMin(data.total_minutes)) + '</b></div>' +
+      '<div class="my-grid">' +
+        '<div><small>출근 일수</small><b>' + data.days + '일</b></div>' +
+        '<div><small>예상 급여</small><b>' + esc(wonW(data.total_pay)) + '</b></div>' +
+      '</div>' +
+      '<p class="my-note">시급 ' + esc(wonW(data.hourly_wage)) + ' · 주휴수당 포함 · 완료된 근무만 합산</p>' +
+    '</div>';
+    if (data.open_count > 0) html += '<p class="my-open-note">근무 중인 기록은 아직 급여에 포함되지 않았어요.</p>';
+    if (!data.shifts.length) {
+      html += '<div class="empty" style="margin-top:10px">이 달에는 기록이 없어요.</div>';
+      box.innerHTML = html;
+      return;
+    }
+    html += '<div class="my-list">';
+    data.shifts.forEach(function (s) {
+      var open = s.status === "open";
+      var range = open ? hm(s.clock_in) + " – 근무 중" : hm(s.clock_in) + " – " + hm(s.clock_out);
+      html += '<div class="my-row' + (open ? " open" : "") + '">' +
+        '<span class="d">' + esc(dayLabel(s.work_date)) + '</span>' +
+        '<span class="t">' + esc(range) + '</span>' +
+        '<span class="m">' + (open ? "—" : esc(fmtMin(s.minutes))) + '</span>' +
+      '</div>';
+    });
+    html += '</div>';
+    box.innerHTML = html;
+  }
+
+  /* ---------------------------------------------------------- admin: gate & load */
+  function currentMonth() { return kstParts().month; }
+
+  function openAdminGate(errMsg) {
+    openSheet(
+      '<div class="grip"></div>' +
+      '<div class="gate-head"><div class="logo">돈</div><div><h3>관리자 모드</h3><p class="hint">관리자 PIN을 입력해 주세요</p></div></div>' +
+      '<input id="gatePin" class="pin-input" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="••••" aria-label="관리자 PIN">' +
+      '<p class="sheet-err" id="gateErr" ' + (errMsg ? "" : "hidden") + '>' + esc(errMsg || "") + '</p>' +
+      '<button class="btn primary big" id="gateGo" type="button">확인</button>' +
+      '<button class="btn text" type="button" data-close>취소</button>'
+    );
+    var input = $("gatePin");
+    setTimeout(function () { input.focus(); }, 80);
+    $("gateGo").addEventListener("click", submit);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+
+    function submit() {
+      var v = input.value.trim();
+      var errEl = $("gateErr");
+      errEl.hidden = true;
+      if (!/^\d{4,12}$/.test(v)) { errEl.textContent = "관리자 PIN을 숫자 4~12자리로 입력해 주세요."; errEl.hidden = false; return; }
+      var btn = $("gateGo");
+      btn.disabled = true; btn.textContent = "확인 중…";
+      adminPin = v;
+      api("/admin/load?month=" + encodeURIComponent(adminMonth || currentMonth()))
+        .then(function (res) {
+          adminData = res; adminMonth = res.month;
+          if (!dailyDate) dailyDate = res.today;
+          return loadDay(dailyDate).then(function () {
+            sessionStorage.setItem("dpa_admin_pin", v);
+            closeSheet();
+            toast("관리자 모드로 들어왔어요");
+            showAdmin();
+          });
+        })
+        .catch(function (err) {
+          adminPin = "";
+          btn.disabled = false; btn.textContent = "확인";
+          errEl.textContent = err.code === "admin_pin_required" ? "관리자 PIN이 맞지 않습니다." : err.message;
+          errEl.hidden = false;
+          input.focus(); input.select();
+        });
+    }
+  }
+
+  function enterAdmin() {
+    api("/admin/load?month=" + encodeURIComponent(adminMonth || currentMonth()))
+      .then(function (res) {
+        adminData = res; adminMonth = res.month;
+        if (!dailyDate) dailyDate = res.today;
+        return loadDay(dailyDate).then(function () { showAdmin(); });
+      })
+      .catch(function (err) {
+        adminPin = ""; sessionStorage.removeItem("dpa_admin_pin");
+        if (err.code === "admin_pin_required") openAdminGate("관리자 PIN이 바뀌었어요. 다시 입력해 주세요.");
+        else toast(err.message);
+      });
+  }
+
+  function loadDay(date) {
+    return api("/admin/day?date=" + encodeURIComponent(date)).then(function (res) {
+      dailyDate = res.date;
+      dailyShifts = res.shifts || [];
+    });
+  }
+
+  function loadAdmin(month) {
+    return api("/admin/load?month=" + encodeURIComponent(month || "")).then(function (res) {
+      adminData = res; adminMonth = res.month;
+    });
+  }
+
+  function reloadAfterChange() {
+    return refreshStateSilent().catch(function () {})
+      .then(function () { return loadAdmin(adminMonth); })
+      .then(function () { return loadDay(dailyDate || adminData.today); })
+      .then(function () { renderAdmin(); })
+      .catch(function (err) {
+        if (err.code === "admin_pin_required") {
+          adminPin = ""; sessionStorage.removeItem("dpa_admin_pin");
+          openAdminGate("관리자 PIN이 바뀌었어요. 다시 입력해 주세요.");
+        } else toast(err.message);
+      });
+  }
+
+  function showAdmin() {
+    $("viewEmployee").hidden = true;
+    $("viewAdmin").hidden = false;
+    window.scrollTo(0, 0);
+    renderAdmin();
+  }
+  function showEmployeeView() {
+    $("viewAdmin").hidden = true;
+    $("viewEmployee").hidden = false;
+    window.scrollTo(0, 0);
+    if (state) renderState();
+  }
+
+  /* ---------------------------------------------------------- admin: render */
+  function renderAdmin() {
+    var tabs = $("adminTabs");
+    tabs.querySelectorAll("button[data-tab]").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-tab") === adminTab);
+    });
+    var box = $("adminContent");
+    if (!adminData) { box.innerHTML = '<div class="myloading">불러오는 중…</div>'; return; }
+    if (adminTab === "employees") renderAdminEmployees(box);
+    else if (adminTab === "shifts") renderAdminShifts(box);
+    else if (adminTab === "payroll") renderAdminPayroll(box);
+    else renderAdminSettings(box);
+  }
+
+  /* ----- admin: employees ----- */
+  function renderAdminEmployees(box) {
+    var emps = adminData.employees || [];
+    var h = '<div class="sec-head" style="margin-top:0"><h2>직원 관리</h2><button class="btn primary sm" id="addEmpBtn" type="button">＋ 직원 추가</button></div>';
+    if (!emps.length) {
+      h += '<div class="empty">아직 직원이 없어요.<br><b>[＋ 직원 추가]</b>로 첫 직원을 등록해 보세요.</div>';
+    } else {
+      h += '<div class="adm-list">';
+      emps.forEach(function (e) {
+        h += '<div class="card adm-emp' + (e.active ? "" : " inactive") + '">' +
+          '<div class="adm-emp-top">' +
+            '<span class="emp-avatar">' + esc(avatarChar(e.name)) + '</span>' +
+            '<div class="grow">' +
+              '<div class="adm-name">' + esc(e.name) + (e.job ? ' <em class="emp-job">' + esc(e.job) + '</em>' : '') + (e.active ? '' : ' <span class="badge off">퇴사</span>') + '</div>' +
+              '<div class="adm-sub">시급 <b>' + esc(wonW(e.hourly_wage)) + '</b> · 주휴수당 포함</div>' +
+              '<div class="adm-sub">' + (e.pin_set ? "개인 PIN 설정됨" : "개인 PIN 없음") + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="btn-row">' +
+            '<button class="btn mini" type="button" data-act="edit" data-id="' + e.id + '">수정</button>' +
+            '<button class="btn mini" type="button" data-act="toggle" data-id="' + e.id + '">' + (e.active ? "퇴사 처리" : "복직") + '</button>' +
+            '<button class="btn mini danger" type="button" data-act="delete" data-id="' + e.id + '">삭제</button>' +
+          '</div>' +
+        '</div>';
+      });
+      h += '</div>';
+    }
+    box.innerHTML = h;
+    $("addEmpBtn").addEventListener("click", function () { openEmployeeForm(null); });
+    box.querySelectorAll("button[data-act]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = Number(b.getAttribute("data-id"));
+        var emp = (adminData.employees || []).filter(function (x) { return x.id === id; })[0];
+        if (!emp) return;
+        var act = b.getAttribute("data-act");
+        if (act === "edit") openEmployeeForm(emp);
+        else if (act === "toggle") toggleEmployee(emp);
+        else if (act === "delete") deleteEmployee(emp);
+      });
+    });
+  }
+
+  function openEmployeeForm(emp) {
+    var edit = !!emp;
+    var h = '<div class="grip"></div><h3 class="form-title">' + (edit ? "직원 정보 수정" : "직원 추가") + '</h3>' +
+      '<div class="form">' +
+        '<label>이름 <span class="req">*</span><input id="efName" maxlength="20" placeholder="예: 김민수" value="' + esc(edit ? emp.name : "") + '" autocomplete="off"></label>' +
+        '<label>직무 · 메모<input id="efJob" maxlength="30" placeholder="예: 주방 / 홀 / 오픈 담당" value="' + esc(edit ? emp.job : "") + '" autocomplete="off"></label>' +
+        '<label>시급 (원 · 주휴수당 포함) <span class="req">*</span><input id="efWage" type="text" inputmode="numeric" placeholder="예: 12000" value="' + esc(edit ? String(emp.hourly_wage) : "") + '">' +
+          '<span class="field-hint">주휴수당이 포함된 시급이에요. 따로 주휴수당을 더하지 않아요.</span></label>' +
+        '<label>직원 개인 PIN (선택 · 숫자 4자리)<input id="efPin" type="text" inputmode="numeric" maxlength="4" placeholder="비우면 PIN 없이 사용" value="' + esc(edit ? (emp.pin || "") : "") + '"></label>' +
+        (edit ? '<p class="field-hint">월 도중 시급을 바꾸면 그 달 급여 전체가 새 시급으로 계산돼요.</p>' : '') +
+      '</div>' +
+      '<p class="sheet-err" id="efErr" hidden></p>' +
+      '<button class="btn primary big" id="efSave" type="button">' + (edit ? "수정 저장" : "직원 등록") + '</button>' +
+      '<button class="btn text" type="button" data-close>취소</button>';
+    openSheet(h);
+    setTimeout(function () { $("efName").focus(); }, 80);
+    $("efSave").addEventListener("click", function () {
+      var name = $("efName").value.trim();
+      var job = $("efJob").value.trim();
+      var wageRaw = $("efWage").value.replace(/[^\d]/g, "");
+      var pin = $("efPin").value.trim();
+      var errEl = $("efErr");
+      function fail(msg) { errEl.textContent = msg; errEl.hidden = false; }
+      errEl.hidden = true;
+      if (!name) return fail("직원 이름을 입력해 주세요.");
+      if (!wageRaw) return fail("시급을 입력해 주세요. (주휴수당 포함 금액)");
+      if (pin && !/^\d{4}$/.test(pin)) return fail("직원 PIN은 숫자 4자리로 입력해 주세요. (비우면 PIN 없음)");
+      var body = { name: name, job: job, hourly_wage: Number(wageRaw), pin: pin };
+      var btn = $("efSave");
+      btn.disabled = true; btn.textContent = "저장 중…";
+      var p = edit
+        ? api("/admin/employee/update", { method: "POST", body: Object.assign({ id: emp.id }, body) })
+        : api("/admin/employee", { method: "POST", body: body });
+      p.then(function () {
+        closeSheet(); toast(edit ? "직원 정보를 수정했어요" : "직원을 등록했어요");
+        return reloadAfterChange();
+      }).catch(function (err) {
+        btn.disabled = false; btn.textContent = edit ? "수정 저장" : "직원 등록";
+        fail(err.message);
+      });
+    });
+  }
+
+  function toggleEmployee(emp) {
+    if (emp.active) {
+      confirmSheet({
+        title: emp.name + " 님을 퇴사 처리할까요?",
+        message: "직원 화면에서 사라지고 출퇴근을 기록할 수 없게 돼요. 이전 근무 기록과 급여 계산은 그대로 남고, 언제든 복직시킬 수 있어요.",
+        confirmText: "퇴사 처리", danger: true,
+        onConfirm: function () {
+          return api("/admin/employee/update", { method: "POST", body: { id: emp.id, active: 0 } })
+            .then(function () { toast(emp.name + " 님을 퇴사 처리했어요"); return reloadAfterChange(); })
+            .catch(function (err) { toast(err.message); });
+        }
+      });
+    } else {
+      confirmSheet({
+        title: emp.name + " 님을 복직시킬까요?",
+        message: "직원 화면에 다시 나타나 출퇴근을 기록할 수 있게 돼요.",
+        confirmText: "복직",
+        onConfirm: function () {
+          return api("/admin/employee/update", { method: "POST", body: { id: emp.id, active: 1 } })
+            .then(function () { toast(emp.name + " 님을 복직시켰어요"); return reloadAfterChange(); })
+            .catch(function (err) { toast(err.message); });
+        }
+      });
+    }
+  }
+
+  function deleteEmployee(emp) {
+    confirmSheet({
+      title: emp.name + " 님을 삭제할까요?",
+      message: "근무 기록이 없는 직원만 삭제할 수 있어요. 삭제하면 되돌릴 수 없습니다.",
+      confirmText: "삭제", danger: true,
+      onConfirm: function () {
+        return api("/admin/employee/delete", { method: "POST", body: { id: emp.id } })
+          .then(function () { toast("직원을 삭제했어요"); return reloadAfterChange(); })
+          .catch(function (err) { toast(err.message); });
+      }
+    });
+  }
+
+  /* ----- admin: daily shifts ----- */
+  function renderAdminShifts(box) {
+    var empById = {};
+    (adminData.employees || []).forEach(function (e) { empById[e.id] = e; });
+    var list = dailyShifts || [];
+    var h = '<div class="sec-head" style="margin-top:0"><h2>출퇴근 관리</h2><button class="btn primary sm" id="addShiftBtn" type="button">＋ 기록 추가</button></div>' +
+      '<div class="day-nav">' +
+        '<button class="nav-btn" id="dayPrev" type="button" aria-label="이전 날">‹</button>' +
+        '<input type="date" id="dayInput" value="' + esc(dailyDate) + '" aria-label="날짜 선택">' +
+        '<button class="nav-btn" id="dayNext" type="button" aria-label="다음 날">›</button>' +
+        '<button class="btn mini" id="dayToday" type="button">오늘</button>' +
+      '</div>' +
+      '<div class="day-title">' + esc(dateFull(dailyDate)) + '</div>';
+    if (!list.length) {
+      h += '<div class="empty">이 날짜에는 출퇴근 기록이 없어요.<br>[＋ 기록 추가]로 직접 넣을 수 있어요.</div>';
+    } else {
+      h += '<div class="shift-list">';
+      list.forEach(function (s) {
+        var e = empById[s.employee_id] || { name: s.employee_name || "직원", job: "", active: 1 };
+        var open = s.status === "open";
+        var range = open ? hm(s.clock_in) + " → 근무 중" : hm(s.clock_in) + " → " + hm(s.clock_out);
+        h += '<div class="card shift-card' + (open ? " open" : "") + '">' +
+          '<div class="shift-top">' +
+            '<div class="grow"><strong>' + esc(e.name) + '</strong>' + (e.job ? ' <em class="emp-job">' + esc(e.job) + '</em>' : '') + (s.edited ? ' <span class="badge">관리자 보정</span>' : '') +
+              '<div class="shift-range">' + esc(range) + (s.clock_out && s.clock_out.slice(0, 10) !== s.work_date ? ' <small>(다음 날)</small>' : '') + '</div>' +
+              (s.note ? '<div class="shift-note">' + esc(s.note) + '</div>' : '') +
+            '</div>' +
+            '<div class="shift-mins">' + (open ? "근무 중" : esc(fmtMin(s.minutes))) + '</div>' +
+          '</div>' +
+          '<div class="btn-row">' +
+            '<button class="btn mini" type="button" data-sedit="' + s.id + '">수정</button>' +
+            '<button class="btn mini danger" type="button" data-sdel="' + s.id + '">삭제</button>' +
+          '</div>' +
+        '</div>';
+      });
+      h += '</div>';
+    }
+    box.innerHTML = h;
+    $("dayPrev").addEventListener("click", function () { loadDayAndRender(shiftDate(dailyDate, -1)); });
+    $("dayNext").addEventListener("click", function () { loadDayAndRender(shiftDate(dailyDate, 1)); });
+    $("dayToday").addEventListener("click", function () { loadDayAndRender(kstParts().date); });
+    $("dayInput").addEventListener("change", function () { if ($("dayInput").value) loadDayAndRender($("dayInput").value); });
+    $("addShiftBtn").addEventListener("click", function () { openShiftForm(null); });
+    box.querySelectorAll("button[data-sedit]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = Number(b.getAttribute("data-sedit"));
+        var s = list.filter(function (x) { return x.id === id; })[0];
+        if (s) openShiftForm(s);
+      });
+    });
+    box.querySelectorAll("button[data-sdel]").forEach(function (b) {
+      b.addEventListener("click", function () { deleteShift(Number(b.getAttribute("data-sdel"))); });
+    });
+  }
+
+  function loadDayAndRender(date) {
+    loadDay(date).then(function () { renderAdmin(); }).catch(function (err) {
+      if (err.code === "admin_pin_required") { adminPin = ""; sessionStorage.removeItem("dpa_admin_pin"); openAdminGate("관리자 PIN이 바뀌었어요. 다시 입력해 주세요."); }
+      else toast(err.message);
+    });
+  }
+
+  function openShiftForm(shift) {
+    var edit = !!shift;
+    var emps = (adminData.employees || []).filter(function (e) { return e.active || (edit && e.id === shift.employee_id); });
+    var opts = "";
+    emps.forEach(function (e) {
+      opts += '<option value="' + e.id + '">' + esc(e.name) + (e.job ? " · " + esc(e.job) : "") + (e.active ? "" : " (퇴사)") + '</option>';
+    });
+    var workDate = edit ? shift.work_date : dailyDate;
+    var inVal = edit ? hm(shift.clock_in) : "09:00";
+    var outVal = edit && shift.clock_out ? hm(shift.clock_out) : "";
+    var h = '<div class="grip"></div><h3 class="form-title">' + (edit ? "출퇴근 기록 수정" : "출퇴근 기록 추가") + '</h3>' +
+      '<div class="form">' +
+        '<label>직원<select id="sfEmp">' + opts + '</select></label>' +
+        '<label>날짜<input type="date" id="sfDate" value="' + esc(workDate) + '"></label>' +
+        '<div class="two-col">' +
+          '<label>출근 시각<input type="time" id="sfIn" value="' + esc(inVal) + '"></label>' +
+          '<label>퇴근 시각<input type="time" id="sfOut" value="' + esc(outVal) + '"></label>' +
+        '</div>' +
+        '<p class="field-hint">퇴근 시각을 비워 두면 \'근무 중\'으로 저장돼요. 퇴근이 출근보다 이르면 다음 날로 계산해요.</p>' +
+        '<label>메모 (선택)<input id="sfNote" maxlength="80" placeholder="예: 대타 / 오픈" value="' + esc(edit ? shift.note : "") + '"></label>' +
+      '</div>' +
+      '<p class="sheet-err" id="sfErr" hidden></p>' +
+      '<button class="btn primary big" id="sfSave" type="button">' + (edit ? "수정 저장" : "기록 저장") + '</button>' +
+      (edit ? '<button class="btn danger big" id="sfDel" type="button" style="margin-top:8px">이 기록 삭제</button>' : '') +
+      '<button class="btn text" type="button" data-close>취소</button>';
+    openSheet(h);
+    if (edit) $("sfEmp").value = String(shift.employee_id);
+    $("sfSave").addEventListener("click", function () {
+      var errEl = $("sfErr");
+      errEl.hidden = true;
+      var body = {
+        employee_id: Number($("sfEmp").value),
+        work_date: $("sfDate").value,
+        clock_in: $("sfIn").value,
+        clock_out: $("sfOut").value,
+        note: $("sfNote").value.trim()
+      };
+      if (!body.employee_id) { errEl.textContent = "직원을 선택해 주세요."; errEl.hidden = false; return; }
+      if (!body.work_date) { errEl.textContent = "날짜를 선택해 주세요."; errEl.hidden = false; return; }
+      if (!body.clock_in) { errEl.textContent = "출근 시각을 입력해 주세요."; errEl.hidden = false; return; }
+      var btn = $("sfSave");
+      btn.disabled = true; btn.textContent = "저장 중…";
+      var p = edit
+        ? api("/admin/shift/update", { method: "POST", body: Object.assign({ id: shift.id }, body) })
+        : api("/admin/shift", { method: "POST", body: body });
+      p.then(function () {
+        closeSheet(); toast(edit ? "출퇴근 기록을 수정했어요" : "출퇴근 기록을 추가했어요");
+        return reloadAfterChange();
+      }).catch(function (err) {
+        btn.disabled = false; btn.textContent = edit ? "수정 저장" : "기록 저장";
+        errEl.textContent = err.message; errEl.hidden = false;
+      });
+    });
+    if (edit) $("sfDel").addEventListener("click", function () { deleteShift(shift.id); });
+  }
+
+  function deleteShift(id) {
+    confirmSheet({
+      title: "이 출퇴근 기록을 삭제할까요?",
+      message: "삭제한 기록은 되돌릴 수 없어요. 급여 계산에서도 빠집니다.",
+      confirmText: "삭제", danger: true,
+      onConfirm: function () {
+        return api("/admin/shift/delete", { method: "POST", body: { id: id } })
+          .then(function () { toast("기록을 삭제했어요"); return reloadAfterChange(); })
+          .catch(function (err) { toast(err.message); });
+      }
+    });
+  }
+
+  /* ----- admin: payroll ----- */
+  function paySummaryText() {
+    var s = adminData.summary;
+    var lines = [];
+    lines.push("[" + adminData.store_name + "] " + monthLabel(s.month) + " 급여 정산");
+    s.rows.forEach(function (r) {
+      if (!r.shift_count && r.active) return;
+      lines.push("· " + r.name + (r.job ? "(" + r.job + ")" : "") + ": " + r.days + "일 · " + r.hours_fmt +
+        " · 시급 " + won(r.hourly_wage) + "원 → " + won(r.pay) + "원" + (r.active ? "" : " (퇴사)"));
+    });
+    lines.push("합계: " + s.totals.employee_count + "명 · " + s.totals.hours_fmt + " · " + won(s.totals.total_pay) + "원");
+    lines.push("(주휴수당 포함 시급 기준 · 원 단위 반올림)");
+    return lines.join("\n");
+  }
+
+  function downloadCsv(kind) {
+    var url = API + "/admin/export.csv?month=" + encodeURIComponent(adminMonth) + "&kind=" + kind;
+    fetch(url, { headers: { "X-Admin-Pin": adminPin }, cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("CSV를 받지 못했어요 (" + r.status + ")");
+        return r.blob();
+      })
+      .then(function (blob) {
+        var a = document.createElement("a");
+        var href = URL.createObjectURL(blob);
+        a.href = href;
+        a.download = "돈프리미어_급여_" + adminMonth + (kind === "detail" ? "_일별상세" : "_요약") + ".csv";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(href); }, 3000);
+        toast("CSV를 내려받았어요 (엑셀에서 바로 열려요)");
+      })
+      .catch(function (err) { toast(err.message); });
+  }
+
+  function changeAdminMonth(m) {
+    loadAdmin(m).then(function () { renderAdmin(); }).catch(function (err) {
+      if (err.code === "admin_pin_required") { adminPin = ""; sessionStorage.removeItem("dpa_admin_pin"); openAdminGate("관리자 PIN이 바뀌었어요. 다시 입력해 주세요."); }
+      else toast(err.message);
+    });
+  }
+
+  function renderAdminPayroll(box) {
+    var sum = adminData.summary;
+    var rows = sum.rows || [];
+    var h = '<div class="sec-head" style="margin-top:0"><h2>월말 급여 계산</h2><span class="hint">주휴수당 포함 시급 기준</span></div>' +
+      '<div class="month-nav">' +
+        '<button class="nav-btn" id="payPrev" type="button" aria-label="이전 달">‹</button>' +
+        '<strong id="payMonthLabel">' + esc(monthLabel(adminMonth)) + '</strong>' +
+        '<button class="nav-btn" id="payNext" type="button" aria-label="다음 달">›</button>' +
+        '<button class="btn mini" id="payNow" type="button">이번 달</button>' +
+      '</div>' +
+      '<div class="card pay-card">';
+    if (!rows.length) {
+      h += '<div class="empty" style="border:none;background:transparent">등록된 직원이 없어요.<br>[직원] 탭에서 직원을 먼저 등록해 주세요.</div>';
+    } else {
+      h += '<div class="table-scroll"><table class="pay-table"><thead><tr>' +
+        '<th>직원</th><th>출근</th><th>총 근무</th><th>시급</th><th>급여</th></tr></thead><tbody>';
+      rows.forEach(function (r) {
+        var sub = "";
+        if (r.job) sub += r.job;
+        if (!r.active) sub += (sub ? " · " : "") + "퇴사";
+        h += '<tr>' +
+          '<td class="who"><b>' + esc(r.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</td>' +
+          '<td>' + r.days + '일</td>' +
+          '<td class="work"><b>' + esc(fmtMin(r.total_minutes)) + '</b><span class="sub">' + esc(r.hhmm) + ' · ' + Number(r.hours).toFixed(2) + 'h</span></td>' +
+          '<td class="wage">' + esc(won(r.hourly_wage)) + '</td>' +
+          '<td class="pay"><b>' + esc(won(r.pay)) + '원</b></td>' +
+        '</tr>';
+      });
+      h += '</tbody><tfoot><tr>' +
+        '<td class="who"><b>합계</b><small>' + sum.totals.employee_count + '명 · ' + sum.totals.work_days + '일</small></td>' +
+        '<td>—</td>' +
+        '<td class="work"><b>' + esc(fmtMin(sum.totals.total_minutes)) + '</b><span class="sub">' + esc(sum.totals.hhmm) + ' · ' + Number(sum.totals.total_hours).toFixed(2) + 'h</span></td>' +
+        '<td>—</td>' +
+        '<td class="pay"><b>' + esc(won(sum.totals.total_pay)) + '원</b></td>' +
+        '</tr></tfoot></table></div>';
+    }
+    h += '</div>' +
+      '<div class="formula-note"><b>계산식</b> 급여 = 원 단위 반올림 [ 총 근무시간(분) ÷ 60 × 시급 ]<br>시급에는 <b>주휴수당이 포함</b>되어 있어 별도 가산이 없어요. 완료된 근무만 합산하며, 출근 날짜 기준으로 그 달에 귀속됩니다.</div>' +
+      '<div class="btn-grid">' +
+        '<button class="btn dark" id="csvSummaryBtn" type="button">📥 급여 CSV 저장</button>' +
+        '<button class="btn" id="csvDetailBtn" type="button">📥 일별 상세 CSV</button>' +
+        '<button class="btn" id="copyPayBtn" type="button">📋 명세 요약 복사</button>' +
+        '<button class="btn" id="sharePayBtn" type="button">💬 공유하기</button>' +
+      '</div>';
+    box.innerHTML = h;
+    $("payPrev").addEventListener("click", function () { changeAdminMonth(addMonth(adminMonth, -1)); });
+    $("payNext").addEventListener("click", function () { changeAdminMonth(addMonth(adminMonth, 1)); });
+    $("payNow").addEventListener("click", function () { changeAdminMonth(kstParts().month); });
+    $("csvSummaryBtn").addEventListener("click", function () { downloadCsv("summary"); });
+    $("csvDetailBtn").addEventListener("click", function () { downloadCsv("detail"); });
+    $("copyPayBtn").addEventListener("click", function () {
+      copyText(paySummaryText()).then(function (ok) { toast(ok ? "급여 명세 요약을 복사했어요" : "복사하지 못했어요"); });
+    });
+    $("sharePayBtn").addEventListener("click", function () { shareText(paySummaryText()); });
+  }
+
+  /* ----- admin: settings & share ----- */
+  function drawQr(canvas, text) {
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var size = 220;
+    canvas.width = size; canvas.height = size;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size);
+    if (typeof qrcode !== "function") return;
+    var q = qrcode(0, "M");
+    q.addData(text); q.make();
+    var n = q.getModuleCount(), quiet = 2, total = n + quiet * 2;
+    var cell = size / total;
+    ctx.fillStyle = "#2a1c12";
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (q.isDark(r, c)) ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+  }
+
+  function renderAdminSettings(box) {
+    var pinMode = adminData.pin_mode;
+    var h = '<div class="sec-head" style="margin-top:0"><h2>설정 &amp; 공유</h2></div>' +
+      '<div class="card"><h3 class="card-h">매장명</h3>' +
+        '<div class="field-row"><input id="setStoreName" maxlength="30" value="' + esc(adminData.store_name) + '"><button class="btn primary sm" id="setStoreSave" type="button">저장</button></div>' +
+        '<p class="field-hint">직원 화면 상단에 표시돼요.</p>' +
+      '</div>' +
+      '<div class="card"><h3 class="card-h">관리자 PIN</h3>' +
+        '<div class="field-row"><input id="setAdminPin" type="password" inputmode="numeric" maxlength="12" placeholder="새 관리자 PIN (4~12자리)" autocomplete="off"><button class="btn primary sm" id="setAdminPinSave" type="button">변경</button></div>' +
+        '<p class="field-hint">기본 PIN은 6231이에요. 바꾸면 다음부터 새 PIN으로 들어와요.</p>' +
+      '</div>' +
+      '<div class="card"><h3 class="card-h">직원 확인 방식</h3>' +
+        '<label class="radio-card"><input type="radio" name="pinMode" value="0"' + (!pinMode ? " checked" : "") + '><div><b>원터치 확인 (기본)</b><span>이름을 누르고 [출근하기]·[퇴근하기]만 누르면 기록돼요.</span></div></label>' +
+        '<label class="radio-card"><input type="radio" name="pinMode" value="1"' + (pinMode ? " checked" : "") + '><div><b>직원별 4자리 PIN 사용</b><span>직원 관리에서 PIN을 설정한 직원만 PIN을 입력해야 기록할 수 있어요.</span></div></label>' +
+      '</div>' +
+      '<div class="card"><h3 class="card-h">직원용 링크 · QR</h3>' +
+        '<div class="link-box" id="shareUrl">' + esc(APP_URL) + '</div>' +
+        '<div class="btn-row" style="margin-top:8px">' +
+          '<button class="btn mini" id="copyUrlBtn" type="button">주소 복사</button>' +
+          '<button class="btn mini" id="shareUrlBtn" type="button">공유</button>' +
+          '<button class="btn mini" id="qrBtn" type="button">QR 코드 보기</button>' +
+        '</div>' +
+        '<div id="qrWrap" hidden><canvas id="qrCanvas" width="220" height="220"></canvas><p class="hint" style="text-align:center;margin:6px 0 0">매장 폰·태블릿 카메라로 찍어 홈 화면에 추가하세요.</p></div>' +
+      '</div>' +
+      '<div class="card"><h3 class="card-h">홈 화면 설치 (PWA)</h3>' +
+        '<p class="field-hint" style="font-size:12px">안드로이드 크롬: ⋮ 메뉴 → <b>홈 화면에 추가</b><br>아이폰 사파리: 공유 → <b>홈 화면에 추가</b></p>' +
+        (installPrompt ? '<button class="btn dark big" id="installBtn2" type="button" style="margin-top:10px">📲 홈 화면에 앱 설치</button>' : '') +
+      '</div>';
+    box.innerHTML = h;
+
+    $("setStoreSave").addEventListener("click", function () {
+      var v = $("setStoreName").value.trim();
+      if (!v) { toast("매장명을 입력해 주세요."); return; }
+      api("/admin/settings", { method: "POST", body: { store_name: v } })
+        .then(function (res) {
+          adminData.store_name = res.store_name;
+          toast("매장명을 저장했어요");
+          return refreshStateSilent().catch(function () {}).then(function () { renderAdmin(); });
+        }).catch(function (err) { toast(err.message); });
+    });
+
+    $("setAdminPinSave").addEventListener("click", function () {
+      var v = $("setAdminPin").value.trim();
+      if (!/^\d{4,12}$/.test(v)) { toast("관리자 PIN을 숫자 4~12자리로 입력해 주세요."); return; }
+      var btn = $("setAdminPinSave"); btn.disabled = true;
+      api("/admin/settings", { method: "POST", body: { admin_pin: v } })
+        .then(function () {
+          adminPin = v; sessionStorage.setItem("dpa_admin_pin", v);
+          $("setAdminPin").value = "";
+          toast("관리자 PIN을 바꿨어요");
+        }).catch(function (err) { toast(err.message); })
+        .then(function () { btn.disabled = false; });
+    });
+
+    box.querySelectorAll('input[name="pinMode"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        var on = r.value === "1";
+        api("/admin/settings", { method: "POST", body: { pin_mode: on } })
+          .then(function (res) {
+            adminData.pin_mode = res.pin_mode;
+            toast(on ? "직원별 4자리 PIN 모드를 켰어요" : "원터치 확인 모드로 바꿨어요");
+            return refreshStateSilent().catch(function () {});
+          }).catch(function (err) { toast(err.message); });
+      });
+    });
+
+    $("copyUrlBtn").addEventListener("click", function () {
+      copyText(APP_URL).then(function (ok) { toast(ok ? "직원용 주소를 복사했어요" : "복사하지 못했어요"); });
+    });
+    $("shareUrlBtn").addEventListener("click", function () {
+      shareText("돈 프리미어 출퇴근 앱: " + APP_URL);
+    });
+    $("qrBtn").addEventListener("click", function () {
+      var w = $("qrWrap");
+      w.hidden = !w.hidden;
+      if (!w.hidden) drawQr($("qrCanvas"), APP_URL);
+    });
+    if ($("installBtn2")) $("installBtn2").addEventListener("click", doInstall);
+  }
+
+  /* ---------------------------------------------------------- clock ticker & pwa */
+  function tickClock() {
+    var n = kstParts();
+    var t = $("heroTime");
+    if (t) t.innerHTML = esc(n.hm) + '<span class="sec">:' + esc(n.sec) + '</span>';
+    var d = $("heroDate");
+    if (d) d.textContent = n.fullDate;
+    document.querySelectorAll(".elapsed[data-open-in]").forEach(function (el) {
+      el.textContent = elapsedText(el.getAttribute("data-open-in"));
+    });
+  }
+
+  function doInstall() {
+    if (!installPrompt) { toast("브라우저 메뉴에서 '홈 화면에 추가'를 눌러 주세요"); return; }
+    installPrompt.prompt();
+    installPrompt.userChoice.then(function (choice) {
+      if (choice && choice.outcome === "accepted") toast("홈 화면에 설치되었어요");
+      installPrompt = null;
+      var b = $("installBtn"); if (b) b.hidden = true;
+    }).catch(function () {});
+  }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    installPrompt = e;
+    var b = $("installBtn"); if (b) b.hidden = false;
+    if (adminTab === "share" && adminData && !$("viewAdmin").hidden) renderAdmin();
+  });
+  window.addEventListener("appinstalled", function () { toast("홈 화면에 설치되었어요"); });
+
+  $("installBtn").addEventListener("click", doInstall);
+  $("adminBtn").addEventListener("click", function () {
+    if (adminPin) enterAdmin(); else openAdminGate("");
+  });
+  $("adminBackBtn").addEventListener("click", showEmployeeView);
+  $("adminLockBtn").addEventListener("click", function () {
+    adminPin = ""; sessionStorage.removeItem("dpa_admin_pin"); adminData = null;
+    showEmployeeView(); toast("관리자 모드를 잠갔어요");
+  });
+  $("adminTabs").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-tab]");
+    if (!b) return;
+    adminTab = b.getAttribute("data-tab");
+    renderAdmin();
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+
+  /* ---------------------------------------------------------- boot */
+  (function boot() {
+    tickClock();
+    setInterval(tickClock, 1000);
+    refreshStateSilent().catch(function (err) {
+      $("empList").innerHTML = '<div class="empty">서버에 연결하지 못했어요.<br>' + esc(err.message) + '<br>잠시 후 다시 열어 주세요.</div>';
+    });
+  })();
+})();
+</script>
+</body>
+</html>
