@@ -8,6 +8,11 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#9e0b0f" />
   <link rel="canonical" href="https://www.donpremier.com/" />
+  <meta name="geo.region" content="KR-11" />
+  <meta name="geo.placename" content="서울 강남구 일원동" />
+  <meta name="geo.position" content="37.489680;127.083335" />
+  <meta name="ICBM" content="37.489680, 127.083335" />
+  <link rel="alternate" type="text/markdown" href="https://www.donpremier.com/llms.txt" title="돈 프리미어 AI용 요약 안내(llms.txt)" />
   <link rel="preload" as="image" href="assets/hero-katsu.webp" type="image/webp" fetchpriority="high" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="돈 프리미어 (Don Premier)" />
@@ -25,96 +30,480 @@
   <meta name="twitter:description" content="국내산 등심·안심 수제 돈카츠, 46인 단체석·와인 콜키지. 서울 강남구 일원로9길 22 2층 · 네이버 예약 02-3411-6231." />
   <meta name="twitter:image" content="https://www.donpremier.com/assets/og-cover.jpg" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "돈 프리미어",
-    "alternateName": ["돈프리미어", "Don Premier"],
-    "url": "https://www.donpremier.com/",
-    "image": [
-      "https://www.donpremier.com/assets/og-cover.jpg",
-      "https://www.donpremier.com/assets/hero-katsu.webp"
-    ],
-    "telephone": "+82-2-3411-6231",
-    "servesCuisine": ["돈까스", "돈카츠", "우동", "파스타"],
-    "priceRange": "₩10,000 - ₩20,000",
-    "geo": { "@type": "GeoCoordinates", "latitude": 37.489680, "longitude": 127.083335 },
-    "hasMap": "https://place.map.kakao.com/1718068914",
-    "acceptsReservations": "https://m.place.naver.com/restaurant/1067291443",
-    "areaServed": "서울특별시 강남구 일원동",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "일원로9길 22 2층",
-      "addressLocality": "강남구",
-      "addressRegion": "서울특별시",
-      "addressCountry": "KR"
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://www.donpremier.com/#restaurant",
+  "name": "돈 프리미어",
+  "alternateName": [
+    "돈프리미어",
+    "Don Premier"
+  ],
+  "description": "서울 강남구 일원동(대청역·삼성서울병원 인근)의 수제 돈까스·돈카츠 전문점. 2021년 개업해 100% 얼룩도야지(YBD) 등심·안심을 매일 손질해 튀겨내며, 최대 46인 단체석·25인 이상 단체 대관과 와인 콜키지를 운영합니다.",
+  "url": "https://www.donpremier.com/",
+  "image": [
+    "https://www.donpremier.com/assets/og-cover.jpg",
+    "https://www.donpremier.com/assets/hero-katsu.webp"
+  ],
+  "telephone": "+82-2-3411-6231",
+  "foundingDate": "2021",
+  "servesCuisine": [
+    "돈까스",
+    "돈카츠",
+    "일식",
+    "우동",
+    "파스타",
+    "스테이크",
+    "함박스테이크"
+  ],
+  "priceRange": "₩9,000 - ₩16,900",
+  "currenciesAccepted": "KRW",
+  "paymentAccepted": "제로페이, 지역화폐",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 37.48968,
+    "longitude": 127.083335
+  },
+  "hasMap": [
+    "https://map.naver.com/p/entry/place/1067291443",
+    "https://place.map.kakao.com/1718068914",
+    "https://maps.google.com/?cid=16795738444839613969"
+  ],
+  "acceptsReservations": "https://m.place.naver.com/restaurant/1067291443",
+  "areaServed": [
+    {
+      "@type": "Place",
+      "name": "서울특별시 강남구 일원동"
     },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "11:00",
-        "closes": "15:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "17:00",
-        "closes": "21:00"
-      }
-    ],
-    "sameAs": [
-      "https://map.naver.com/p/entry/place/1067291443",
-      "https://place.map.kakao.com/1718068914",
-      "https://pf.kakao.com/_TzNNxj",
-      "https://www.instagram.com/donpremier88/",
-      "https://www.tiktok.com/@donpremier88"
-    ],
-    "hasMenu": {
-      "@type": "Menu",
-      "hasMenuSection": [
-        {
-          "@type": "MenuSection",
-          "name": "대표 돈카츠",
-          "hasMenuItem": [
-            { "@type": "MenuItem", "name": "등심 돈카츠", "offers": { "@type": "Offer", "price": "13900", "priceCurrency": "KRW" } },
-            { "@type": "MenuItem", "name": "안심 돈카츠", "offers": { "@type": "Offer", "price": "14900", "priceCurrency": "KRW" } },
-            { "@type": "MenuItem", "name": "등심&안심 돈카츠", "offers": { "@type": "Offer", "price": "15900", "priceCurrency": "KRW" } },
-            { "@type": "MenuItem", "name": "모짜렐라 치즈 돈카츠", "offers": { "@type": "Offer", "price": "14900", "priceCurrency": "KRW" } },
-            { "@type": "MenuItem", "name": "수제 함박스테이크", "offers": { "@type": "Offer", "price": "13900", "priceCurrency": "KRW" } }
-          ]
-        }
-      ]
+    {
+      "@type": "Place",
+      "name": "일원동 먹자골목"
+    },
+    {
+      "@type": "Place",
+      "name": "대청역"
+    },
+    {
+      "@type": "Place",
+      "name": "일원역"
+    },
+    {
+      "@type": "Place",
+      "name": "삼성서울병원"
+    },
+    {
+      "@type": "Place",
+      "name": "서울특별시 강남구 개포동"
+    },
+    {
+      "@type": "Place",
+      "name": "서울특별시 강남구 수서동"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "서울특별시 강남구"
     }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "일원로9길 22 2층",
+    "addressLocality": "강남구",
+    "addressRegion": "서울특별시",
+    "addressCountry": "KR"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "11:00",
+      "closes": "15:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "17:00",
+      "closes": "21:00"
+    }
+  ],
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "단체석",
+      "value": "최대 46인(46석)"
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "단체 대관",
+      "value": "25인 이상 가능"
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "1인석",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "유아의자",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "와인 콜키지",
+      "value": "병당 10,000원"
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "무선 인터넷(Wi-Fi)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "무료 주차",
+      "value": "건물 1층 1대"
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "남/녀 화장실 구분",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "포장·배달",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "제로페이·지역화폐",
+      "value": true
+    }
+  ],
+  "sameAs": [
+    "https://map.naver.com/p/entry/place/1067291443",
+    "https://place.map.kakao.com/1718068914",
+    "https://pf.kakao.com/_TzNNxj",
+    "https://www.instagram.com/donpremier88/",
+    "https://www.tiktok.com/@donpremier88"
+  ],
+  "hasMenu": {
+    "@type": "Menu",
+    "name": "돈 프리미어 메뉴",
+    "inLanguage": "ko",
+    "hasMenuSection": [
       {
-        "@type": "Question",
-        "name": "돈 프리미어 영업시간과 휴무일은 언제인가요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "화요일~일요일 11:00~21:00 영업하며, 15:00~17:00 브레이크타임, 20:30 라스트오더입니다. 매주 월요일은 정기휴무입니다." }
+        "@type": "MenuSection",
+        "name": "돈카츠",
+        "description": "100% 얼룩도야지(YBD) 등심·안심으로 만든 수제 돈카츠 9종",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "히레카츠",
+            "description": "얼룩도야지 안심으로 튀겨내 부드러운 식감의 대표 카츠",
+            "offers": {
+              "@type": "Offer",
+              "price": "14900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "등심카츠",
+            "description": "겉은 바삭하고 속은 촉촉한 YBD 얼룩도야지 정통 등심",
+            "offers": {
+              "@type": "Offer",
+              "price": "13900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "치즈카츠",
+            "description": "통 모짜렐라치즈와 얼룩도야지 등심이 만난 100% 수제 돈카츠",
+            "offers": {
+              "@type": "Offer",
+              "price": "14900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "치즈앤등심",
+            "description": "고소한 통 모짜렐라 치즈카츠와 바삭한 등심카츠 반반",
+            "offers": {
+              "@type": "Offer",
+              "price": "14900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "등심앤안심",
+            "description": "등심의 고소함과 안심의 부드러움을 함께 즐기는 세트",
+            "offers": {
+              "@type": "Offer",
+              "price": "15900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "치즈앤안심",
+            "description": "치즈카츠와 부드러운 히레카츠가 어우러진 인기 조합",
+            "offers": {
+              "@type": "Offer",
+              "price": "15900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "헬인더돈",
+            "description": "화끈하고 중독성 있는 매운 특제 소스의 스페셜 돈카츠",
+            "offers": {
+              "@type": "Offer",
+              "price": "14900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "경양식카츠",
+            "description": "직접 끓인 수제 경양식 소스를 듬뿍 올린 클래식 돈까스",
+            "offers": {
+              "@type": "Offer",
+              "price": "14900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "카레우동 앤 등심카츠",
+            "description": "진한 일본식 카레우동과 바삭한 등심카츠의 든든한 구성",
+            "offers": {
+              "@type": "Offer",
+              "price": "14900",
+              "priceCurrency": "KRW"
+            }
+          }
+        ]
       },
       {
-        "@type": "Question",
-        "name": "돈 프리미어 위치와 단체석·콜키지 안내가 궁금합니다.",
-        "acceptedAnswer": { "@type": "Answer", "text": "서울 강남구 일원로9길 22 2층에 위치하며 전화번호는 02-3411-6231입니다. 1인석부터 최대 46인 단체석 및 25인 이상 단체 대관이 가능하며, 와인 콜키지(병당 10,000원)를 이용할 수 있습니다." }
+        "@type": "MenuSection",
+        "name": "스테이크·함박",
+        "description": "수제 함박스테이크와 한돈 목살 스테이크 3종",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "함박스테이크",
+            "description": "300g 두툼하게 빚어낸 육즙 가득 100% 수제 함박스테이크",
+            "offers": {
+              "@type": "Offer",
+              "price": "13900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "함박앤목살스테이크",
+            "description": "수제 함박 150g + 한돈 목살 스테이크 + 밥 + 수제소스",
+            "offers": {
+              "@type": "Offer",
+              "price": "14900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "사무라이목살스테이크",
+            "description": "한돈 목살 225g을 특제 소스로 구워낸 시그니처 스테이크",
+            "offers": {
+              "@type": "Offer",
+              "price": "16900",
+              "priceCurrency": "KRW"
+            }
+          }
+        ]
       },
       {
-        "@type": "Question",
-        "name": "돈 프리미어는 어떻게 예약하나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "네이버 예약(m.place.naver.com/restaurant/1067291443) 또는 전화 02-3411-6231로 예약할 수 있습니다. 25인 이상 단체 대관과 생일·기념일 혜택 문의도 가능합니다." }
+        "@type": "MenuSection",
+        "name": "면·파스타",
+        "description": "해산물 파스타와 우동·냉모밀 6종",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "해산물토마토스파게티",
+            "description": "신선한 해산물과 깊은 풍미의 토마토 소스가 어우러진 파스타",
+            "offers": {
+              "@type": "Offer",
+              "price": "13000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "해산물로제스파게티",
+            "description": "부드러운 크림과 토마토의 조화가 돋보이는 해산물 로제 파스타",
+            "offers": {
+              "@type": "Offer",
+              "price": "13000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "어묵우동",
+            "description": "추운 날 든든하게 즐기는 따뜻한 어묵과 진한 가쓰오 육수",
+            "offers": {
+              "@type": "Offer",
+              "price": "9000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "우동",
+            "description": "깔끔하고 깊은 감칠맛의 정통 일본식 온우동",
+            "offers": {
+              "@type": "Offer",
+              "price": "9000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "냉우동",
+            "description": "탱글하고 쫄깃한 면발을 시원한 쯔유에 즐기는 냉우동",
+            "offers": {
+              "@type": "Offer",
+              "price": "9000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "냉모밀",
+            "description": "살얼음 동동 띄운 진한 육수에 즐기는 개운한 냉모밀",
+            "offers": {
+              "@type": "Offer",
+              "price": "9000",
+              "priceCurrency": "KRW"
+            }
+          }
+        ]
       },
       {
-        "@type": "Question",
-        "name": "돈 프리미어 주차와 찾아가는 방법은 어떻게 되나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "서울 강남구 일원로9길 22 2층으로, 삼성서울병원 도보 5분·대청역 인근이며 건물 1층 무료 주차 1대가 가능합니다. 카카오맵(place.map.kakao.com/1718068914)과 네이버 지도에서 길찾기를 확인할 수 있습니다." }
+        "@type": "MenuSection",
+        "name": "사이드·주류",
+        "description": "부라타치즈 샐러드와 생맥주 3종",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "부라타치즈 샐러드",
+            "description": "신선한 채소 위에 크리미한 통 부라타치즈를 올린 샐러드",
+            "offers": {
+              "@type": "Offer",
+              "price": "15000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "아사히 생맥주",
+            "description": "부드러운 엔젤링 거품이 살아있는 시원한 아사히 생맥주",
+            "offers": {
+              "@type": "Offer",
+              "price": "6900",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "카스 생맥주 500cc",
+            "description": "바삭한 돈카츠와 환상 궁합을 자랑하는 시원한 생맥주",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            }
+          }
+        ]
       }
     ]
-  }
+  },
+  "mainEntityOfPage": "https://www.donpremier.com/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.donpremier.com/#faq",
+  "url": "https://www.donpremier.com/#faq",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "일원동 돈 프리미어 위치와 가는 방법은? (대청역·삼성서울병원 인근)",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "서울특별시 강남구 일원로9길 22, 2층(일원동 666)에 있습니다. 지하철 3호선 대청역 4번 출구에서 도보 약 11분(약 700m), 일원역에서 도보 약 13분(약 900m) 거리이며 삼성서울병원 인근(약 600m)입니다. 일원동 먹자골목 인근이며 건물 1층에 무료 주차 1대가 가능합니다. 지도 앱에서 '돈 프리미어'로 검색하거나 카카오맵(place.map.kakao.com/1718068914), 네이버지도(map.naver.com/p/entry/place/1067291443)에서 길찾기를 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "돈 프리미어 영업시간, 브레이크타임, 정기휴무는?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "화요일~일요일 11:00~21:00 영업하며, 브레이크타임은 15:00~17:00, 라스트오더는 20:30입니다. 매주 월요일이 정기휴무이며, 2026년 12월 25일 성탄절과 2027년 1월 1일 신정은 정상영업합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "돈 프리미어 대표 메뉴와 가격은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대표 메뉴는 등심앤안심 15,900원, 치즈카츠 14,900원, 히레카츠 14,900원, 등심카츠 13,900원이며, 300g 수제 함박스테이크 13,900원, 사무라이목살스테이크 16,900원, 어묵우동·우동·냉모밀 9,000원 등 총 21개 메뉴를 판매합니다. 식사 메뉴 가격은 9,000원부터 16,900원 사이입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "단체석(최대 46석)·회식·유아의자·와인 콜키지·예약 방법은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최대 46인(46석) 단체석과 25인 이상 단체 대관이 가능하며, 1인석·유아의자·무선 인터넷(Wi-Fi)을 갖추고 있습니다. 와인 콜키지는 병당 10,000원이고 별도 주류 주문은 필수가 아닙니다. 예약은 네이버 예약(m.place.naver.com/restaurant/1067291443) 또는 전화 02-3411-6231로 할 수 있으며, 생일·기념일 혜택도 예약 시 문의할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "돈 프리미어 주차와 포장·배달은 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "건물 1층에 무료 주차 1대가 가능합니다. 포장과 배달을 운영하며 제로페이·지역화폐를 사용할 수 있습니다. 전화번호는 02-3411-6231(네이버 안심번호 0507-1355-6231)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "돈 프리미어는 어떤 음식점인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "돈 프리미어는 2021년 일원동에 문을 연 수제 돈까스·돈카츠 전문점입니다. 100% 얼룩도야지(YBD) 등심·안심을 매일 직접 손질해 튀겨내며, 돈카츠·스테이크·함박·파스타·우동까지 즐길 수 있습니다. 마스코트 캐릭터는 '돈프'입니다."
+      }
+    }
+  ]
+}
   </script>
   <style>
     :root {
@@ -1091,6 +1480,68 @@
       color: var(--text-dark);
     }
 
+    /* FAQ (AI 검색·자주 묻는 질문) */
+    .section-faq { background: var(--bg-cream); }
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      max-width: 860px;
+    }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .faq-item[open] {
+      border-color: rgba(158, 11, 15, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-dark);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fdecec;
+      color: var(--crimson);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 23px;
+      text-align: center;
+    }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item summary:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: -2px;
+    }
+    .faq-answer {
+      padding: 0 18px 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .faq-answer a { color: var(--crimson); font-weight: 700; }
+    @media (max-width: 480px) {
+      .faq-item summary { padding: 13px 14px; font-size: 14px; }
+      .faq-answer { padding: 0 14px 14px; font-size: 13.5px; }
+    }
+
     /* Footer */
     footer {
       background: var(--bg-dark);
@@ -1368,6 +1819,7 @@
         <a href="#menu">전 메뉴(21)</a>
         <a href="#event">12월 이벤트·단체</a>
         <a href="#location">오시는 길</a>
+        <a href="#faq">FAQ</a>
       </nav>
     </div>
   </header>
@@ -1792,6 +2244,41 @@
             </span>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (자주 묻는 질문) -->
+  <section id="faq" class="section section-faq">
+    <div class="container">
+      <div class="section-label">FAQ · 자주 묻는 질문</div>
+      <h2 class="section-title">오시기 전에 자주 묻는 질문</h2>
+      <p class="section-desc">위치·영업시간·메뉴·단체석·예약 등 손님들이 가장 많이 묻는 내용을 정리했습니다. 질문을 누르면 답이 펼쳐집니다.</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>일원동 돈 프리미어 위치와 가는 방법은? (대청역·삼성서울병원 인근)</summary>
+          <div class="faq-answer"><p>서울특별시 강남구 일원로9길 22, 2층(일원동 666)에 있습니다. 지하철 3호선 대청역 4번 출구에서 도보 약 11분(약 700m), 일원역에서 도보 약 13분(약 900m) 거리이며 삼성서울병원 인근(약 600m)입니다. 일원동 먹자골목 인근이며 건물 1층에 무료 주차 1대가 가능합니다. 지도 앱에서 '돈 프리미어'로 검색하거나 카카오맵(<a href="https://place.map.kakao.com/1718068914" target="_blank" rel="noopener">place.map.kakao.com/1718068914</a>), 네이버지도(<a href="https://map.naver.com/p/entry/place/1067291443" target="_blank" rel="noopener">map.naver.com/p/entry/place/1067291443</a>)에서 길찾기를 확인할 수 있습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>돈 프리미어 영업시간, 브레이크타임, 정기휴무는?</summary>
+          <div class="faq-answer"><p>화요일~일요일 11:00~21:00 영업하며, 브레이크타임은 15:00~17:00, 라스트오더는 20:30입니다. 매주 월요일이 정기휴무이며, 2026년 12월 25일 성탄절과 2027년 1월 1일 신정은 정상영업합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>돈 프리미어 대표 메뉴와 가격은?</summary>
+          <div class="faq-answer"><p>대표 메뉴는 등심앤안심 15,900원, 치즈카츠 14,900원, 히레카츠 14,900원, 등심카츠 13,900원이며, 300g 수제 함박스테이크 13,900원, 사무라이목살스테이크 16,900원, 어묵우동·우동·냉모밀 9,000원 등 총 21개 메뉴를 판매합니다. 식사 메뉴 가격은 9,000원부터 16,900원 사이입니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>단체석(최대 46석)·회식·유아의자·와인 콜키지·예약 방법은?</summary>
+          <div class="faq-answer"><p>최대 46인(46석) 단체석과 25인 이상 단체 대관이 가능하며, 1인석·유아의자·무선 인터넷(Wi-Fi)을 갖추고 있습니다. 와인 콜키지는 병당 10,000원이고 별도 주류 주문은 필수가 아닙니다. 예약은 네이버 예약(<a href="https://m.place.naver.com/restaurant/1067291443" target="_blank" rel="noopener">m.place.naver.com/restaurant/1067291443</a>) 또는 전화 02-3411-6231로 할 수 있으며, 생일·기념일 혜택도 예약 시 문의할 수 있습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>돈 프리미어 주차와 포장·배달은 되나요?</summary>
+          <div class="faq-answer"><p>건물 1층에 무료 주차 1대가 가능합니다. 포장과 배달을 운영하며 제로페이·지역화폐를 사용할 수 있습니다. 전화번호는 02-3411-6231(네이버 안심번호 0507-1355-6231)입니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>돈 프리미어는 어떤 음식점인가요?</summary>
+          <div class="faq-answer"><p>돈 프리미어는 2021년 일원동에 문을 연 수제 돈까스·돈카츠 전문점입니다. 100% 얼룩도야지(YBD) 등심·안심을 매일 직접 손질해 튀겨내며, 돈카츠·스테이크·함박·파스타·우동까지 즐길 수 있습니다. 마스코트 캐릭터는 '돈프'입니다.</p></div>
+        </details>
       </div>
     </div>
   </section>
