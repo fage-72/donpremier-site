@@ -1,7 +1,7 @@
 /* 돈 프리미어 출퇴근 — 오프라인 셸 캐시
  * 화면(HTML/CSS/아이콘)만 캐시하고, 출퇴근 데이터(/api/, Worker)는 항상 네트워크로 보낸다.
  */
-const CACHE = "donpremier-attendance-v1";
+const CACHE = "donpremier-attendance-v2";
 const SHELL = [
   "./",
   "./index.html",

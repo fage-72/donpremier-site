@@ -377,6 +377,49 @@
   .pay-table tfoot td { border-top: 2px solid var(--brown); border-bottom: none; background: var(--surface-2); padding: 10px 3px; }
   .pay-table tfoot td:first-child { border-radius: 8px 0 0 8px; }
   .pay-table tfoot td:last-child { border-radius: 0 8px 8px 0; }
+  .pay-table tbody tr[data-adj-row] { cursor: pointer; }
+  .pay-table tbody tr[data-adj-row].has-adj { background: var(--gold-soft); }
+  .pay-table tbody tr[data-adj-row]:active { background: var(--surface-2); }
+  .adj-btn {
+    display: inline-block; margin-top: 5px; padding: 3px 7px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--gold-deep);
+    font-size: 10px; font-weight: 700; white-space: nowrap;
+  }
+  .adj-btn:active { transform: scale(.96); }
+  .adj-chip {
+    display: inline-block; margin-top: 4px; padding: 1px 6px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold-deep); font-size: 10px; font-weight: 700;
+    font-family: var(--mono); white-space: nowrap; border: 1px solid var(--gold);
+  }
+  .adj-chip.neg { background: var(--danger-soft); color: var(--danger); border-color: var(--line-strong); }
+  .adj-memo {
+    display: block; margin-top: 2px; color: var(--muted); font-size: 9.5px; font-weight: 500;
+    max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .adj-info {
+    display: grid; gap: 3px; background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: var(--r-md); padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: var(--muted);
+  }
+  .adj-info b { color: var(--ink); font-family: var(--mono); }
+  .adj-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface-3); border-radius: 12px; padding: 4px; margin-bottom: 12px; }
+  .adj-modes button { height: 40px; border-radius: 9px; font-size: 12.5px; font-weight: 700; color: var(--muted); background: transparent; padding: 0 4px; line-height: 1.2; }
+  .adj-modes button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
+  .adj-sign { display: flex; gap: 6px; margin-top: 8px; }
+  .adj-sign button { flex: 1; height: 38px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-2); font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .adj-sign button.on { background: var(--brown); color: #ffe9bd; border-color: transparent; }
+  .adj-hm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .adj-hm label { display: grid; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+  .adj-hm input {
+    height: 46px; width: 100%; border-radius: 12px; border: 1px solid var(--line-strong);
+    background: var(--surface-2); padding: 0 10px; font-family: var(--mono); font-size: 17px; text-align: right; outline: none;
+  }
+  .adj-hm input:focus { border-color: var(--gold); }
+  .adj-preview {
+    margin-top: 10px; padding: 10px 12px; border-radius: var(--r-md); border: 1px dashed var(--line-strong);
+    background: var(--surface-2); font-size: 12px; color: var(--muted); line-height: 1.6;
+  }
+  .adj-preview b { color: var(--ink); font-family: var(--mono); }
+  .my-adj-note { color: var(--gold-deep); font-weight: 600; }
 
   .formula-note {
     font-size: 11.5px; color: var(--muted); background: var(--surface-2);
@@ -482,7 +525,7 @@
 
     <div class="note-card">
       <strong>급여 계산 안내</strong>
-      <p>시급은 <b>주휴수당 포함 금액</b>이에요. 월 급여 = 총 근무시간(분) ÷ 60 × 시급 (원 단위 반올림). 완료된 근무만 합산합니다.</p>
+      <p>시급은 <b>주휴수당 포함 금액</b>이에요. 월 급여 = 총 근무시간(분) ÷ 60 × 시급 (원 단위 반올림). 완료된 근무만 합산하며, 관리자가 더한 <b>이전·보정 근무시간</b>도 함께 계산됩니다.</p>
     </div>
   </section>
 
@@ -544,6 +587,15 @@
     if (h && mm) return h + "시간 " + mm + "분";
     if (h) return h + "시간";
     return mm + "분";
+  }
+  function fmtSignedMin(mins) {
+    var n = Math.round(Number(mins) || 0);
+    if (!n) return "0분";
+    return (n < 0 ? "−" : "+") + fmtMin(Math.abs(n));
+  }
+  function adjHm(mins) {
+    var m = Math.abs(Math.round(Number(mins) || 0));
+    return Math.floor(m / 60) + "h " + (m % 60) + "m";
   }
   function hm(iso) { return String(iso || "").slice(11, 16); }
   function avatarChar(name) { return String(name || "?").trim().charAt(0) || "?"; }
@@ -927,6 +979,7 @@
         '<div><small>예상 급여</small><b>' + esc(wonW(data.total_pay)) + '</b></div>' +
       '</div>' +
       '<p class="my-note">시급 ' + esc(wonW(data.hourly_wage)) + ' · 주휴수당 포함 · 완료된 근무만 합산</p>' +
+      (Number(data.adjust_minutes) ? '<p class="my-note my-adj-note">앱 출퇴근 ' + esc(fmtMin(data.shift_minutes)) + ' + 보정 ' + esc(fmtSignedMin(data.adjust_minutes)) + (data.adjust_memo ? ' · ' + esc(data.adjust_memo) : '') + '</p>' : '') +
     '</div>';
     if (data.open_count > 0) html += '<p class="my-open-note">근무 중인 기록은 아직 급여에 포함되지 않았어요.</p>';
     if (!data.shifts.length) {
@@ -1322,11 +1375,16 @@
     var lines = [];
     lines.push("[" + adminData.store_name + "] " + monthLabel(s.month) + " 급여 정산");
     s.rows.forEach(function (r) {
-      if (!r.shift_count && r.active) return;
-      lines.push("· " + r.name + (r.job ? "(" + r.job + ")" : "") + ": " + r.days + "일 · " + r.hours_fmt +
+      var adj = Number(r.adjust_minutes) || 0;
+      if (!r.shift_count && !adj) return;
+      var adjPart = "";
+      if (adj) adjPart = " (앱 " + fmtMin(r.shift_minutes) + " " + (adj > 0 ? "+" : "−") + " 보정 " + fmtMin(Math.abs(adj)) + (r.adjust_memo ? ", " + r.adjust_memo : "") + ")";
+      lines.push("· " + r.name + (r.job ? "(" + r.job + ")" : "") + ": " + r.days + "일 · " + r.hours_fmt + adjPart +
         " · 시급 " + won(r.hourly_wage) + "원 → " + won(r.pay) + "원" + (r.active ? "" : " (퇴사)"));
     });
-    lines.push("합계: " + s.totals.employee_count + "명 · " + s.totals.hours_fmt + " · " + won(s.totals.total_pay) + "원");
+    var tAdj = Number(s.totals.adjust_minutes) || 0;
+    lines.push("합계: " + s.totals.employee_count + "명 · " + s.totals.hours_fmt +
+      (tAdj ? " (보정 " + fmtSignedMin(tAdj) + " 포함)" : "") + " · " + won(s.totals.total_pay) + "원");
     lines.push("(주휴수당 포함 시급 기준 · 원 단위 반올림)");
     return lines.join("\n");
   }
@@ -1377,24 +1435,42 @@
         var sub = "";
         if (r.job) sub += r.job;
         if (!r.active) sub += (sub ? " · " : "") + "퇴사";
-        h += '<tr>' +
-          '<td class="who"><b>' + esc(r.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</td>' +
+        var adj = Number(r.adjust_minutes) || 0;
+        var shiftMin = Number(r.shift_minutes) || 0;
+        var workHtml;
+        if (adj !== 0) {
+          workHtml = '<td class="work"><b>' + esc(fmtMin(r.total_minutes)) + '</b>' +
+            '<span class="sub">앱 ' + esc(fmtMin(shiftMin)) + (adj > 0 ? ' + ' : ' − ') + esc(fmtMin(Math.abs(adj))) + '</span>' +
+            '<span class="adj-chip' + (adj < 0 ? ' neg' : '') + '">이전/보정 ' + (adj > 0 ? '+' : '−') + esc(adjHm(adj)) + '</span>' +
+            (r.adjust_memo ? '<span class="adj-memo" title="' + esc(r.adjust_memo) + '">' + esc(r.adjust_memo) + '</span>' : '') +
+          '</td>';
+        } else {
+          workHtml = '<td class="work"><b>' + esc(fmtMin(r.total_minutes)) + '</b><span class="sub">' + esc(r.hhmm) + ' · ' + Number(r.hours).toFixed(2) + 'h</span></td>';
+        }
+        h += '<tr data-adj-row="' + r.employee_id + '"' + (adj !== 0 ? ' class="has-adj"' : '') + '>' +
+          '<td class="who"><b>' + esc(r.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') +
+            '<button class="adj-btn" type="button" data-adj-btn="' + r.employee_id + '">✎ 시간 추가/수정</button></td>' +
           '<td>' + r.days + '일</td>' +
-          '<td class="work"><b>' + esc(fmtMin(r.total_minutes)) + '</b><span class="sub">' + esc(r.hhmm) + ' · ' + Number(r.hours).toFixed(2) + 'h</span></td>' +
+          workHtml +
           '<td class="wage">' + esc(won(r.hourly_wage)) + '</td>' +
           '<td class="pay"><b>' + esc(won(r.pay)) + '원</b></td>' +
         '</tr>';
       });
+      var tAdj = Number(sum.totals.adjust_minutes) || 0;
+      var footWork = '<td class="work"><b>' + esc(fmtMin(sum.totals.total_minutes)) + '</b>' +
+        '<span class="sub">' + esc(sum.totals.hhmm) + ' · ' + Number(sum.totals.total_hours).toFixed(2) + 'h</span>' +
+        (tAdj !== 0 ? '<span class="adj-chip' + (tAdj < 0 ? ' neg' : '') + '">이전/보정 ' + (tAdj > 0 ? '+' : '−') + esc(adjHm(tAdj)) + '</span>' : '') +
+        '</td>';
       h += '</tbody><tfoot><tr>' +
         '<td class="who"><b>합계</b><small>' + sum.totals.employee_count + '명 · ' + sum.totals.work_days + '일</small></td>' +
         '<td>—</td>' +
-        '<td class="work"><b>' + esc(fmtMin(sum.totals.total_minutes)) + '</b><span class="sub">' + esc(sum.totals.hhmm) + ' · ' + Number(sum.totals.total_hours).toFixed(2) + 'h</span></td>' +
+        footWork +
         '<td>—</td>' +
         '<td class="pay"><b>' + esc(won(sum.totals.total_pay)) + '원</b></td>' +
         '</tr></tfoot></table></div>';
     }
     h += '</div>' +
-      '<div class="formula-note"><b>계산식</b> 급여 = 원 단위 반올림 [ 총 근무시간(분) ÷ 60 × 시급 ]<br>시급에는 <b>주휴수당이 포함</b>되어 있어 별도 가산이 없어요. 완료된 근무만 합산하며, 출근 날짜 기준으로 그 달에 귀속됩니다.</div>' +
+      '<div class="formula-note"><b>계산식</b> 급여 = 원 단위 반올림 [ 총 근무시간(분) ÷ 60 × 시급 ]<br>총 근무시간 = <b>앱 출퇴근 합계 + 이전/보정 시간</b>. 시급에는 <b>주휴수당이 포함</b>되어 있어 별도 가산이 없어요. 완료된 근무만 합산하며, 출근 날짜 기준으로 그 달에 귀속됩니다.<br><b>직원 행을 누르면</b> 앱 도입 전 근무시간을 더하거나, 원하는 총 근무시간으로 직접 맞출 수 있어요.</div>' +
       '<div class="btn-grid">' +
         '<button class="btn dark" id="csvSummaryBtn" type="button">📥 급여 CSV 저장</button>' +
         '<button class="btn" id="csvDetailBtn" type="button">📥 일별 상세 CSV</button>' +
@@ -1411,6 +1487,158 @@
       copyText(paySummaryText()).then(function (ok) { toast(ok ? "급여 명세 요약을 복사했어요" : "복사하지 못했어요"); });
     });
     $("sharePayBtn").addEventListener("click", function () { shareText(paySummaryText()); });
+    box.querySelectorAll("tr[data-adj-row]").forEach(function (tr) {
+      tr.addEventListener("click", function () { openAdjustSheet(Number(tr.getAttribute("data-adj-row"))); });
+    });
+  }
+
+  /* ----- admin: 월별 보정(이전·조정) 근무시간 시트 ----- */
+  function openAdjustSheet(empId) {
+    var rows = (adminData && adminData.summary && adminData.summary.rows) || [];
+    var row = rows.filter(function (x) { return x.employee_id === empId; })[0];
+    if (!row) return;
+    var shiftMin = Number(row.shift_minutes) || 0;
+    var curAdj = Number(row.adjust_minutes) || 0;
+    var wage = Number(row.hourly_wage) || 0;
+    var totalMin = shiftMin + curAdj;
+    var absAdj = Math.abs(curAdj);
+    var mode = "add";
+    var sign = curAdj < 0 ? -1 : 1;
+    var preH = curAdj !== 0 ? Math.floor(absAdj / 60) : "";
+    var preM = curAdj !== 0 ? (absAdj % 60) : "";
+    var totShown = Math.max(0, totalMin);
+    var totH = Math.floor(totShown / 60);
+    var totM = totShown % 60;
+
+    var h = '<div class="grip"></div>' +
+      '<h3 class="form-title">' + esc(row.name) + ' · ' + esc(monthLabel(adminMonth)) + ' 시간 추가/수정</h3>' +
+      '<div class="adj-info">' +
+        '<span>앱 출퇴근 기록 <b>' + esc(fmtMin(shiftMin)) + '</b> (' + esc(row.shift_hhmm || "00:00") + ')</span>' +
+        '<span>현재 보정 <b>' + (curAdj !== 0 ? esc(fmtSignedMin(curAdj)) : "없음") + '</b>' + (row.adjust_memo ? ' · ' + esc(row.adjust_memo) : '') + '</span>' +
+        '<span>현재 총 근무 <b>' + esc(fmtMin(totalMin)) + '</b> · 예상 급여 <b>' + esc(wonW(row.pay)) + '</b></span>' +
+      '</div>' +
+      '<div class="adj-modes" role="tablist">' +
+        '<button type="button" data-adj-mode="add" class="on">이전 근무시간 더하기</button>' +
+        '<button type="button" data-adj-mode="total">총 근무시간 맞추기</button>' +
+      '</div>' +
+      '<div id="adjAddBox">' +
+        '<div class="adj-hm">' +
+          '<label>시간<input id="adjAddH" type="text" inputmode="numeric" maxlength="4" placeholder="예: 42" value="' + esc(String(preH)) + '"></label>' +
+          '<label>분<input id="adjAddM" type="text" inputmode="numeric" maxlength="2" placeholder="예: 30" value="' + esc(String(preM)) + '"></label>' +
+        '</div>' +
+        '<div class="adj-sign">' +
+          '<button type="button" data-adj-sign="1" class="' + (sign > 0 ? 'on' : '') + '">+ 더하기</button>' +
+          '<button type="button" data-adj-sign="-1" class="' + (sign < 0 ? 'on' : '') + '">− 빼기</button>' +
+        '</div>' +
+        '<p class="field-hint">이전에 일한 시간을 그대로 넣어요. 예: 12월 1~19일 근무 42시간 30분 → 시간 42 · 분 30. 이미 보정이 있으면 이 값으로 바뀌어요.</p>' +
+      '</div>' +
+      '<div id="adjTotalBox" hidden>' +
+        '<div class="adj-hm">' +
+          '<label>총 시간<input id="adjTotH" type="text" inputmode="numeric" maxlength="4" placeholder="예: 50" value="' + esc(String(totH)) + '"></label>' +
+          '<label>총 분<input id="adjTotM" type="text" inputmode="numeric" maxlength="2" placeholder="예: 0" value="' + esc(String(totM)) + '"></label>' +
+        '</div>' +
+        '<p class="field-hint">원하는 최종 총 근무시간을 넣으면 <b>원하는 총 시간 − 앱 기록</b>을 자동으로 계산해 보정으로 저장해요.</p>' +
+      '</div>' +
+      '<div class="form" style="margin-top:10px">' +
+        '<label>메모 (선택)<input id="adjMemo" maxlength="80" placeholder="예: 앱 도입 전 근무" value="' + esc(row.adjust_memo || "") + '" autocomplete="off"></label>' +
+      '</div>' +
+      '<div class="adj-preview" id="adjPreview"></div>' +
+      '<p class="sheet-err" id="adjErr" hidden></p>' +
+      '<button class="btn primary big" id="adjSave" type="button">저장</button>' +
+      (curAdj !== 0 ? '<button class="btn text" id="adjClear" type="button" style="color:var(--danger)">보정 삭제</button>' : '') +
+      '<button class="btn text" type="button" data-close>취소</button>';
+    openSheet(h);
+
+    function fail(msg) { var e = $("adjErr"); e.textContent = msg; e.hidden = false; }
+    function readHm(hId, mId) {
+      var hRaw = String($(hId).value || "").replace(/[^\d]/g, "");
+      var mRaw = String($(mId).value || "").replace(/[^\d]/g, "");
+      var hh = hRaw ? parseInt(hRaw, 10) : 0;
+      var mm = mRaw ? parseInt(mRaw, 10) : 0;
+      return { h: hh || 0, m: mm || 0, empty: !hRaw && !mRaw };
+    }
+    function calcAdj() {
+      if (mode === "add") {
+        var a = readHm("adjAddH", "adjAddM");
+        return { m: a.m, empty: a.empty, adj: sign * (a.h * 60 + a.m) };
+      }
+      var t = readHm("adjTotH", "adjTotM");
+      return { m: t.m, empty: t.empty, adj: (t.h * 60 + t.m) - shiftMin };
+    }
+    function updatePreview() {
+      var pv = $("adjPreview"); if (!pv) return;
+      var c = calcAdj();
+      if (c.m > 59) { pv.innerHTML = '<span style="color:var(--danger)">분은 0~59 사이로 입력해 주세요.</span>'; return; }
+      if (c.empty) { pv.innerHTML = '시간 또는 분을 입력하면 합산 결과가 여기에 보여요.'; return; }
+      var adj = c.adj;
+      var total = shiftMin + adj;
+      var shown = Math.max(0, total);
+      var pay = Math.round(shown / 60 * wage);
+      var adjTxt = adj === 0 ? (curAdj !== 0 ? '보정 없음 (저장하면 기존 보정이 지워져요)' : '보정 없음') : '보정 ' + fmtSignedMin(adj);
+      pv.innerHTML = '앱 출퇴근 <b>' + esc(fmtMin(shiftMin)) + '</b>' +
+        (adj !== 0 ? (adj > 0 ? ' + ' : ' − ') + '<b>' + esc(fmtMin(Math.abs(adj))) + '</b>' : '') +
+        ' → 총 <b>' + esc(fmtMin(total)) + '</b> · 예상 급여 <b>' + esc(wonW(pay)) + '</b><br>' +
+        '<span style="font-size:11px">' + esc(adjTxt) + '</span>' +
+        (total < 0 ? '<br><span style="color:var(--warn);font-size:11px">보정이 앱 기록보다 커서 총 근무는 0분 · 급여 0원으로 계산돼요.</span>' : '');
+    }
+
+    sheetBox.querySelectorAll("[data-adj-mode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        mode = b.getAttribute("data-adj-mode");
+        sheetBox.querySelectorAll("[data-adj-mode]").forEach(function (x) { x.classList.toggle("on", x === b); });
+        $("adjAddBox").hidden = mode !== "add";
+        $("adjTotalBox").hidden = mode !== "total";
+        var e = $("adjErr"); if (e) e.hidden = true;
+        updatePreview();
+      });
+    });
+    sheetBox.querySelectorAll("[data-adj-sign]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        sign = Number(b.getAttribute("data-adj-sign"));
+        sheetBox.querySelectorAll("[data-adj-sign]").forEach(function (x) { x.classList.toggle("on", x === b); });
+        updatePreview();
+      });
+    });
+    ["adjAddH", "adjAddM", "adjTotH", "adjTotM"].forEach(function (id) {
+      $(id).addEventListener("input", function () { var e = $("adjErr"); if (e) e.hidden = true; updatePreview(); });
+    });
+    updatePreview();
+
+    $("adjSave").addEventListener("click", function () {
+      var errEl = $("adjErr"); errEl.hidden = true;
+      var c = calcAdj();
+      if (c.empty) return fail(mode === "add" ? "추가할 시간 또는 분을 입력해 주세요." : "맞추고 싶은 총 근무시간을 입력해 주세요.");
+      if (c.m > 59) return fail("분은 0~59 사이로 입력해 주세요.");
+      if (Math.abs(c.adj) > 100000) return fail("보정 시간이 너무 커요. 100,000분(약 1,666시간) 이내로 입력해 주세요.");
+      var memo = $("adjMemo").value.trim();
+      var btn = $("adjSave"); btn.disabled = true; btn.textContent = "저장 중…";
+      api("/admin/adjustment", { method: "POST", admin: true, body: { employee_id: row.employee_id, month_ym: adminMonth, adjust_minutes: c.adj, memo: memo } })
+        .then(function (res) {
+          closeSheet();
+          toast(res && res.deleted ? row.name + " 님 보정을 지웠어요" : row.name + " 님 " + fmtSignedMin(c.adj) + " 보정을 저장했어요");
+          return reloadAfterChange();
+        })
+        .catch(function (err) {
+          btn.disabled = false; btn.textContent = "저장";
+          if (err.code === "admin_pin_required") {
+            closeSheet(); adminPin = ""; sessionStorage.removeItem("dpa_admin_pin");
+            openAdminGate("관리자 PIN이 바뀌었어요. 다시 입력해 주세요.");
+          } else fail(err.message);
+        });
+    });
+    var clearBtn = $("adjClear");
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      clearBtn.disabled = true;
+      api("/admin/adjustment", { method: "POST", admin: true, body: { employee_id: row.employee_id, month_ym: adminMonth, adjust_minutes: 0, memo: "" } })
+        .then(function () { closeSheet(); toast(row.name + " 님 보정을 지웠어요"); return reloadAfterChange(); })
+        .catch(function (err) {
+          clearBtn.disabled = false;
+          if (err.code === "admin_pin_required") {
+            closeSheet(); adminPin = ""; sessionStorage.removeItem("dpa_admin_pin");
+            openAdminGate("관리자 PIN이 바뀌었어요. 다시 입력해 주세요.");
+          } else fail(err.message);
+        });
+    });
   }
 
   /* ----- admin: settings & share ----- */
