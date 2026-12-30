@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var DATA_URL = 'chatbot-data.json?v=1';
+  var DATA_URL = 'chatbot-data.json?v=2';
   var AVATAR_HTML =
     '<picture>' +
     '<source srcset="assets/character-tonkatsu.webp" type="image/webp" />' +
