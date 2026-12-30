@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var DATA_URL = 'chatbot-data.json?v=2';
+  var DATA_URL = 'chatbot-data.json?v=3';
   var AVATAR_HTML =
     '<picture>' +
     '<source srcset="assets/character-tonkatsu.webp" type="image/webp" />' +
@@ -206,6 +206,11 @@
     reservation: normList([
       '예약', '단체', '단체석', '대관', '모임', '모임석', '회식', '생일', '기념일',
       '46인', '46명', '자리', '웨이팅', '대기', '인원', '룸', '파티', '송년'
+    ]),
+    rental: normList([
+      '대관', '단체', '단체석', '단체모임', '모임', '회식', '송년', '파티', '룸',
+      '예약금', '보증금', '환불', '취소', '최소보장', '공간료', '시간연장', '연장',
+      '견적', '대관료', '대관요금'
     ]),
     location: normList([
       '위치', '주소', '어디', '오시는길', '오시는', '찾아가', '찾아오', '가는길',
@@ -465,6 +470,29 @@
     };
   }
 
+  function buildRentalSection() {
+    var r = data.rental;
+    if (!r) return buildReservationSection();
+    var lines = [];
+    if (r.subtitle) lines.push({ style: 'strong', text: r.subtitle });
+    lines.push({ style: 'cat', text: '시간대별 최소 보장 금액 (식대 포함)' });
+    (r.slots || []).forEach(function (s) {
+      lines.push({ style: 'item', text: s.label + ' — ' + s.price + (s.note ? ' (' + s.note + ')' : '') });
+    });
+    lines.push({ style: 'cat', text: '추가 조건·유의사항' });
+    (r.terms || []).forEach(function (t) {
+      lines.push({ style: 'item', text: t.label + ': ' + t.text });
+    });
+    var foot = r.footnote || '';
+    lines.push({ style: 'small', text: (foot ? foot + ' ' : '') + '예약·문의: 전화 ' + data.store.phone + ' 또는 네이버 예약으로 안내해 드립니다.' });
+    return {
+      id: 'rental',
+      title: r.title || '단체 대관 요금 안내',
+      lines: lines,
+      actions: ['naverReservation', 'phone', 'kakaoChannel']
+    };
+  }
+
   function buildLocationSection() {
     var s = data.store;
     var lines = [{ style: 'strong', text: '주소: ' + s.address }];
@@ -586,6 +614,7 @@
     cand.hours = scoreKeywords(q, KW.hours);
     cand.news = scoreKeywords(q, KW.news, function (k) { return k === '무료' && PLACE_TERM.test(q); });
     cand.reservation = scoreKeywords(q, KW.reservation);
+    cand.rental = scoreKeywords(q, KW.rental);
     cand.location = scoreKeywords(q, KW.location);
     cand.facilities = scoreKeywords(q, KW.facilities);
     cand.corkage = scoreKeywords(q, KW.corkage);
@@ -625,7 +654,8 @@
     var specificMenu = hasItem || cand.katsu > 0 || cand.pasta > 0 || cand.beer > 0 ||
       cand.kids > 0 || cand.spicy > 0 || cand.recommend > 0;
     var otherMatched = cand.hours > 0 || cand.news > 0 || cand.reservation > 0 || cand.location > 0 ||
-      cand.facilities > 0 || cand.corkage > 0 || cand.review > 0 || cand.contact > 0 || cand.about > 0;
+      cand.facilities > 0 || cand.corkage > 0 || cand.review > 0 || cand.contact > 0 || cand.about > 0 ||
+      cand.rental > 0;
     var explicitMenu = hasKeyword(q, EXPLICIT_MENU);
     var softMenu = hasKeyword(q, KW.softMenu);
     var fullMenu = !specificMenu && (explicitMenu || (softMenu && !otherMatched));
@@ -633,7 +663,8 @@
     var sections = [];
     if (cand.hours > 0) sections.push(buildHoursSection(st));
     if (cand.news > 0) sections.push(buildNewsSection(todayStr));
-    if (cand.reservation > 0) sections.push(buildReservationSection());
+    if (cand.rental > 0) sections.push(buildRentalSection());
+    if (cand.reservation > 0 && cand.rental === 0) sections.push(buildReservationSection());
     if (cand.location > 0) sections.push(buildLocationSection());
     if (cand.facilities > 0) sections.push(buildFacilitiesSection());
     if (cand.corkage > 0) sections.push(buildCorkageSection());
