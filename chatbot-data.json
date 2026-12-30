@@ -1,0 +1,328 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-30",
+  "source": {
+    "label": "네이버 플레이스",
+    "url": "https://m.place.naver.com/restaurant/1067291443",
+    "asOf": "2026-12-30",
+    "note": "2026-12-30 기준 네이버 플레이스 정보"
+  },
+  "store": {
+    "name": "돈 프리미어",
+    "nameEn": "Don Premier",
+    "mascot": "돈프",
+    "tagline": "육즙 가득한 고급 돈까스의 정석",
+    "since": "2021년 개업",
+    "specialty": "100% 얼룩도야지(YBD) 수제 돈카츠 전문점",
+    "rating": {
+      "value": 4.82,
+      "reviewCount": 238,
+      "source": "네이버 플레이스",
+      "asOf": "2026-12-30"
+    },
+    "address": "서울 강남구 일원로9길 22 2층 (일원동 666)",
+    "addressShort": "서울 강남구 일원로9길 22 2층",
+    "phone": "02-3411-6231",
+    "phoneTel": "tel:0234116231",
+    "naverPhone": "0507-1355-6231",
+    "naverPhoneTel": "tel:050713556231"
+  },
+  "hours": {
+    "daysLabel": "화~일",
+    "open": "11:00",
+    "close": "21:00",
+    "breakStart": "15:00",
+    "breakEnd": "17:00",
+    "lastOrder": "20:30",
+    "openDays": [0, 2, 3, 4, 5, 6],
+    "closedDay": 1,
+    "closedLabel": "매주 월요일",
+    "specialNote": "2027년 1월 1일(신정) 정상영업",
+    "statusLabels": {
+      "open": "지금 영업 중",
+      "break": "브레이크타임 중",
+      "lastOrder": "오늘 라스트오더 마감",
+      "closedDay": "오늘은 정기휴무(월요일)",
+      "preOpen": "오픈 전",
+      "afterClose": "오늘 영업 종료"
+    }
+  },
+  "location": {
+    "items": [
+      { "label": "지하철", "text": "3호선 대청역 4번 출구에서 654m (도보 약 9분)" },
+      { "label": "버스", "text": "삼성서울병원사거리 버스정류장 도보 2분(91m)" },
+      { "label": "병원", "text": "삼성서울병원 도보 5분" },
+      { "label": "주차", "text": "건물 1층 무료 주차 1대 가능" }
+    ]
+  },
+  "amenities": [
+    { "label": "포장·배달", "text": "모두 가능합니다." },
+    { "label": "주차", "text": "건물 1층 무료 주차 1대 가능" },
+    { "label": "유아의자", "text": "비치되어 있습니다." },
+    { "label": "좌석", "text": "1인석(혼밥 가능) · 최대 46인 단체 이용 가능" },
+    { "label": "화장실", "text": "남/녀 구분" },
+    { "label": "무선 인터넷", "text": "Wi-Fi 제공" },
+    { "label": "간편결제", "text": "가능 (제로페이·지역화폐 포함)" },
+    { "label": "예약", "text": "가능 (네이버 예약·전화 예약)" }
+  ],
+  "reservation": {
+    "groupSeats": "최대 46인 단체석 완비 · 25명 이상 단체 대관 가능",
+    "anniversary": "생일·기념일 혜택은 예약 시 문의 가능"
+  },
+  "corkage": {
+    "price": "병당 10,000원",
+    "note": "별도 주류 주문은 필수가 아닙니다."
+  },
+  "reviewEvent": {
+    "date": "2026-01-03",
+    "text": "매장 QR 스캔 또는 네이버에 '돈 프리미어' 검색 후 리뷰를 작성하시면 테이블당 음료 한 캔 또는 레드와인 한 잔을 드립니다.",
+    "caution": "변경될 수 있으니 방문 전 매장 확인을 권장합니다."
+  },
+  "news": [
+    {
+      "id": "dec-2026",
+      "badge": "12월 이벤트",
+      "date": "2026-12-01",
+      "until": "2026-12-31",
+      "title": "방문 고객께 카스 생맥주 300cc 1잔 무료",
+      "text": "2026년 12월 1일~12월 31일 방문 고객께 카스 생맥주 300cc 1잔을 무료로 드립니다. 커피·녹차·탄산음료 1잔으로 대체 선택 가능.",
+      "expiredText": "현재 진행 중인 기간 한정 이벤트는 매장으로 문의해 주세요."
+    },
+    {
+      "id": "group-wine",
+      "badge": "연말 모임·대관",
+      "date": "2026-12-02",
+      "title": "연말 단체 모임·대관 및 와인 콜키지 안내",
+      "text": "최대 46인 단체석, 25명 이상 단체 대관 가능. 와인 콜키지 병당 10,000원 (별도 주류 주문 필수 아님)."
+    },
+    {
+      "id": "review",
+      "badge": "리뷰 이벤트",
+      "date": "2026-01-03",
+      "title": "리뷰 작성 시 음료 한 캔 또는 레드와인 한 잔",
+      "text": "매장 QR 스캔 또는 네이버에 '돈 프리미어' 검색 후 리뷰 작성 시 테이블당 음료 한 캔 또는 레드와인 한 잔 제공. (변경될 수 있으니 매장 확인 권장)"
+    }
+  ],
+  "menu": [
+    {
+      "name": "히레카츠",
+      "price": 14900,
+      "category": "katsu",
+      "categoryLabel": "돈카츠",
+      "desc": "얼룩도야지 안심으로 튀겨내 부드러운 식감의 대표 카츠",
+      "aliases": ["히레", "히레까스", "안심카츠", "안심까스"],
+      "tags": ["signature"]
+    },
+    {
+      "name": "등심카츠",
+      "price": 13900,
+      "category": "katsu",
+      "categoryLabel": "돈카츠",
+      "desc": "겉은 바삭하고 속은 촉촉한 YBD 얼룩도야지 정통 등심",
+      "aliases": ["등심까스"],
+      "tags": ["signature"]
+    },
+    {
+      "name": "치즈카츠",
+      "price": 14900,
+      "category": "katsu",
+      "categoryLabel": "돈카츠",
+      "desc": "통 모짜렐라치즈와 얼룩도야지 등심이 만난 100% 수제 돈카츠",
+      "aliases": ["치즈까스", "치즈까츠"],
+      "tags": ["signature", "kids"]
+    },
+    {
+      "name": "치즈앤등심",
+      "price": 14900,
+      "category": "katsu",
+      "categoryLabel": "돈카츠",
+      "desc": "고소한 통 모짜렐라 치즈카츠와 바삭한 등심카츠 반반",
+      "aliases": [],
+      "tags": []
+    },
+    {
+      "name": "등심앤안심",
+      "price": 15900,
+      "category": "katsu",
+      "categoryLabel": "돈카츠",
+      "desc": "등심의 고소함과 안심의 부드러움을 함께 즐기는 세트",
+      "aliases": ["등심안심"],
+      "tags": ["signature"]
+    },
+    {
+      "name": "치즈앤안심",
+      "price": 15900,
+      "category": "katsu",
+      "categoryLabel": "돈카츠",
+      "desc": "치즈카츠와 부드러운 히레카츠가 어우러진 인기 조합",
+      "aliases": [],
+      "tags": ["kids"]
+    },
+    {
+      "name": "헬인더돈",
+      "price": 14900,
+      "category": "katsu",
+      "categoryLabel": "돈카츠",
+      "desc": "화끈하고 중독성 있는 매운 특제 소스의 스페셜 돈카츠",
+      "aliases": [],
+      "tags": ["spicy"]
+    },
+    {
+      "name": "경양식카츠",
+      "price": 14900,
+      "category": "katsu",
+      "categoryLabel": "돈카츠",
+      "desc": "직접 끓인 수제 경양식 소스를 듬뿍 올린 클래식 돈까스",
+      "aliases": ["경양식까스", "경양식"],
+      "tags": []
+    },
+    {
+      "name": "카레우동 앤 등심카츠",
+      "price": 14900,
+      "category": "katsu",
+      "categoryLabel": "돈카츠",
+      "desc": "진한 일본식 카레우동과 바삭한 등심카츠의 든든한 구성",
+      "aliases": ["카레우동"],
+      "tags": ["udon", "kids"]
+    },
+    {
+      "name": "함박스테이크",
+      "price": 13900,
+      "category": "steak",
+      "categoryLabel": "스테이크·함박",
+      "desc": "300g 두툼하게 빚어낸 육즙 가득 100% 수제 함박스테이크",
+      "aliases": ["함박"],
+      "tags": ["kids"]
+    },
+    {
+      "name": "함박앤목살스테이크",
+      "price": 14900,
+      "category": "steak",
+      "categoryLabel": "스테이크·함박",
+      "desc": "수제 함박 150g + 한돈 목살 스테이크 + 밥 + 수제소스",
+      "aliases": ["함박목살", "목살"],
+      "tags": []
+    },
+    {
+      "name": "사무라이목살스테이크",
+      "price": 16900,
+      "category": "steak",
+      "categoryLabel": "스테이크·함박",
+      "desc": "한돈 목살 225g을 특제 소스로 구워낸 시그니처 스테이크",
+      "aliases": ["사무라이", "목살스테이크", "목살"],
+      "tags": []
+    },
+    {
+      "name": "해산물토마토스파게티",
+      "price": 13000,
+      "category": "noodle",
+      "categoryLabel": "면·파스타",
+      "desc": "신선한 해산물과 깊은 풍미의 토마토 소스가 어우러진 파스타",
+      "aliases": ["토마토스파게티", "토마토파스타"],
+      "tags": ["pasta"]
+    },
+    {
+      "name": "해산물로제스파게티",
+      "price": 13000,
+      "category": "noodle",
+      "categoryLabel": "면·파스타",
+      "desc": "부드러운 크림과 토마토의 조화가 돋보이는 해산물 로제 파스타",
+      "aliases": ["로제스파게티", "로제파스타"],
+      "tags": ["pasta"]
+    },
+    {
+      "name": "어묵우동",
+      "price": 9000,
+      "category": "noodle",
+      "categoryLabel": "면·파스타",
+      "desc": "추운 날 든든하게 즐기는 따뜻한 어묵과 진한 가쓰오 육수",
+      "aliases": [],
+      "tags": ["udon", "kids"]
+    },
+    {
+      "name": "우동",
+      "price": 9000,
+      "category": "noodle",
+      "categoryLabel": "면·파스타",
+      "desc": "깔끔하고 깊은 감칠맛의 정통 일본식 온우동",
+      "aliases": [],
+      "tags": ["udon", "kids"]
+    },
+    {
+      "name": "냉우동",
+      "price": 9000,
+      "category": "noodle",
+      "categoryLabel": "면·파스타",
+      "desc": "탱글하고 쫄깃한 면발을 시원한 쯔유에 즐기는 냉우동",
+      "aliases": [],
+      "tags": ["udon"]
+    },
+    {
+      "name": "냉모밀",
+      "price": 9000,
+      "category": "noodle",
+      "categoryLabel": "면·파스타",
+      "desc": "살얼음 동동 띄운 진한 육수에 즐기는 개운한 냉모밀",
+      "aliases": ["모밀"],
+      "tags": ["noodle"]
+    },
+    {
+      "name": "부라타치즈 샐러드",
+      "price": 15000,
+      "category": "side",
+      "categoryLabel": "사이드·주류",
+      "desc": "신선한 채소 위에 크리미한 통 부라타치즈를 올린 샐러드",
+      "aliases": ["부라타", "부라타샐러드"],
+      "tags": ["side"]
+    },
+    {
+      "name": "아사히 생맥주",
+      "price": 6900,
+      "category": "side",
+      "categoryLabel": "사이드·주류",
+      "desc": "부드러운 엔젤링 거품이 살아있는 시원한 아사히 생맥주",
+      "aliases": ["아사히"],
+      "tags": ["beer", "side"]
+    },
+    {
+      "name": "카스 생맥주 500cc",
+      "price": 5000,
+      "category": "side",
+      "categoryLabel": "사이드·주류",
+      "desc": "바삭한 돈카츠와 환상 궁합을 자랑하는 시원한 생맥주",
+      "aliases": ["카스", "카스생맥주"],
+      "tags": ["beer", "side"]
+    }
+  ],
+  "signature": ["등심앤안심", "치즈카츠", "히레카츠", "등심카츠"],
+  "links": {
+    "naverReservation": { "label": "네이버 예약", "url": "https://m.place.naver.com/restaurant/1067291443", "primary": true },
+    "naverPlace": { "label": "네이버 플레이스", "url": "https://m.place.naver.com/restaurant/1067291443" },
+    "naverMap": { "label": "네이버지도 길찾기", "url": "https://map.naver.com/p/entry/place/1067291443" },
+    "kakaoMap": { "label": "카카오맵 길찾기", "url": "https://place.map.kakao.com/1718068914" },
+    "phone": { "label": "전화 걸기", "url": "tel:0234116231" },
+    "kakaoChannel": { "label": "카카오톡 채널", "url": "https://pf.kakao.com/_TzNNxj" },
+    "instagram": { "label": "인스타그램", "url": "https://www.instagram.com/donpremier88/" }
+  },
+  "chips": [
+    { "label": "영업시간", "query": "영업시간" },
+    { "label": "예약·단체석", "query": "예약·단체석" },
+    { "label": "소식·이벤트", "query": "소식·이벤트" },
+    { "label": "대표 메뉴", "query": "대표 메뉴" },
+    { "label": "위치·주차", "query": "위치·주차" },
+    { "label": "포장·편의시설", "query": "포장·편의시설" },
+    { "label": "콜키지·리뷰", "query": "콜키지·리뷰" }
+  ],
+  "ui": {
+    "launcherTitle": "매장 안내 봇",
+    "launcherLabel": "돈 프리미어 매장 안내 봇 열기",
+    "headerTitle": "돈 프리미어 안내봇",
+    "inputPlaceholder": "궁금한 점을 물어보세요 (예: 주차 있어요?)",
+    "inputAria": "질문 입력",
+    "sendLabel": "전송",
+    "closeLabel": "채팅창 닫기",
+    "greeting": "안녕하세요! 일원동 수제 돈카츠 '돈 프리미어' 안내봇 돈프입니다. 네이버 플레이스 평점 4.82(방문자 리뷰 238건, 2026-12-30 기준) 매장 정보로 바로 안내해 드려요. 아래 빠른 질문을 누르거나 궁금한 점을 입력해 주세요.",
+    "loadingError": "안내 데이터를 불러오지 못했어요. 번거로우시더라도 매장으로 전화(02-3411-6231) 주시면 친절히 안내해 드립니다.",
+    "fallback": "죄송해요, 그 질문은 제가 확인할 수 있는 안내 범위 밖이라 정확히 답해 드리기 어려워요. 영업시간·예약·메뉴·위치·주차·포장·이벤트 등은 바로 안내해 드릴 수 있어요. 더 자세한 내용은 매장으로 전화 주시면 친절히 안내해 드립니다. (02-3411-6231)"
+  }
+}
