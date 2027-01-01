@@ -463,6 +463,12 @@
   .form .req { color: var(--danger); }
   .form .field-hint { font-weight: 400; }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .out-col { display: grid; gap: 6px; align-content: start; }
+  .btn.clear-out {
+    width: 100%; min-height: 36px; padding: 6px 8px; font-size: 12.5px; font-weight: 700;
+    border-radius: 10px; color: var(--brown); background: var(--surface-2);
+  }
+  .field-hint.cleared { color: var(--gold-deep); font-weight: 600; }
   .form + .btn.big { margin-top: 12px; }
   .confirm-title { font-size: 19px; margin-bottom: 8px; }
   .confirm-msg { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.6; }
@@ -1316,9 +1322,12 @@
         '<label>날짜<input type="date" id="sfDate" value="' + esc(workDate) + '"></label>' +
         '<div class="two-col">' +
           '<label>출근 시각<input type="time" id="sfIn" value="' + esc(inVal) + '"></label>' +
-          '<label>퇴근 시각<input type="time" id="sfOut" value="' + esc(outVal) + '"></label>' +
+          '<div class="out-col">' +
+            '<label>퇴근 시각<input type="time" id="sfOut" value="' + esc(outVal) + '"></label>' +
+            '<button class="btn clear-out" id="sfClearOut" type="button">퇴근 지우기</button>' +
+          '</div>' +
         '</div>' +
-        '<p class="field-hint">퇴근 시각을 비워 두면 \'근무 중\'으로 저장돼요. 퇴근이 출근보다 이르면 다음 날로 계산해요.</p>' +
+        '<p class="field-hint" id="sfOutHint">퇴근 시각을 비워 두면 \'근무 중\'으로 저장돼요. 퇴근이 출근보다 이르면 다음 날로 계산해요.</p>' +
         '<label>메모 (선택)<input id="sfNote" maxlength="80" placeholder="예: 대타 / 오픈" value="' + esc(edit ? shift.note : "") + '"></label>' +
       '</div>' +
       '<p class="sheet-err" id="sfErr" hidden></p>' +
@@ -1327,6 +1336,15 @@
       '<button class="btn text" type="button" data-close>취소</button>';
     openSheet(h);
     if (edit) $("sfEmp").value = String(shift.employee_id);
+    $("sfClearOut").addEventListener("click", function () {
+      $("sfOut").value = "";
+      var hint = $("sfOutHint");
+      if (hint) {
+        hint.textContent = "퇴근 시각이 비워졌어요. [" + (edit ? "수정 저장" : "기록 저장") + "]을 누르면 근무 중으로 바뀌어요.";
+        hint.classList.add("cleared");
+      }
+      toast("퇴근 시각을 비웠어요");
+    });
     $("sfSave").addEventListener("click", function () {
       var errEl = $("sfErr");
       errEl.hidden = true;
